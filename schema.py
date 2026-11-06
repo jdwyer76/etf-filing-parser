@@ -1,0 +1,249 @@
+"""
+ETF Filing Parser — v1 field schema
+Universe: leveraged and inverse ETFs (1940 Act funds, 497K summary prospectus)
+
+Design rules
+- Every LLM-extracted value is wrapped in Extracted[T]: value + verbatim source quote
+  + section + confidence. No value without provenance.
+- EDGAR metadata (CIK, series/class IDs, accession, dates) comes from the filing index,
+  never from the LLM.
+- The model extracts what is stated. It does not compute. Derived checks run afterward
+  in run_checks().
+- Percentages are stored in percent units as printed in the fee table: 0.95 means 0.95%.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from enum import Enum
+from typing import Generic, Optional, TypeVar
+
+from pydantic import BaseModel, Field
+
+T = TypeVar("T")
+
+SCHEMA_VERSION = "0.1.0"
+
+
+# ---------------------------------------------------------------------------
+# Provenance wrapper
+# ---------------------------------------------------------------------------
+
+class Confidence(str, Enum):
+    high = "high"      # stated explicitly, unambiguous
+    medium = "medium"  # stated, but wording required interpretation
+    low = "low"        # ambiguous, conflicting, or partially stated
+
+
+class NotFoundReason(str, Enum):
+    not_disclosed = "not_disclosed"            # searched the text; not there
+    not_applicable = "not_applicable"          # field doesn't apply to this fund
+    referenced_elsewhere = "referenced_elsewhere"  # text points to SAI / other doc
+
+
+class Extracted(BaseModel, Generic[T]):
+    value: Optional[T] = Field(None, description="Extracted value, or null if not found.")
+    source_quote: Optional[str] = Field(
+        None, description="Verbatim span from the filing supporting the value (max ~40 words)."
+    )
+    section: Optional[str] = Field(
+        None, description="Prospectus section, e.g. 'Investment Objective', 'Fees and Expenses'."
+    )
+    confidence: Optional[Confidence] = None
+    not_found_reason: Optional[NotFoundReason] = Field(
+        None, description="Required when value is null."
+    )
+
+
+# ---------------------------------------------------------------------------
+# Enums
+# ---------------------------------------------------------------------------
+
+class UnderlyingType(str, Enum):
+    equity_index = "equity_index"
+    single_stock = "single_stock"
+    fixed_income = "fixed_income"
+    commodity = "commodity"
+    currency = "currency"
+    volatility = "volatility"
+    crypto = "crypto"
+    other = "other"
+
+
+class Direction(str, Enum):
+    long = "long"
+    inverse = "inverse"
+
+
+class ResetFrequency(str, Enum):
+    daily = "daily"
+    weekly = "weekly"
+    monthly = "monthly"
+    quarterly = "quarterly"
+    other = "other"
+
+
+class Instrument(str, Enum):
+    swaps = "swaps"
+    futures = "futures"
+    options = "options"
+    forwards = "forwards"
+    direct_holdings = "direct_holdings"
+    other_etfs = "other_etfs"
+    other = "other"
+
+
+class WaiverType(str, Enum):
+    contractual = "contractual"
+    voluntary = "voluntary"
+
+
+# ---------------------------------------------------------------------------
+# Field groups (LLM-extracted)
+# ---------------------------------------------------------------------------
+
+class Exposure(BaseModel):
+    objective_statement: Extracted[str] = Field(
+        description="The fund's investment objective, verbatim."
+    )
+    underlying_reference: Extracted[str] = Field(
+        description="Name of the index, stock, or asset the fund tracks."
+    )
+    underlying_type: Extracted[UnderlyingType]
+    leverage_multiple: Extracted[float] = Field(
+        description="Magnitude only, always positive. '-200%' and 'two times the inverse' are both 2.0."
+    )
+    direction: Extracted[Direction]
+    reset_frequency: Extracted[ResetFrequency]
+
+
+class Costs(BaseModel):
+    management_fee_pct: Extracted[float]
+    distribution_12b1_pct: Extracted[float]
+    other_expenses_pct: Extracted[float]
+    acquired_fund_fees_pct: Extracted[float]
+    total_gross_expense_pct: Extracted[float]
+    fee_waiver_pct: Extracted[float] = Field(
+        description="Waiver/reimbursement as a positive number. Table shows (0.10)% -> 0.10."
+    )
+    net_expense_pct: Extracted[float]
+    waiver_type: Extracted[WaiverType]
+    waiver_expiry_date: Extracted[date]
+
+
+class Implementation(BaseModel):
+    instruments: Extracted[list[Instrument]]
+    swap_counterparties: Extracted[list[str]] = Field(
+        description="Only counterparties named in the text. Do not infer."
+    )
+
+
+class FundExtraction(BaseModel):
+    """What the LLM returns for one fund."""
+    fund_name: Extracted[str]
+    ticker: Extracted[str]
+    adviser: Extracted[str]
+    inception_date: Extracted[date]
+    exposure: Exposure
+    costs: Costs
+    implementation: Implementation
+
+
+# ---------------------------------------------------------------------------
+# Stored record (metadata + extraction + checks)
+# ---------------------------------------------------------------------------
+
+class FilingMetadata(BaseModel):
+    """Populated from EDGAR, not the LLM."""
+    cik: str
+    series_id: Optional[str] = None
+    class_id: Optional[str] = None
+    trust_name: Optional[str] = None
+    accession_number: str
+    form_type: str  # 497K, 485BPOS
+    filing_date: date
+    source_url: str
+
+
+class FundRecord(BaseModel):
+    schema_version: str = SCHEMA_VERSION
+    prompt_version: str
+    model: str
+    extracted_at: str
+    metadata: FilingMetadata
+    extraction: FundExtraction
+    check_flags: list[str] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Post-extraction checks (rule layer; cross-source checks vs XBRL / N-PORT come later)
+# ---------------------------------------------------------------------------
+
+STANDARD_LEVERAGE = {1.0, 1.25, 1.5, 2.0, 3.0}
+TOLERANCE = 0.011  # fee tables round to 2 decimals
+
+
+def _v(field: Extracted) -> Optional[float]:
+    return field.value if field is not None else None
+
+
+def run_checks(x: FundExtraction) -> list[str]:
+    flags: list[str] = []
+    c = x.costs
+
+    # Provenance: every non-null value needs a quote; every null needs a reason
+    def walk(model: BaseModel, path: str = ""):
+        for name, val in model:
+            p = f"{path}.{name}" if path else name
+            if isinstance(val, Extracted):
+                if val.value is not None and not val.source_quote:
+                    flags.append(f"missing_quote:{p}")
+                if val.value is None and val.not_found_reason is None:
+                    flags.append(f"missing_not_found_reason:{p}")
+                if val.confidence == Confidence.low:
+                    flags.append(f"low_confidence:{p}")
+            elif isinstance(val, BaseModel):
+                walk(val, p)
+
+    walk(x)
+
+    # Fee arithmetic: components sum to gross
+    parts = [_v(c.management_fee_pct), _v(c.distribution_12b1_pct),
+             _v(c.other_expenses_pct), _v(c.acquired_fund_fees_pct)]
+    gross = _v(c.total_gross_expense_pct)
+    if gross is not None and all(p is not None for p in parts):
+        if abs(sum(parts) - gross) > TOLERANCE:
+            flags.append(f"fee_components_mismatch:sum={sum(parts):.2f},gross={gross:.2f}")
+
+    # Fee arithmetic: gross - waiver = net
+    waiver = _v(c.fee_waiver_pct) or 0.0
+    net = _v(c.net_expense_pct)
+    if gross is not None and net is not None:
+        if abs((gross - waiver) - net) > TOLERANCE:
+            flags.append(f"net_expense_mismatch:gross-waiver={gross - waiver:.2f},net={net:.2f}")
+
+    # Waiver present but no expiry
+    if waiver > 0 and c.waiver_expiry_date.value is None:
+        flags.append("waiver_without_expiry")
+
+    # Leverage sanity
+    lev = _v(x.exposure.leverage_multiple)
+    if lev is not None and lev not in STANDARD_LEVERAGE:
+        flags.append(f"nonstandard_leverage:{lev}")
+
+    # Swaps used but no counterparties named (common in 497K; resolved via N-PORT later)
+    instruments = x.implementation.instruments.value or []
+    if Instrument.swaps in instruments and not x.implementation.swap_counterparties.value:
+        flags.append("swaps_without_named_counterparties")
+
+    return flags
+
+
+def extraction_json_schema() -> dict:
+    """JSON schema to hand the model (e.g. as a tool's input schema)."""
+    return FundExtraction.model_json_schema()
+
+
+if __name__ == "__main__":
+    print(json.dumps(extraction_json_schema(), indent=2))
