@@ -1,4 +1,4 @@
-# Extraction Prompt — v0.2.0
+# Extraction Prompt — v0.3.0
 
 Use as the system prompt. Pass the `FundExtraction` JSON schema (from `schema.py`) as the
 input schema of a single tool, e.g. `record_fund_extraction`, and require the model to call it.
@@ -55,12 +55,24 @@ with a reason is always better than a guess.
   `not_applicable`.
 - `waiver_type`: `contractual` if the footnote says the adviser has contractually agreed;
   `voluntary` if it can be discontinued at any time.
+- `other_fee_lines`: any fee table row between the standard lines and the total that isn't
+  management, 12b-1, other expenses, or acquired fund fees (e.g. "Recoupment of previously
+  waived expenses | 0.01%"). Record each as label + pct. None → null, `not_applicable`.
 - `expense_cap_pct`: the level the waiver footnote caps net expenses at ("from exceeding
   0.95%" → 0.95). If there is no cap → null, `not_applicable`.
+- `cap_exclusions`: every cost category the cap footnote says is excluded ("exclusive of
+  any (i) interest, (ii) brokerage ..."). Map each to the closest category; swap, option,
+  and derivative fees are `derivative_costs`. No cap → null, `not_applicable`.
 - `indirect_swap_cost_pct`: an indirect cost of swaps or referenced assets that a footnote
   says is NOT included in the fee table ("the total indirect cost of investing in swaps
   ... was 6.96%" → 6.96). Never put this in any fee table field. If not disclosed → null,
   `not_disclosed`.
+- `indirect_cost_basis`: `actual` if the footnote states a past cost ("was 6.96% for the
+  most recent fiscal year"); `estimated` if it says "is estimated to be". No indirect
+  cost → null, `not_applicable`.
+- `indirect_cost_period_end`: the fiscal year end the cost refers to, if a date is given
+  ("for the fiscal year ending June 30, 2027" → 2027-06-30). "Most recent fiscal year"
+  with no date → null, `not_disclosed`.
 - `waiver_expiry_date`: the date the waiver agreement runs through, from the footnote.
   ISO format (YYYY-MM-DD).
   - Calendar date given: use it.
@@ -104,6 +116,9 @@ Extract the fields for this fund and call record_fund_extraction.
 
 ## Changelog
 
+- **0.3.0**: added `other_fee_lines` (e.g. recoupment), `cap_exclusions`,
+  `indirect_cost_basis`, and `indirect_cost_period_end`. Driven by the GraniteShares
+  review: caps exclude derivative costs and interest, and indirect costs can be estimates.
 - **0.2.0**: added `prospectus_date`, `expense_cap_pct`, `indirect_swap_cost_pct`, and the
   `etf` underlying type; relative waiver dates now resolved from the prospectus date;
   nulls leave quote/section/confidence empty. Driven by the MSOX review.

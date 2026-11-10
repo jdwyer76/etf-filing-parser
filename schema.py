@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 T = TypeVar("T")
 
-SCHEMA_VERSION = "0.2.0"
+SCHEMA_VERSION = "0.3.0"
 
 
 # ---------------------------------------------------------------------------
@@ -100,6 +100,30 @@ class WaiverType(str, Enum):
     voluntary = "voluntary"
 
 
+class IndirectCostBasis(str, Enum):
+    actual = "actual"        # "was 6.96% for the most recent fiscal year"
+    estimated = "estimated"  # "is estimated to be 1.45% for the fiscal year ending ..."
+
+
+class CapExclusion(str, Enum):
+    acquired_fund_fees = "acquired_fund_fees"
+    interest = "interest"
+    brokerage = "brokerage"
+    taxes = "taxes"
+    derivative_costs = "derivative_costs"        # swap/option fees, derivative instrument costs
+    short_sale_expenses = "short_sale_expenses"
+    distribution_12b1 = "distribution_12b1"
+    reorganization = "reorganization"
+    extraordinary = "extraordinary"
+    capitalized_expenses = "capitalized_expenses"
+    other = "other"
+
+
+class FeeLine(BaseModel):
+    label: str = Field(description="Row label as printed, e.g. 'Recoupment of previously waived expenses'.")
+    pct: float
+
+
 # ---------------------------------------------------------------------------
 # Field groups (LLM-extracted)
 # ---------------------------------------------------------------------------
@@ -125,13 +149,24 @@ class Costs(BaseModel):
     other_expenses_pct: Extracted[float]
     acquired_fund_fees_pct: Extracted[float]
     total_gross_expense_pct: Extracted[float]
+    other_fee_lines: Extracted[list[FeeLine]] = Field(
+        description="Fee table rows that don't fit the standard fields above (e.g. recoupment). "
+                    "These count toward the gross total."
+    )
     expense_cap_pct: Extracted[float] = Field(
         description="The level net expenses are capped at in the waiver footnote, e.g. 0.95. "
                     "Caps usually exclude items like acquired fund fees, so net can sit above it."
     )
+    cap_exclusions: Extracted[list[CapExclusion]] = Field(
+        description="Cost categories the expense cap excludes, from the waiver footnote."
+    )
     indirect_swap_cost_pct: Extracted[float] = Field(
         description="Indirect cost of swaps or referenced assets disclosed in a footnote but NOT "
                     "included in the fee table, e.g. 'was 6.96% for the most recent fiscal year'."
+    )
+    indirect_cost_basis: Extracted[IndirectCostBasis]
+    indirect_cost_period_end: Extracted[date] = Field(
+        description="End of the fiscal year the indirect cost refers to, if a date is given."
     )
     fee_waiver_pct: Extracted[float] = Field(
         description="Waiver/reimbursement as a positive number. Table shows (0.10)% -> 0.10."
@@ -190,13 +225,21 @@ class FundRecord(BaseModel):
 
 # ---------------------------------------------------------------------------
 # Post-extraction checks (rule layer; cross-source checks vs XBRL / N-PORT come later)
+# Severity prefixes: "review:" = a human should look; "info:" = expected or explained.
 # ---------------------------------------------------------------------------
 
 STANDARD_LEVERAGE = {1.0, 1.25, 1.5, 2.0, 3.0}
 TOLERANCE = 0.011  # fee tables round to 2 decimals
 
+# Exclusions that can legitimately push net expenses above the cap
+CAP_GAP_EXPLAINERS = {
+    CapExclusion.interest, CapExclusion.brokerage, CapExclusion.taxes,
+    CapExclusion.derivative_costs, CapExclusion.short_sale_expenses,
+    CapExclusion.distribution_12b1, CapExclusion.extraordinary,
+}
 
-def _v(field: Extracted) -> Optional[float]:
+
+def _v(field: Extracted):
     return field.value if field is not None else None
 
 
@@ -210,56 +253,65 @@ def run_checks(x: FundExtraction) -> list[str]:
             p = f"{path}.{name}" if path else name
             if isinstance(val, Extracted):
                 if val.value is not None and not val.source_quote:
-                    flags.append(f"missing_quote:{p}")
+                    flags.append(f"review:missing_quote:{p}")
                 if val.value is None and val.not_found_reason is None:
-                    flags.append(f"missing_not_found_reason:{p}")
+                    flags.append(f"review:missing_not_found_reason:{p}")
                 if val.confidence == Confidence.low:
-                    flags.append(f"low_confidence:{p}")
+                    flags.append(f"review:low_confidence:{p}")
             elif isinstance(val, BaseModel):
                 walk(val, p)
 
     walk(x)
 
-    # Fee arithmetic: components sum to gross
+    # Fee arithmetic: components (incl. nonstandard rows) sum to gross
+    extra = sum(line.pct for line in (c.other_fee_lines.value or []))
     parts = [_v(c.management_fee_pct), _v(c.distribution_12b1_pct),
              _v(c.other_expenses_pct), _v(c.acquired_fund_fees_pct)]
     gross = _v(c.total_gross_expense_pct)
     if gross is not None and all(p is not None for p in parts):
-        if abs(sum(parts) - gross) > TOLERANCE:
-            flags.append(f"fee_components_mismatch:sum={sum(parts):.2f},gross={gross:.2f}")
+        total = sum(parts) + extra
+        if abs(total - gross) > TOLERANCE:
+            flags.append(f"review:fee_components_mismatch:sum={total:.2f},gross={gross:.2f}")
 
     # Fee arithmetic: gross - waiver = net
     waiver = _v(c.fee_waiver_pct) or 0.0
     net = _v(c.net_expense_pct)
     if gross is not None and net is not None:
         if abs((gross - waiver) - net) > TOLERANCE:
-            flags.append(f"net_expense_mismatch:gross-waiver={gross - waiver:.2f},net={net:.2f}")
+            flags.append(f"review:net_expense_mismatch:gross-waiver={gross - waiver:.2f},net={net:.2f}")
 
     # Waiver present but no expiry
     if waiver > 0 and c.waiver_expiry_date.value is None:
-        flags.append("waiver_without_expiry")
+        flags.append("review:waiver_without_expiry")
 
-    # Net expenses vs. the cap. Caps exclude acquired fund fees, so allow for those.
+    # Net vs. cap: only escalate when the cap's exclusions can't explain the gap
     cap = _v(c.expense_cap_pct)
     affe = _v(c.acquired_fund_fees_pct) or 0.0
     if cap is not None and net is not None and net - cap > affe + TOLERANCE:
-        flags.append(f"net_above_cap:net={net:.2f},cap={cap:.2f},affe={affe:.2f}")
+        detail = f"net={net:.2f},cap={cap:.2f},affe={affe:.2f}"
+        if set(c.cap_exclusions.value or []) & CAP_GAP_EXPLAINERS:
+            flags.append(f"info:net_above_cap_explained_by_exclusions:{detail}")
+        else:
+            flags.append(f"review:net_above_cap:{detail}")
 
     # Waiver should run past the prospectus date
-    p_date = x.prospectus_date.value
-    w_date = c.waiver_expiry_date.value
+    p_date, w_date = x.prospectus_date.value, c.waiver_expiry_date.value
     if p_date and w_date and w_date <= p_date:
-        flags.append("waiver_expires_before_prospectus_date")
+        flags.append("review:waiver_expires_before_prospectus_date")
+
+    # Indirect cost needs its basis, so actual and estimated figures aren't mixed
+    if _v(c.indirect_swap_cost_pct) is not None and c.indirect_cost_basis.value is None:
+        flags.append("review:indirect_cost_missing_basis")
 
     # Leverage sanity
     lev = _v(x.exposure.leverage_multiple)
     if lev is not None and lev not in STANDARD_LEVERAGE:
-        flags.append(f"nonstandard_leverage:{lev}")
+        flags.append(f"review:nonstandard_leverage:{lev}")
 
-    # Swaps used but no counterparties named (common in 497K; resolved via N-PORT later)
+    # Swaps used but no counterparties named (expected in 497Ks; N-PORT fills this later)
     instruments = x.implementation.instruments.value or []
     if Instrument.swaps in instruments and not x.implementation.swap_counterparties.value:
-        flags.append("swaps_without_named_counterparties")
+        flags.append("info:swaps_without_named_counterparties")
 
     return flags
 

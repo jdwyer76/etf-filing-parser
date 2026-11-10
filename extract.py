@@ -142,14 +142,14 @@ def header_checks(x: FundExtraction, row: dict) -> list[str]:
     flags = []
     t_llm, t_hdr = (x.ticker.value or "").upper(), (row.get("ticker") or "").upper()
     if t_hdr and t_llm and t_llm != t_hdr:
-        flags.append(f"ticker_mismatch:llm={t_llm},header={t_hdr}")
+        flags.append(f"review:ticker_mismatch:llm={t_llm},header={t_hdr}")
 
     def norm(s):
         return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
     n_llm, n_hdr = norm(x.fund_name.value), norm(row.get("fund_name"))
     if n_hdr and n_llm and n_hdr not in n_llm and n_llm not in n_hdr:
-        flags.append("fund_name_mismatch_vs_header")
+        flags.append("review:fund_name_mismatch_vs_header")
     return flags
 
 
@@ -204,9 +204,12 @@ def main() -> None:
         label = f"[{i}/{len(rows)}] {row.get('ticker') or rid}"
 
         if out_path.exists() and not args.force:
-            print(f"{label} skip (exists)")
-            status_count["skipped"] += 1
-            continue
+            old_version = json.loads(out_path.read_text()).get("prompt_version")
+            if old_version == prompt_version:
+                print(f"{label} skip (current, v{prompt_version})")
+                status_count["skipped"] += 1
+                continue
+            print(f"{label} re-extracting (v{old_version} -> v{prompt_version})")
 
         text_path = Path(row["text_path"])
         if not text_path.exists():
@@ -244,8 +247,10 @@ def main() -> None:
 
         status_count["ok"] += 1
         for f in flags:
-            flag_count[f.split(":")[0]] += 1
-        print(f"{label} ok{' (retried)' if retried else ''}, {len(flags)} flags")
+            flag_count[":".join(f.split(":")[:2])] += 1
+        n_review = sum(f.startswith("review:") for f in flags)
+        print(f"{label} ok{' (retried)' if retried else ''}, {n_review} to review, "
+              f"{len(flags) - n_review} info")
 
     print("\nSummary:", dict(status_count))
     if flag_count:
