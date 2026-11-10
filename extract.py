@@ -1,0 +1,258 @@
+"""
+ETF Filing Parser — extraction runner (step 3)
+
+For each fund in data/universe.json:
+  1. Load the converted 497K text
+  2. Send it to Claude with the FundExtraction schema as a forced tool call
+  3. Validate against the Pydantic schema (one retry with the errors if it fails)
+  4. Run rule checks + cross-check ticker/name against the EDGAR header
+  5. Save a FundRecord to data/extracted/<id>.json and log tokens to data/runs.csv
+
+Usage
+  python extract.py --limit 5                 # first few funds
+  python extract.py --ticker DDTX             # one fund
+  python extract.py --model claude-haiku-5-5  # cheaper model for comparison
+  python extract.py --force                   # re-extract even if a record exists
+
+Needs ANTHROPIC_API_KEY in a .env file in this folder (gitignored).
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import csv
+import json
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+import anthropic
+from dotenv import load_dotenv
+from pydantic import ValidationError
+
+from schema import FilingMetadata, FundExtraction, FundRecord, run_checks
+
+DATA_DIR = Path("data")
+OUT_DIR = DATA_DIR / "extracted"
+RUN_LOG = DATA_DIR / "runs.csv"
+PROMPT_FILE = Path("extraction_prompt.md")
+TOOL_NAME = "record_fund_extraction"
+DEFAULT_MODEL = "claude-sonnet-5-5"
+
+
+# ---------------------------------------------------------------------------
+# Prompt + tool setup
+# ---------------------------------------------------------------------------
+
+def load_prompt() -> tuple[str, str, str]:
+    """Return (prompt_version, system_prompt, user_template) from extraction_prompt.md."""
+    md = PROMPT_FILE.read_text(encoding="utf-8")
+    version = re.search(r"Extraction Prompt\s+.\s+v([\d.]+)", md)
+    system = re.search(r"## System prompt\s*\n(.*?)\n---", md, re.S)
+    user = re.search(r"## User message template.*?```\n(.*?)```", md, re.S)
+    if not (version and system and user):
+        sys.exit("Couldn't parse extraction_prompt.md. Check the section headings.")
+    return version.group(1), system.group(1).strip(), user.group(1).strip()
+
+
+def inline_refs(schema: dict) -> dict:
+    """Resolve Pydantic's $defs/$ref into one flat schema for the tool definition."""
+    defs = schema.get("$defs", {})
+
+    def resolve(node):
+        if isinstance(node, dict):
+            if "$ref" in node:
+                name = node["$ref"].split("/")[-1]
+                return resolve(copy.deepcopy(defs[name]))
+            return {k: resolve(v) for k, v in node.items() if k != "$defs"}
+        if isinstance(node, list):
+            return [resolve(x) for x in node]
+        return node
+
+    return resolve(schema)
+
+
+def build_tool() -> dict:
+    return {
+        "name": TOOL_NAME,
+        "description": "Record the structured fields extracted from one fund's summary prospectus.",
+        "input_schema": inline_refs(FundExtraction.model_json_schema()),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Extraction
+# ---------------------------------------------------------------------------
+
+def call_model(client, model: str, system: str, tool: dict, messages: list) -> tuple[dict, object]:
+    """Let the model pick the tool (some models reject forced tool_choice).
+    If it answers in text instead, nudge it once."""
+    def create(msgs):
+        return client.messages.create(
+            model=model,
+            max_tokens=8192,
+            system=system,
+            tools=[tool],
+            tool_choice={"type": "auto"},
+            messages=msgs,
+        )
+
+    resp = create(messages)
+    block = next((b for b in resp.content if b.type == "tool_use"), None)
+    if block is None:
+        messages = messages + [
+            {"role": "assistant", "content": resp.content},
+            {"role": "user", "content": f"Call {TOOL_NAME} now with your extraction. No other text."},
+        ]
+        resp = create(messages)
+        block = next((b for b in resp.content if b.type == "tool_use"), None)
+    if block is None:
+        raise RuntimeError("Model did not call the extraction tool.")
+    return block, resp
+
+
+def extract_one(client, model: str, system: str, user_msg: str, tool: dict):
+    """Returns (FundExtraction, usage dicts, retried?). One retry on schema errors."""
+    messages = [{"role": "user", "content": user_msg}]
+    usages = []
+    block, resp = call_model(client, model, system, tool, messages)
+    usages.append(resp.usage)
+    try:
+        return FundExtraction.model_validate(block.input), usages, False
+    except ValidationError as e:
+        messages += [
+            {"role": "assistant", "content": resp.content},
+            {"role": "user", "content": [{
+                "type": "tool_result",
+                "tool_use_id": block.id,
+                "is_error": True,
+                "content": f"Schema validation failed. Fix these and call the tool again:\n{e}",
+            }]},
+        ]
+        block, resp = call_model(client, model, system, tool, messages)
+        usages.append(resp.usage)
+        return FundExtraction.model_validate(block.input), usages, True
+
+
+def header_checks(x: FundExtraction, row: dict) -> list[str]:
+    """Compare LLM output to EDGAR header identity. Free ground truth."""
+    flags = []
+    t_llm, t_hdr = (x.ticker.value or "").upper(), (row.get("ticker") or "").upper()
+    if t_hdr and t_llm and t_llm != t_hdr:
+        flags.append(f"ticker_mismatch:llm={t_llm},header={t_hdr}")
+
+    def norm(s):
+        return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+    n_llm, n_hdr = norm(x.fund_name.value), norm(row.get("fund_name"))
+    if n_hdr and n_llm and n_hdr not in n_llm and n_llm not in n_hdr:
+        flags.append("fund_name_mismatch_vs_header")
+    return flags
+
+
+def record_id(row: dict) -> str:
+    return row.get("class_id") or row["series_id"]
+
+
+def log_run(row: dict, model: str, prompt_version: str, usages, status: str,
+            retried: bool, n_flags: int) -> None:
+    new = not RUN_LOG.exists()
+    with open(RUN_LOG, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["timestamp", "id", "ticker", "model", "prompt_version", "status",
+                        "retried", "input_tokens", "output_tokens", "n_flags"])
+        w.writerow([
+            datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            record_id(row), row.get("ticker"), model, prompt_version, status, retried,
+            sum(u.input_tokens for u in usages), sum(u.output_tokens for u in usages), n_flags,
+        ])
+
+
+# ---------------------------------------------------------------------------
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Extract fields from 497K text with Claude.")
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--ticker", help="Run a single fund by ticker")
+    ap.add_argument("--force", action="store_true", help="Overwrite existing records")
+    args = ap.parse_args()
+
+    load_dotenv()
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+    prompt_version, system, user_tmpl = load_prompt()
+    tool = build_tool()
+
+    rows = json.loads((DATA_DIR / "universe.json").read_text())
+    if args.ticker:
+        rows = [r for r in rows if (r.get("ticker") or "").upper() == args.ticker.upper()]
+        if not rows:
+            sys.exit(f"No fund with ticker {args.ticker} in universe.json")
+    if args.limit:
+        rows = rows[: args.limit]
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    status_count, flag_count = Counter(), Counter()
+
+    for i, row in enumerate(rows, 1):
+        rid = record_id(row)
+        out_path = OUT_DIR / f"{rid}.json"
+        label = f"[{i}/{len(rows)}] {row.get('ticker') or rid}"
+
+        if out_path.exists() and not args.force:
+            print(f"{label} skip (exists)")
+            status_count["skipped"] += 1
+            continue
+
+        text_path = Path(row["text_path"])
+        if not text_path.exists():
+            print(f"{label} ! no text file, run fetch.py first")
+            status_count["no_text"] += 1
+            continue
+
+        user_msg = user_tmpl.format(
+            fund_name=row.get("fund_name") or "",
+            ticker=row.get("ticker") or "",
+            form_type=row["form_type"],
+            accession_number=row["accession_number"],
+            text=text_path.read_text(encoding="utf-8"),
+        )
+
+        try:
+            extraction, usages, retried = extract_one(client, args.model, system, user_msg, tool)
+        except (ValidationError, RuntimeError, anthropic.APIError) as e:
+            print(f"{label} ! failed: {str(e)[:200]}")
+            status_count["failed"] += 1
+            log_run(row, args.model, prompt_version, [], "failed", False, 0)
+            continue
+
+        flags = run_checks(extraction) + header_checks(extraction, row)
+        record = FundRecord(
+            prompt_version=prompt_version,
+            model=args.model,
+            extracted_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            metadata=FilingMetadata(**{k: row[k] for k in FilingMetadata.model_fields}),
+            extraction=extraction,
+            check_flags=flags,
+        )
+        out_path.write_text(record.model_dump_json(indent=2))
+        log_run(row, args.model, prompt_version, usages, "ok", retried, len(flags))
+
+        status_count["ok"] += 1
+        for f in flags:
+            flag_count[f.split(":")[0]] += 1
+        print(f"{label} ok{' (retried)' if retried else ''}, {len(flags)} flags")
+
+    print("\nSummary:", dict(status_count))
+    if flag_count:
+        print("Flags:")
+        for name, n in flag_count.most_common():
+            print(f"  {name}: {n}")
+
+
+if __name__ == "__main__":
+    main()

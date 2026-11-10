@@ -1,4 +1,4 @@
-# Extraction Prompt — v0.1.0
+# Extraction Prompt — v0.2.0
 
 Use as the system prompt. Pass the `FundExtraction` JSON schema (from `schema.py`) as the
 input schema of a single tool, e.g. `record_fund_extraction`, and require the model to call it.
@@ -18,9 +18,11 @@ with a reason is always better than a guess.
    about the fund, its issuer, or its counterparties.
 2. **Don't compute.** Copy numbers as printed. Never derive net expenses from gross minus
    waiver, or fill a missing line by subtraction. Arithmetic checks happen downstream.
+   The one exception is a waiver end date stated relative to the prospectus date (see Costs).
 3. **Quote everything.** Every non-null value needs `source_quote`: a verbatim span from the
    text (max ~40 words) that supports it, plus the `section` it came from.
-4. **Explain every null.** If a value is null, set `not_found_reason`:
+4. **Explain every null.** If a value is null, set `not_found_reason` and leave
+   `source_quote`, `section`, and `confidence` null:
    - `not_disclosed`: you looked and it isn't in the text
    - `not_applicable`: the field doesn't apply to this fund
    - `referenced_elsewhere`: the text points to the SAI or another document instead
@@ -28,6 +30,10 @@ with a reason is always better than a guess.
    fund named in the user message.
 
 ### Field guidance
+
+**Identity**
+- `prospectus_date`: the date of the summary prospectus, usually on the cover
+  ("SUMMARY PROSPECTUS – November 1, 2026"). ISO format.
 
 **Exposure**
 - `objective_statement`: the full investment objective sentence, verbatim.
@@ -39,7 +45,8 @@ with a reason is always better than a guess.
 - `reset_frequency`: the period the multiple applies to ("daily", "for a single day" →
   `daily`). If the objective names a different period, use it.
 - `underlying_type`: classify the reference asset. A single company's stock is
-  `single_stock`, even if wrapped in an "index" name.
+  `single_stock`, even if wrapped in an "index" name. A single ETF or other fund
+  (including an affiliated one) is `etf`.
 
 **Costs** (from the "Fees and Expenses" table)
 - Percent units as printed: "0.95%" → 0.95.
@@ -48,9 +55,20 @@ with a reason is always better than a guess.
   `not_applicable`.
 - `waiver_type`: `contractual` if the footnote says the adviser has contractually agreed;
   `voluntary` if it can be discontinued at any time.
+- `expense_cap_pct`: the level the waiver footnote caps net expenses at ("from exceeding
+  0.95%" → 0.95). If there is no cap → null, `not_applicable`.
+- `indirect_swap_cost_pct`: an indirect cost of swaps or referenced assets that a footnote
+  says is NOT included in the fee table ("the total indirect cost of investing in swaps
+  ... was 6.96%" → 6.96). Never put this in any fee table field. If not disclosed → null,
+  `not_disclosed`.
 - `waiver_expiry_date`: the date the waiver agreement runs through, from the footnote.
-  ISO format (YYYY-MM-DD). If only a month and year are given, use the last day of that
-  month and set confidence to `medium`.
+  ISO format (YYYY-MM-DD).
+  - Calendar date given: use it.
+  - Only a month and year: use the last day of that month, confidence `medium`.
+  - Relative to the prospectus ("for at least one year from the date of this
+    Prospectus"): add that period to `prospectus_date`, confidence `medium`, and quote
+    the relative wording. Nov 1, 2026 + one year → 2027-11-01.
+  - Ongoing with no end ("until terminated") and no period: null, `not_disclosed`.
 
 **Implementation** (from "Principal Investment Strategies")
 - `instruments`: every instrument type the fund says it principally uses.
@@ -86,4 +104,7 @@ Extract the fields for this fund and call record_fund_extraction.
 
 ## Changelog
 
+- **0.2.0**: added `prospectus_date`, `expense_cap_pct`, `indirect_swap_cost_pct`, and the
+  `etf` underlying type; relative waiver dates now resolved from the prospectus date;
+  nulls leave quote/section/confidence empty. Driven by the MSOX review.
 - **0.1.0**: initial version. Universe: leveraged/inverse 1940 Act ETFs, 497K only.

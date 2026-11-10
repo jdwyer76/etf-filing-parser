@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 T = TypeVar("T")
 
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"
 
 
 # ---------------------------------------------------------------------------
@@ -63,6 +63,7 @@ class Extracted(BaseModel, Generic[T]):
 class UnderlyingType(str, Enum):
     equity_index = "equity_index"
     single_stock = "single_stock"
+    etf = "etf"                    # tracks a single ETF, e.g. 2x an affiliated fund
     fixed_income = "fixed_income"
     commodity = "commodity"
     currency = "currency"
@@ -124,6 +125,14 @@ class Costs(BaseModel):
     other_expenses_pct: Extracted[float]
     acquired_fund_fees_pct: Extracted[float]
     total_gross_expense_pct: Extracted[float]
+    expense_cap_pct: Extracted[float] = Field(
+        description="The level net expenses are capped at in the waiver footnote, e.g. 0.95. "
+                    "Caps usually exclude items like acquired fund fees, so net can sit above it."
+    )
+    indirect_swap_cost_pct: Extracted[float] = Field(
+        description="Indirect cost of swaps or referenced assets disclosed in a footnote but NOT "
+                    "included in the fee table, e.g. 'was 6.96% for the most recent fiscal year'."
+    )
     fee_waiver_pct: Extracted[float] = Field(
         description="Waiver/reimbursement as a positive number. Table shows (0.10)% -> 0.10."
     )
@@ -145,6 +154,9 @@ class FundExtraction(BaseModel):
     ticker: Extracted[str]
     adviser: Extracted[str]
     inception_date: Extracted[date]
+    prospectus_date: Extracted[date] = Field(
+        description="Date of the summary prospectus, from the cover."
+    )
     exposure: Exposure
     costs: Costs
     implementation: Implementation
@@ -226,6 +238,18 @@ def run_checks(x: FundExtraction) -> list[str]:
     # Waiver present but no expiry
     if waiver > 0 and c.waiver_expiry_date.value is None:
         flags.append("waiver_without_expiry")
+
+    # Net expenses vs. the cap. Caps exclude acquired fund fees, so allow for those.
+    cap = _v(c.expense_cap_pct)
+    affe = _v(c.acquired_fund_fees_pct) or 0.0
+    if cap is not None and net is not None and net - cap > affe + TOLERANCE:
+        flags.append(f"net_above_cap:net={net:.2f},cap={cap:.2f},affe={affe:.2f}")
+
+    # Waiver should run past the prospectus date
+    p_date = x.prospectus_date.value
+    w_date = c.waiver_expiry_date.value
+    if p_date and w_date and w_date <= p_date:
+        flags.append("waiver_expires_before_prospectus_date")
 
     # Leverage sanity
     lev = _v(x.exposure.leverage_multiple)
