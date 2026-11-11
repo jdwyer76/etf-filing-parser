@@ -1,0 +1,226 @@
+{
+  "schema_version": "0.3.0",
+  "prompt_version": "0.3.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-10T22:23:00+00:00",
+  "metadata": {
+    "cik": "0001924868",
+    "series_id": "S000099441",
+    "class_id": "C000269217",
+    "trust_name": "Tidal Trust II",
+    "accession_number": "0001999371-26-024652",
+    "form_type": "497K",
+    "filing_date": "2026-11-05",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126024652/keex-497k_110526.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Defiance Daily Target 2X Long KEEL ETF",
+      "source_quote": "Defiance Daily Target 2X Long KEEL ETF Trading Symbol: KEEX",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "KEEX",
+      "source_quote": "Trading Symbol: KEEX",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tidal Investments LLC",
+      "source_quote": "The Fund’s investment adviser, Tidal Investments LLC (the “Adviser”), a Tidal Financial Group company",
+      "section": "Fees and Expenses",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-12-29",
+      "source_quote": "For the period of December 29, 2025 (commencement of operations) to April 30, 2026",
+      "section": "Portfolio Turnover",
+      "confidence": "medium",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-11-05",
+      "source_quote": "Summary Prospectus November 5, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.).",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.)",
+        "source_quote": "two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.) (the “Underlying Security” or “KEEL”)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund aims to achieve this daily percentage change for a single day, and not for any other period.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.29,
+        "source_quote": "Management Fee | 1.29 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | None",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.06,
+        "source_quote": "Other Expenses (2) | 0.06 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.35,
+        "source_quote": "Total Annual Fund Operating Expenses (3) | 1.35 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "instruments": {
+        "value": [
+          "swaps",
+          "options"
+        ],
+        "source_quote": "by employing derivatives, namely swap agreements and/or listed options contracts",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

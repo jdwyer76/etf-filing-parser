@@ -166,6 +166,18 @@ class SeriesInfo:
     ticker: Optional[str]
 
 
+GENERIC_CLASS_NAME = re.compile(
+    r"^(?:etf |common |class [a-z0-9]+ )?shares?$|^class [a-z0-9]+$|^(?:investor|institutional)( class)?$", re.I
+)
+
+
+def best_fund_name(class_name: Optional[str], series_name: Optional[str]) -> Optional[str]:
+    """Class names are sometimes placeholders like 'Shares'; fall back to the series name."""
+    if class_name and not GENERIC_CLASS_NAME.match(class_name.strip()):
+        return class_name
+    return series_name or class_name
+
+
 def _tag(block: str, tag: str) -> Optional[str]:
     m = re.search(rf"<{tag}>[ \t]*([^\n<]+)", block)
     return m.group(1).strip() if m else None
@@ -263,6 +275,7 @@ class UniverseRow:
     source_url: str
     # Header-derived fund identity (cross-checks the LLM's fund_name / ticker)
     fund_name: Optional[str]
+    series_name: Optional[str]
     ticker: Optional[str]
     # Pipeline bookkeeping
     funds_in_filing: int
@@ -293,7 +306,8 @@ def build_universe(client: EdgarClient, hits: dict[str, FilingHit]) -> list[Univ
                 form_type=FORM,
                 filing_date=hit.file_date,
                 source_url=hit.doc_url,
-                fund_name=s.class_name or s.series_name,
+                fund_name=best_fund_name(s.class_name, s.series_name),
+                series_name=s.series_name,
                 ticker=s.ticker,
                 funds_in_filing=n_series,
                 matched_queries="; ".join(hit.matched_queries),

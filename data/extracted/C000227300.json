@@ -1,0 +1,225 @@
+{
+  "schema_version": "0.3.0",
+  "prompt_version": "0.3.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-10T22:22:51+00:00",
+  "metadata": {
+    "cik": "0001810747",
+    "series_id": "S000071794",
+    "class_id": "C000227300",
+    "trust_name": "Simplify Exchange Traded Funds",
+    "accession_number": "0001829126-26-011766",
+    "form_type": "497K",
+    "filing_date": "2026-10-29",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1810747/000182912626011766/simplifyetf_497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Simplify Volatility Premium ETF",
+      "source_quote": "FUND SUMMARY – SIMPLIFY VOLATILITY PREMIUM ETF",
+      "section": "Fund Summary",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "SVOL",
+      "source_quote": "Simplify Volatility Premium ETF SVOL a series of Simplify Exchange Traded Funds",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Simplify Asset Management Inc.",
+      "source_quote": "Investment Adviser: Simplify Asset Management Inc. (the “Adviser”).",
+      "section": "Investment Adviser",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2021-05-12",
+      "source_quote": "Since Inception (5/12/21)",
+      "section": "Performance",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-11-01",
+      "source_quote": "SUMMARY PROSPECTUS November 1, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Simplify Volatility Premium ETF (the “Fund” or “SVOL”) seeks to provide investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index while also seeking to mitigate extreme volatility.",
+        "source_quote": "seeks to provide investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "a short-term volatility futures index",
+        "source_quote": "of the performance of a short-term volatility futures index while also seeking to mitigate extreme volatility",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "volatility",
+        "source_quote": "The Index is a non-investable index that measures the implied volatility of the S&P 500.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "direction": {
+        "value": "inverse",
+        "source_quote": "approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index (the “Index”) for a single day",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.5,
+        "source_quote": "Management Fees | 0.50%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.19,
+        "source_quote": "Other Expenses (1) | 0.19%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.09,
+        "source_quote": "Acquired Fund Fees and Expenses (2) | 0.09%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 0.78,
+        "source_quote": "Total Annual Fund Operating Expenses | 0.78%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "instruments": {
+        "value": [
+          "futures",
+          "options",
+          "other_etfs"
+        ],
+        "source_quote": "the Fund primarily purchases or sells futures contracts, call options, and put options on VIX futures. The Fund may also pursue its objective by investing in other ETFs, including affiliated ETFs.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": []
+}

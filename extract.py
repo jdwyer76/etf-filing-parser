@@ -13,6 +13,9 @@ Usage
   python extract.py --ticker DDTX             # one fund
   python extract.py --model claude-haiku-5-5  # cheaper model for comparison
   python extract.py --force                   # re-extract even if a record exists
+  python extract.py --has-ticker --sample 25  # random 25 funds that are trading
+  python extract.py --sample 25 --seed 7      # different random draw
+  python extract.py --recheck                 # re-run checks on saved records, no API calls
 
 Needs ANTHROPIC_API_KEY in a .env file in this folder (gitignored).
 """
@@ -23,6 +26,7 @@ import argparse
 import copy
 import csv
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -137,6 +141,11 @@ def extract_one(client, model: str, system: str, user_msg: str, tool: dict):
         return FundExtraction.model_validate(block.input), usages, True
 
 
+GENERIC_NAME = re.compile(
+    r"^(?:etf |common |class [a-z0-9]+ )?shares?$|^class [a-z0-9]+$|^(?:investor|institutional)( class)?$", re.I
+)
+
+
 def header_checks(x: FundExtraction, row: dict) -> list[str]:
     """Compare LLM output to EDGAR header identity. Free ground truth."""
     flags = []
@@ -147,10 +156,38 @@ def header_checks(x: FundExtraction, row: dict) -> list[str]:
     def norm(s):
         return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
-    n_llm, n_hdr = norm(x.fund_name.value), norm(row.get("fund_name"))
-    if n_hdr and n_llm and n_hdr not in n_llm and n_llm not in n_hdr:
+    header_names = [n for n in (row.get("fund_name"), row.get("series_name"))
+                    if n and not GENERIC_NAME.match(n.strip())]
+    n_llm = norm(x.fund_name.value)
+    if not header_names:
+        if n_llm:
+            flags.append("info:header_name_generic_model_filled")
+    elif n_llm and not any(norm(h) in n_llm or n_llm in norm(h) for h in header_names):
         flags.append("review:fund_name_mismatch_vs_header")
     return flags
+
+
+def recheck(rows: list[dict]) -> None:
+    """Recompute flags on saved records. Checks evolve faster than extractions,
+    and this costs nothing: no API calls."""
+    changed = stale = 0
+    for row in rows:
+        path = OUT_DIR / f"{record_id(row)}.json"
+        if not path.exists():
+            continue
+        rec = json.loads(path.read_text())
+        try:
+            x = FundExtraction.model_validate(rec["extraction"])
+        except ValidationError:
+            stale += 1  # older schema version; needs re-extraction
+            continue
+        new_flags = run_checks(x) + header_checks(x, row)
+        if new_flags != rec.get("check_flags"):
+            print(f"{row.get('ticker') or record_id(row)}: {rec.get('check_flags')} -> {new_flags}")
+            rec["check_flags"] = new_flags
+            path.write_text(json.dumps(rec, indent=2))
+            changed += 1
+    print(f"\nRechecked. {changed} records changed, {stale} on an old schema (re-extract those).")
 
 
 def record_id(row: dict) -> str:
@@ -180,18 +217,31 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--ticker", help="Run a single fund by ticker")
     ap.add_argument("--force", action="store_true", help="Overwrite existing records")
+    ap.add_argument("--has-ticker", action="store_true",
+                    help="Only funds with a ticker in the EDGAR header (usually trading)")
+    ap.add_argument("--sample", type=int, help="Random sample of N funds (after filters)")
+    ap.add_argument("--seed", type=int, default=42, help="Random seed, so samples are repeatable")
+    ap.add_argument("--recheck", action="store_true",
+                    help="Re-run checks on existing records only (no API calls)")
     args = ap.parse_args()
+
+    rows = json.loads((DATA_DIR / "universe.json").read_text())
+    if args.recheck:
+        recheck(rows)
+        return
 
     load_dotenv()
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
     prompt_version, system, user_tmpl = load_prompt()
     tool = build_tool()
-
-    rows = json.loads((DATA_DIR / "universe.json").read_text())
     if args.ticker:
         rows = [r for r in rows if (r.get("ticker") or "").upper() == args.ticker.upper()]
         if not rows:
             sys.exit(f"No fund with ticker {args.ticker} in universe.json")
+    if args.has_ticker:
+        rows = [r for r in rows if r.get("ticker")]
+    if args.sample:
+        rows = random.Random(args.seed).sample(rows, min(args.sample, len(rows)))
     if args.limit:
         rows = rows[: args.limit]
 
