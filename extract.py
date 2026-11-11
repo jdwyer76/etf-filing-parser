@@ -27,6 +27,7 @@ import copy
 import csv
 import json
 import random
+from datetime import date
 import re
 import sys
 from collections import Counter
@@ -35,9 +36,9 @@ from pathlib import Path
 
 import anthropic
 from dotenv import load_dotenv
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
-from schema import FilingMetadata, FundExtraction, FundRecord, run_checks
+from schema import Confidence, Extracted, FilingMetadata, FundExtraction, FundRecord, run_checks
 
 DATA_DIR = Path("data")
 OUT_DIR = DATA_DIR / "extracted"
@@ -154,7 +155,10 @@ def header_checks(x: FundExtraction, row: dict) -> list[str]:
         flags.append(f"review:ticker_mismatch:llm={t_llm},header={t_hdr}")
 
     def norm(s):
-        return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+        # Lowercase, drop punctuation, ignore trailing "Shares"/"ETF"/"Fund" suffixes
+        s = re.sub(r"[^a-z0-9 ]", "", (s or "").lower()).strip()
+        s = re.sub(r"(?:\s+(?:shares|etf|fund))+$", "", s)
+        return s.replace(" ", "")
 
     header_names = [n for n in (row.get("fund_name"), row.get("series_name"))
                     if n and not GENERIC_NAME.match(n.strip())]
@@ -164,6 +168,88 @@ def header_checks(x: FundExtraction, row: dict) -> list[str]:
             flags.append("info:header_name_generic_model_filled")
     elif n_llm and not any(norm(h) in n_llm or n_llm in norm(h) for h in header_names):
         flags.append("review:fund_name_mismatch_vs_header")
+    return flags
+
+
+def _squash(s: str) -> str:
+    """Lowercase, letters and digits only. Makes quote matching immune to spacing,
+    smart quotes, symbols, and line breaks inside words."""
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+MAX_GAP_TOTAL = 200   # squashed chars of interruption allowed inside one quote
+MAX_GAP_COUNT = 2     # e.g. a page footer landing mid-sentence
+
+
+def _found_with_gaps(piece: str, text: str) -> bool:
+    """Match a quote word by word, allowing a couple of short interruptions
+    (page headers/footers that land mid-sentence in converted text)."""
+    words = [w for w in re.findall(r"[a-z0-9]+", piece.lower())]
+    if not words:
+        return True
+    start = text.find(words[0])
+    while start != -1:
+        pos, total, count, ok = start + len(words[0]), 0, 0, True
+        for w in words[1:]:
+            idx = text.find(w, pos)
+            if idx < 0:
+                ok = False
+                break
+            gap = idx - pos
+            if gap:
+                total, count = total + gap, count + 1
+                if total > MAX_GAP_TOTAL or count > MAX_GAP_COUNT:
+                    ok = False
+                    break
+            pos = idx + len(w)
+        if ok:
+            return True
+        start = text.find(words[0], start + 1)
+    return False
+
+
+def grounding_checks(x: FundExtraction, filing_text: str) -> list[str]:
+    """Every quote must exist in the filing; numbers and dates must appear in their quote."""
+    flags = []
+    text = _squash(filing_text)
+
+    def walk(model, path=""):
+        for name, f in model:
+            p = f"{path}.{name}" if path else name
+            if isinstance(f, Extracted):
+                check(f, p)
+            elif isinstance(f, BaseModel):
+                walk(f, p)
+
+    def check(f: Extracted, path: str):
+        if f.value is None or not f.source_quote:
+            return
+        # 1. Quote exists in the filing (ellipses allowed between pieces)
+        raw_pieces = [p for p in re.split(r"\.\.\.|…", f.source_quote) if len(_squash(p)) >= 8]
+        exact = all(_squash(p) in text for p in raw_pieces)
+        if not exact:
+            if all(_squash(p) in text or _found_with_gaps(p, text) for p in raw_pieces):
+                flags.append(f"info:quote_matched_across_break:{path}")
+            else:
+                flags.append(f"review:quote_not_in_filing:{path}")
+                return
+        q = f.source_quote
+        # 2. Fee percentages appear in their quote
+        if path.startswith("costs.") and isinstance(f.value, float):
+            forms = {f"{f.value:.2f}", f"{f.value:g}", f"{f.value:.2f}".lstrip("0")}
+            zero_ok = f.value == 0 and re.search(r"\bnone\b|—|–|(?<![\d.])-(?![\d.])|\bn/?a\b", q, re.I)
+            if not zero_ok and not any(s in q for s in forms):
+                flags.append(f"review:value_not_in_quote:{path}")
+        # 3. Dates: year must appear; a specific day must appear unless the prompt's
+        #    partial/relative-date rules applied (those are marked medium confidence)
+        if isinstance(f.value, date) and f.confidence != Confidence.medium:
+            d = f.value
+            if str(d.year) not in q and f"/{d.year % 100:02d}" not in q:
+                flags.append(f"review:value_not_in_quote:{path}")
+            elif d.day != 1 and not re.search(rf"(?<!\d)0?{d.day}(?!\d)", q):
+                flags.append(f"review:value_not_in_quote:{path}")
+
+    walk(x)
     return flags
 
 
@@ -182,6 +268,9 @@ def recheck(rows: list[dict]) -> None:
             stale += 1  # older schema version; needs re-extraction
             continue
         new_flags = run_checks(x) + header_checks(x, row)
+        text_path = Path(row["text_path"])
+        if text_path.exists():
+            new_flags += grounding_checks(x, text_path.read_text(encoding="utf-8"))
         if new_flags != rec.get("check_flags"):
             print(f"{row.get('ticker') or record_id(row)}: {rec.get('check_flags')} -> {new_flags}")
             rec["check_flags"] = new_flags
@@ -267,12 +356,13 @@ def main() -> None:
             status_count["no_text"] += 1
             continue
 
+        filing_text = text_path.read_text(encoding="utf-8")
         user_msg = user_tmpl.format(
             fund_name=row.get("fund_name") or "",
             ticker=row.get("ticker") or "",
             form_type=row["form_type"],
             accession_number=row["accession_number"],
-            text=text_path.read_text(encoding="utf-8"),
+            text=filing_text,
         )
 
         try:
@@ -283,7 +373,8 @@ def main() -> None:
             log_run(row, args.model, prompt_version, [], "failed", False, 0)
             continue
 
-        flags = run_checks(extraction) + header_checks(extraction, row)
+        flags = (run_checks(extraction) + header_checks(extraction, row)
+                 + grounding_checks(extraction, filing_text))
         record = FundRecord(
             prompt_version=prompt_version,
             model=args.model,

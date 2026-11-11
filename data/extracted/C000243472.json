@@ -1,0 +1,234 @@
+{
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-11T21:52:55+00:00",
+  "metadata": {
+    "cik": "0001771146",
+    "series_id": "S000080900",
+    "class_id": "C000243472",
+    "trust_name": "ETF Opportunities Trust",
+    "accession_number": "0001771146-26-002231",
+    "form_type": "497K",
+    "filing_date": "2026-11-06",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002231/t-rex2xteslaetfsummarypros.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "T-REX 2X Long Tesla Daily Target ETF",
+      "source_quote": "This summary prospectus describes T-REX 2X Long Tesla Daily Target ETF.",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "TSLT",
+      "source_quote": "T-REX 2X Long Tesla Daily Target ETF | TSLT | Cboe BZX Exchange, Inc.",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tuttle Capital Management, LLC",
+      "source_quote": "Tuttle Capital Management, LLC (the “Adviser”) is the investment adviser to the Fund.",
+      "section": "Investment Adviser",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2023-10-19",
+      "source_quote": "The Fund commenced operations on October 19, 2023.",
+      "section": "Performance History",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-10-31",
+      "source_quote": "SUMMARY\nPROSPECTUS\nOctober 31, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Tesla, Inc. common stock (TSLA)",
+        "source_quote": "the daily performance of the publicly-traded common stock of Tesla, Inc. (NASDAQ: TSLA) (“TSLA”)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the daily performance of the publicly-traded common stock of Tesla, Inc. (NASDAQ: TSLA) (“TSLA”)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.05,
+        "source_quote": "Management Fee (1) | 1.05%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.05,
+        "source_quote": "Total Annual Fund Operating Expenses (2) | 1.05%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": 6.64,
+        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap is estimated to be 6.64% for the fiscal period ending June 30, 2027.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_basis": {
+        "value": "estimated",
+        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap is estimated to be 6.64% for the fiscal period ending June 30, 2027.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_period_end": {
+        "value": "2027-06-30",
+        "source_quote": "is estimated to be 6.64% for the fiscal period ending June 30, 2027.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "instruments": {
+        "value": [
+          "swaps",
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "The Adviser will determine the allocation of the Fund’s investments in swap agreements, call options and direct investments in TSLA common stock",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T20:51:00+00:00",
+  "extracted_at": "2026-11-11T21:57:19+00:00",
   "metadata": {
     "cik": "0002078265",
     "series_id": "S000102786",
@@ -16,14 +16,14 @@
   "extraction": {
     "fund_name": {
       "value": "Corgi Brazil 2x Daily ETF",
-      "source_quote": "Corgi Brazil 2x Daily ETF",
-      "section": "Cover",
+      "source_quote": "The Corgi Brazil 2x Daily ETF (the \"Fund\") seeks daily investment results",
+      "section": "Investment Objective",
       "confidence": "high",
       "not_found_reason": null
     },
     "ticker": {
       "value": "BRZX",
-      "source_quote": "Cboe BZX Exchange, Inc. — BRZX",
+      "source_quote": "Corgi Brazil 2x Daily ETF\n\nBRZX",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -44,7 +44,7 @@
     },
     "prospectus_date": {
       "value": "2026-05-28",
-      "source_quote": "Summary Prospectus May 28, 2026",
+      "source_quote": "Summary Prospectus\n\nMay 28, 2026",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -52,7 +52,14 @@
     "exposure": {
       "objective_statement": {
         "value": "The Corgi Brazil 2x Daily ETF (the \"Fund\") seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the iShares MSCI Brazil ETF (the \"Underlying ETF\").",
-        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the iShares MSCI Brazil ETF (the \"Underlying ETF\").",
+        "source_quote": "The Corgi Brazil 2x Daily ETF (the \"Fund\") seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the iShares MSCI Brazil ETF (the \"Underlying ETF\").",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the iShares MSCI Brazil ETF",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -66,14 +73,14 @@
       },
       "underlying_type": {
         "value": "etf",
-        "source_quote": "daily performance of the iShares MSCI Brazil ETF (the \"Underlying ETF\")",
+        "source_quote": "two times (2x) the daily performance of the iShares MSCI Brazil ETF (the \"Underlying ETF\")",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "two times (2x) the daily performance of the iShares MSCI Brazil ETF",
+        "source_quote": "correlate to two times (2x) the daily performance of the iShares MSCI Brazil ETF",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -87,8 +94,8 @@
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "seeks daily investment results",
-        "section": "Investment Objective",
+        "source_quote": "The Fund will generally rebalance its exposure each trading day",
+        "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
       }
@@ -207,7 +214,7 @@
           "futures",
           "options"
         ],
-        "source_quote": "primarily through total return swap agreements with major financial institutions... The Fund may also obtain leveraged exposure through exchange-traded equity futures contracts and exchange-traded options contracts",
+        "source_quote": "primarily through total return swap agreements with major financial institutions ... The Fund may also obtain leveraged exposure through exchange-traded equity futures contracts and exchange-traded options contracts",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null

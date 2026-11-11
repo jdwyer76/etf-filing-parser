@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T21:48:02+00:00",
+  "extracted_at": "2026-11-11T21:53:58+00:00",
   "metadata": {
     "cik": "0001408970",
     "series_id": "S000077183",
@@ -31,7 +31,7 @@
     "adviser": {
       "value": "AdvisorShares Investments, LLC",
       "source_quote": "AdvisorShares Investments, LLC (the “Advisor”) has contractually agreed to waive its fees and/or reimburse expenses",
-      "section": "Fund Fees and Expenses",
+      "section": "Fees and Expenses",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -57,6 +57,13 @@
         "confidence": "high",
         "not_found_reason": null
       },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results that, before fees and expenses, correspond to approximately two times (2x) the daily total return of the US Cannabis ETF.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
       "underlying_reference": {
         "value": "AdvisorShares Pure US Cannabis ETF",
         "source_quote": "approximately two times (2x) the return of AdvisorShares Pure US Cannabis ETF (the “US Cannabis ETF”), an affiliated exchange-traded fund",
@@ -66,14 +73,14 @@
       },
       "underlying_type": {
         "value": "etf",
-        "source_quote": "the return of AdvisorShares Pure US Cannabis ETF (the “US Cannabis ETF”), an affiliated exchange-traded fund (“ETF”)",
+        "source_quote": "AdvisorShares Pure US Cannabis ETF (the “US Cannabis ETF”), an affiliated exchange-traded fund (“ETF”)",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "approximately two times (2x) the daily total return of the US Cannabis ETF",
+        "source_quote": "correspond to approximately two times (2x) the daily total return of the US Cannabis ETF",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -97,35 +104,35 @@
       "management_fee_pct": {
         "value": 0.85,
         "source_quote": "MANAGEMENT FEES | 0.85%",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "distribution_12b1_pct": {
         "value": 0.0,
         "source_quote": "DISTRIBUTION (12b-1) FEES | 0.00%",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "other_expenses_pct": {
         "value": 0.34,
         "source_quote": "OTHER EXPENSES | 0.34%",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "acquired_fund_fees_pct": {
         "value": 0.01,
         "source_quote": "ACQUIRED FUND FEES AND EXPENSES (a) | 0.01%",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "total_gross_expense_pct": {
         "value": 1.2,
         "source_quote": "TOTAL ANNUAL OPERATING EXPENSES (b) | 1.20%",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -138,8 +145,8 @@
       },
       "expense_cap_pct": {
         "value": 0.95,
-        "source_quote": "to keep net expenses (excluding amounts payable pursuant to any plan adopted in accordance with Rule 12b-1, interest expense, taxes, ...) from exceeding 0.95% of the Fund’s average daily net assets",
-        "section": "Fund Fees and Expenses",
+        "source_quote": "to keep net expenses (excluding amounts payable pursuant to any plan adopted in accordance with Rule 12b-1, interest expense, taxes, brokerage commissions, acquired fund fees and expenses, other expenditures which are capitalized in accordance with generally accepted accounting principles, and extraordinary expenses) from exceeding 0.95% of the Fund’s average daily net assets",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -154,21 +161,21 @@
           "extraordinary"
         ],
         "source_quote": "excluding amounts payable pursuant to any plan adopted in accordance with Rule 12b-1, interest expense, taxes, brokerage commissions, acquired fund fees and expenses, other expenditures which are capitalized in accordance with generally accepted accounting principles, and extraordinary expenses",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_swap_cost_pct": {
         "value": 6.96,
         "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, was 6.96% for the most recent fiscal year",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_cost_basis": {
         "value": "actual",
         "source_quote": "was 6.96% for the most recent fiscal year",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -182,28 +189,28 @@
       "fee_waiver_pct": {
         "value": 0.23,
         "source_quote": "FEE WAIVER/EXPENSE REIMBURSEMENT (c) | -0.23%",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "net_expense_pct": {
         "value": 0.97,
         "source_quote": "TOTAL ANNUAL OPERATING EXPENSES AFTER WAIVER/REIMBURSEMENT | 0.97%",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_type": {
         "value": "contractual",
         "source_quote": "has contractually agreed to waive its fees and/or reimburse expenses",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_expiry_date": {
         "value": "2027-11-01",
         "source_quote": "for at least one year from the date of this Prospectus",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "medium",
         "not_found_reason": null
       }

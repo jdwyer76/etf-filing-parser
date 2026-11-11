@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T20:48:43+00:00",
+  "extracted_at": "2026-11-11T21:54:06+00:00",
   "metadata": {
     "cik": "0001928561",
     "series_id": "S000098000",
@@ -36,11 +36,11 @@
       "not_found_reason": null
     },
     "inception_date": {
-      "value": null,
-      "source_quote": null,
-      "section": null,
-      "confidence": null,
-      "not_found_reason": "not_disclosed"
+      "value": "2026-01-01",
+      "source_quote": "Each has served as portfolio manager since the Fund’s inception in January 2026.",
+      "section": "Management",
+      "confidence": "medium",
+      "not_found_reason": null
     },
     "prospectus_date": {
       "value": "2026-01-20",
@@ -52,6 +52,13 @@
     "exposure": {
       "objective_statement": {
         "value": "The Fund’s primary investment objective is to provide capital appreciation.",
+        "source_quote": "The Fund’s primary investment objective is to provide capital appreciation.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "other",
         "source_quote": "The Fund’s primary investment objective is to provide capital appreciation.",
         "section": "Investment Objective",
         "confidence": "high",
@@ -208,7 +215,7 @@
           "direct_holdings",
           "other"
         ],
-        "source_quote": "The Fund will seek exposure to these asset classes through utilization of one or more of the following investment instruments: ... Exchange-traded products ... Exchange-traded funds ... Equity and debt securities ... Structured products ... Options.",
+        "source_quote": "The Fund will seek exposure to these asset classes through utilization of one or more of the following investment instruments:",
         "section": "Principal Investment Strategies",
         "confidence": "medium",
         "not_found_reason": null
@@ -222,5 +229,7 @@
       }
     }
   },
-  "check_flags": []
+  "check_flags": [
+    "info:out_of_universe:other"
+  ]
 }

@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 T = TypeVar("T")
 
-SCHEMA_VERSION = "0.3.0"
+SCHEMA_VERSION = "0.4.0"
 
 
 # ---------------------------------------------------------------------------
@@ -70,6 +70,12 @@ class UnderlyingType(str, Enum):
     volatility = "volatility"
     crypto = "crypto"
     other = "other"
+
+
+class ObjectiveType(str, Enum):
+    daily_return_multiple = "daily_return_multiple"  # 2x / -1x / 3x the daily return of X
+    income_strategy = "income_strategy"              # e.g. a multiple of option-selling income
+    other = "other"                                  # anything else (volatility premium, etc.)
 
 
 class Direction(str, Enum):
@@ -131,6 +137,10 @@ class FeeLine(BaseModel):
 class Exposure(BaseModel):
     objective_statement: Extracted[str] = Field(
         description="The fund's investment objective, verbatim."
+    )
+    objective_type: Extracted[ObjectiveType] = Field(
+        description="Whether the objective is a multiple of an asset's daily return, "
+                    "an income strategy, or something else."
     )
     underlying_reference: Extracted[str] = Field(
         description="Name of the index, stock, or asset the fund tracks."
@@ -302,6 +312,11 @@ def run_checks(x: FundExtraction) -> list[str]:
     # Indirect cost needs its basis, so actual and estimated figures aren't mixed
     if _v(c.indirect_swap_cost_pct) is not None and c.indirect_cost_basis.value is None:
         flags.append("review:indirect_cost_missing_basis")
+
+    # Universe precision: only daily return multiples belong in this dataset
+    obj = x.exposure.objective_type.value
+    if obj is not None and obj != ObjectiveType.daily_return_multiple:
+        flags.append(f"info:out_of_universe:{obj.value}")
 
     # Leverage sanity
     lev = _v(x.exposure.leverage_multiple)

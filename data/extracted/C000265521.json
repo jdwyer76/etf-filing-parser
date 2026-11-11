@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T20:48:51+00:00",
+  "extracted_at": "2026-11-11T21:54:15+00:00",
   "metadata": {
     "cik": "0002078265",
     "series_id": "S000096626",
@@ -23,14 +23,14 @@
     },
     "ticker": {
       "value": "FDRX",
-      "source_quote": "Nasdaq Stock Market, LLC : FDRX",
+      "source_quote": "Founder-Led 2x Daily ETF\n\nFDRX",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
     },
     "adviser": {
       "value": "Corgi Strategies, LLC",
-      "source_quote": "Corgi Strategies, LLC serves as investment adviser to the Fund.",
+      "source_quote": "Corgi Strategies, LLC serves as investment\n adviser to the Fund.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
@@ -44,50 +44,57 @@
     },
     "prospectus_date": {
       "value": "2026-01-22",
-      "source_quote": "December 30, 2025 as amended January 22, 2026",
+      "source_quote": "December 30, 2025\n\nas amended January 22, 2026",
       "section": "Cover",
       "confidence": "medium",
       "not_found_reason": null
     },
     "exposure": {
       "objective_statement": {
-        "value": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of the Founder-Led Index (the \"Index\").",
-        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of the Founder-Led Index (the \"Index\").",
+        "value": "The Founder-Led 2x Daily ETF (the \"Fund\")\n seeks daily investment results, before fees\n and expenses, that correspond to two times\n (2x) the daily performance of the\n Founder-Led Index (the \"Index\").",
+        "source_quote": "seeks daily investment results, before fees\n and expenses, that correspond to two times\n (2x) the daily performance of the\n Founder-Led Index (the \"Index\").",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees\n and expenses, that correspond to two times\n (2x) the daily performance of the\n Founder-Led Index (the \"Index\").",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_reference": {
         "value": "Founder-Led Index",
-        "source_quote": "two times (2x) the daily performance of the Founder-Led Index (the \"Index\")",
+        "source_quote": "the daily performance of the\n Founder-Led Index (the \"Index\")",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "equity_index",
-        "source_quote": "The Index measures the performance of U.S. publicly traded, founder-led companies.",
+        "source_quote": "The Index measures the performance of U.S.\n publicly traded, founder-led companies.",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "two times (2x) the daily performance of the Founder-Led Index",
+        "source_quote": "two times\n (2x) the daily performance of the\n Founder-Led Index",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "On a day when the Index rises, the Fund is designed to gain roughly twice as much as the Index.",
+        "source_quote": "On a day when the Index rises, the Fund is\n designed to gain roughly twice as much as\n the Index.",
         "section": "Important information about the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "Because the Fund resets its exposure each trading day",
+        "source_quote": "Because the Fund\n resets its exposure each trading day",
         "section": "Important information about the Fund",
         "confidence": "high",
         "not_found_reason": null
@@ -103,7 +110,7 @@
       },
       "distribution_12b1_pct": {
         "value": 0.0,
-        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
+        "source_quote": "Distribution and/or Service\n (12b-1) Fees | 0.00%",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -120,11 +127,11 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_disclosed"
+        "not_found_reason": "not_applicable"
       },
       "total_gross_expense_pct": {
         "value": 1.08,
-        "source_quote": "Total Annual Fund Operating Expenses | 1.08%",
+        "source_quote": "Total Annual Fund Operating\n Expenses | 1.08%",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -169,7 +176,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "fee_waiver_pct": {
         "value": null,
@@ -207,7 +214,7 @@
           "futures",
           "direct_holdings"
         ],
-        "source_quote": "including total return swaps on the Index and on baskets of Index constituents, and may also use exchange-traded equity index futures and other equity-linked instruments. From time to time... the Fund may hold some Index constituents directly.",
+        "source_quote": "including total return\n swaps on the Index and on baskets of Index\n constituents, and may also use\n exchange-traded equity index futures and\n other equity-linked instruments. From time\n to time, and when operationally efficient,\n the Fund may hold some Index constituents\n directly.",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null

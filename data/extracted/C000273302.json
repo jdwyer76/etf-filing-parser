@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T20:50:24+00:00",
+  "extracted_at": "2026-11-11T21:56:32+00:00",
   "metadata": {
     "cik": "0002078265",
     "series_id": "S000102792",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "Corgi U.S. Healthcare 2x Daily ETF",
-      "source_quote": "Corgi U.S. Healthcare 2x Daily ETF",
-      "section": "Cover",
+      "source_quote": "The Corgi U.S. Healthcare 2x Daily ETF (the \"Fund\") seeks daily investment results",
+      "section": "Investment Objective",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -44,7 +44,7 @@
     },
     "prospectus_date": {
       "value": "2026-05-28",
-      "source_quote": "Summary Prospectus May 28, 2026",
+      "source_quote": "Summary Prospectus\n\nMay 28, 2026",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -52,7 +52,14 @@
     "exposure": {
       "objective_statement": {
         "value": "The Corgi U.S. Healthcare 2x Daily ETF (the \"Fund\") seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the State Street Health Care Select Sector SPDR Fund (the \"Underlying ETF\").",
-        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the State Street Health Care Select Sector SPDR Fund (the \"Underlying ETF\")",
+        "source_quote": "The Corgi U.S. Healthcare 2x Daily ETF (the \"Fund\") seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the State Street Health Care Select Sector SPDR Fund (the \"Underlying ETF\").",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the State Street Health Care Select Sector SPDR Fund",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -73,22 +80,22 @@
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "two times (2x) the daily performance of the State Street Health Care Select Sector SPDR Fund",
+        "source_quote": "correlate to two times (2x) the daily performance",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "correlate to two times (2x) the daily performance of the State Street Health Care Select Sector SPDR Fund",
+        "source_quote": "correlate to two times (2x) the daily performance",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund will generally rebalance its exposure each trading day in order to seek to maintain approximately two times (2x) the daily performance",
-        "section": "Principal Investment Strategies",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       }
@@ -207,7 +214,7 @@
           "futures",
           "options"
         ],
-        "source_quote": "primarily through total return swap agreements with major financial institutions... The Fund may also obtain leveraged exposure through exchange-traded equity futures contracts and exchange-traded options contracts",
+        "source_quote": "primarily through total return swap agreements with major financial institutions ... The Fund may also obtain leveraged exposure through exchange-traded equity futures contracts and exchange-traded options contracts",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null

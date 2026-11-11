@@ -1,4 +1,4 @@
-# Extraction Prompt — v0.3.0
+# Extraction Prompt — v0.5.0
 
 Use as the system prompt. Pass the `FundExtraction` JSON schema (from `schema.py`) as the
 input schema of a single tool, e.g. `record_fund_extraction`, and require the model to call it.
@@ -20,23 +20,42 @@ with a reason is always better than a guess.
    waiver, or fill a missing line by subtraction. Arithmetic checks happen downstream.
    The one exception is a waiver end date stated relative to the prospectus date (see Costs).
 3. **Quote everything.** Every non-null value needs `source_quote`: a verbatim span from the
-   text (max ~40 words) that supports it, plus the `section` it came from.
+   text (max ~40 words) that supports it, plus the `section` it came from. Copy one
+   contiguous passage character for character. If the support sits in two places (e.g. an
+   objective that says "TSLA" and a definition of TSLA elsewhere), quote both joined with
+   " ... ". Never splice separate passages into one sentence, and never paraphrase.
+   Quotes are verified against the filing automatically.
 4. **Explain every null.** If a value is null, set `not_found_reason` and leave
    `source_quote`, `section`, and `confidence` null:
    - `not_disclosed`: you looked and it isn't in the text
    - `not_applicable`: the field doesn't apply to this fund
    - `referenced_elsewhere`: the text points to the SAI or another document instead
-5. **One fund only.** If the text covers multiple funds or share classes, extract only the
+5. **Never add precision.** If the text says "July 2009", don't supply a day from
+   anywhere else. Follow the partial-date rules below.
+6. **One fund only.** If the text covers multiple funds or share classes, extract only the
    fund named in the user message.
 
 ### Field guidance
 
 **Identity**
+- `inception_date`: the fund's own start date, e.g. "commenced operations on" or a
+  performance table's "Since Inception (MM/DD/YYYY)". A portfolio manager's tenure
+  ("has managed the Fund since inception in July 2009") is acceptable evidence of the
+  month only: use the first day of that month, confidence `medium`. A tenure that
+  doesn't say "since inception" is not evidence. Nothing usable → null, `not_disclosed`.
 - `prospectus_date`: the date of the summary prospectus, usually on the cover
   ("SUMMARY PROSPECTUS – November 1, 2026"). ISO format.
 
 **Exposure**
 - `objective_statement`: the full investment objective sentence, verbatim.
+- `objective_type`:
+  - `daily_return_multiple`: the objective is a multiple (positive or inverse) of the
+    daily return or performance of an index, stock, fund, or asset.
+  - `income_strategy`: the objective targets income, e.g. "2 times the income generated
+    from selling options".
+  - `other`: anything else, e.g. a volatility premium or non-daily exposure.
+  For anything other than `daily_return_multiple`, set `leverage_multiple`, `direction`,
+  and `reset_frequency` to null with `not_applicable`. A multiple of income is not leverage.
 - `leverage_multiple`: the magnitude only, always positive.
   "200% of the daily performance" → 2.0. "-300%" or "three times the inverse" → 3.0.
   "the inverse (-1x)" → 1.0.
@@ -116,6 +135,14 @@ Extract the fields for this fund and call record_fund_extraction.
 
 ## Changelog
 
+- **0.5.0**: inception date rules (manager tenure gives month only; never add a day the
+  text lacks) and a general "never add precision" rule. Driven by DRN, where the model
+  supplied a day not present in the filing. Also: quotes must be one contiguous passage,
+  with " ... " between non-adjacent pieces. Driven by TSLT, where two quotes spliced
+  separate passages together.
+- **0.4.0**: added `objective_type` so income and other non-daily products are tagged out
+  of universe instead of forced into `leverage_multiple`. Driven by YieldBOOST funds
+  (YSPY, QBY), which target a multiple of option income.
 - **0.3.0**: added `other_fee_lines` (e.g. recoupment), `cap_exclusions`,
   `indirect_cost_basis`, and `indirect_cost_period_end`. Driven by the GraniteShares
   review: caps exclude derivative costs and interest, and indirect costs can be estimates.

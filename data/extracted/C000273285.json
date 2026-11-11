@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T20:50:42+00:00",
+  "extracted_at": "2026-11-11T21:56:50+00:00",
   "metadata": {
     "cik": "0002078265",
     "series_id": "S000102775",
@@ -16,14 +16,14 @@
   "extraction": {
     "fund_name": {
       "value": "Corgi All World 2x Daily ETF",
-      "source_quote": "Corgi All World 2x Daily ETF",
-      "section": "Cover",
+      "source_quote": "The Corgi All World 2x Daily ETF (the \"Fund\") seeks daily investment results",
+      "section": "Investment Objective",
       "confidence": "high",
       "not_found_reason": null
     },
     "ticker": {
       "value": "WX",
-      "source_quote": "Cboe BZX Exchange, Inc. — WX",
+      "source_quote": "Corgi All World 2x Daily ETF\n\nWX",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -52,7 +52,14 @@
     "exposure": {
       "objective_statement": {
         "value": "The Corgi All World 2x Daily ETF (the \"Fund\") seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the Vanguard Total World Stock Index Fund ETF (the \"Underlying ETF\").",
-        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the Vanguard Total World Stock Index Fund ETF (the \"Underlying ETF\")",
+        "source_quote": "The Corgi All World 2x Daily ETF (the \"Fund\") seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the Vanguard Total World Stock Index Fund ETF (the \"Underlying ETF\").",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance of the Vanguard Total World Stock Index Fund ETF",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -66,14 +73,14 @@
       },
       "underlying_type": {
         "value": "etf",
-        "source_quote": "the Vanguard Total World Stock Index Fund ETF (the \"Underlying ETF\")",
+        "source_quote": "two times (2x) the daily performance of the Vanguard Total World Stock Index Fund ETF (the \"Underlying ETF\")",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "two times (2x) the daily performance",
+        "source_quote": "correlate to two times (2x) the daily performance of the Vanguard Total World Stock Index Fund ETF",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -87,7 +94,7 @@
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "seeks daily investment results",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correlate to two times (2x) the daily performance",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -120,7 +127,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "total_gross_expense_pct": {
         "value": 0.2,
@@ -169,7 +176,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_disclosed"
+        "not_found_reason": "not_applicable"
       },
       "fee_waiver_pct": {
         "value": null,

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T20:48:35+00:00",
+  "extracted_at": "2026-11-11T21:53:45+00:00",
   "metadata": {
     "cik": "0001970751",
     "series_id": "S000083083",
@@ -16,7 +16,7 @@
   "extraction": {
     "fund_name": {
       "value": "Miller Value Partners Leverage ETF",
-      "source_quote": "Miller Value Partners Leverage ETF Class (Ticker Symbol): MVPL Listed on NYSE Arca, Inc.",
+      "source_quote": "Miller Value Partners Leverage ETF Class (Ticker Symbol): MVPL",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -57,18 +57,25 @@
         "confidence": "high",
         "not_found_reason": null
       },
+      "objective_type": {
+        "value": "other",
+        "source_quote": "The Miller Value Partners Leverage ETF seeks capital appreciation over a multi-year horizon.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
       "underlying_reference": {
         "value": "S&P 500 Index",
-        "source_quote": "ETFs that provide unleveraged or leveraged exposure to the S&P 500 Index",
+        "source_quote": "investing in ETFs that provide unleveraged or leveraged exposure to the S&P 500 Index",
         "section": "Principal Investment Strategies",
-        "confidence": "high",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "equity_index",
         "source_quote": "The Index is a float-adjusted, market-capitalization weighted index that includes the stocks of the 500 leading U.S.-listed large-cap issuers.",
         "section": "Principal Investment Strategies",
-        "confidence": "high",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "leverage_multiple": {
@@ -79,53 +86,53 @@
         "not_found_reason": "not_applicable"
       },
       "direction": {
-        "value": "long",
-        "source_quote": "invests in Leveraged ETFs that seek daily leveraged exposure equal to 200% of the S&P 500® Index",
-        "section": "Important Information About the Fund",
-        "confidence": "medium",
-        "not_found_reason": null
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "reset_frequency": {
-        "value": "daily",
-        "source_quote": "The Fund invests in Leveraged ETFs that “reset” daily, meaning that they are designed to achieve their stated objectives on a daily basis.",
-        "section": "Principal Risks",
-        "confidence": "medium",
-        "not_found_reason": null
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       }
     },
     "costs": {
       "management_fee_pct": {
         "value": 0.88,
         "source_quote": "Management Fee | 0.88 | %",
-        "section": "Fees and Expenses of the Fund",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "distribution_12b1_pct": {
         "value": 0.0,
         "source_quote": "Distribution and Service (12b-1) Fees | None",
-        "section": "Fees and Expenses of the Fund",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "other_expenses_pct": {
         "value": 0.0,
         "source_quote": "Other Expenses | 0.00 | %",
-        "section": "Fees and Expenses of the Fund",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "acquired_fund_fees_pct": {
         "value": 0.84,
         "source_quote": "Acquired Fund Fees and Expenses (1) | 0.84 | %",
-        "section": "Fees and Expenses of the Fund",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "total_gross_expense_pct": {
         "value": 1.72,
         "source_quote": "Total Annual Fund Operating Expenses | 1.72 | %",
-        "section": "Fees and Expenses of the Fund",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -169,7 +176,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_disclosed"
+        "not_found_reason": "not_applicable"
       },
       "fee_waiver_pct": {
         "value": null,
@@ -219,5 +226,7 @@
       }
     }
   },
-  "check_flags": []
+  "check_flags": [
+    "info:out_of_universe:other"
+  ]
 }

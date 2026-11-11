@@ -1,0 +1,236 @@
+{
+  "schema_version": "0.4.0",
+  "prompt_version": "0.5.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-11T21:46:29+00:00",
+  "metadata": {
+    "cik": "0001884021",
+    "series_id": "S000082325",
+    "class_id": "C000245626",
+    "trust_name": "Volatility Shares Trust",
+    "accession_number": "0001213900-26-072188",
+    "form_type": "497K",
+    "filing_date": "2026-06-26",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1884021/000121390026072188/ea0295205-03_497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "2x Ether ETF",
+      "source_quote": "The 2x Ether ETF (the “Fund” or “ETHU”) seeks daily investment results",
+      "section": "Investment Objective",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "ETHU",
+      "source_quote": "2x Ether ETF Trading Symbol: ETHU",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Volatility Shares LLC",
+      "source_quote": "The investment adviser to the Fund and the ETHU Subsidiary is Volatility Shares LLC (the “Adviser”).",
+      "section": "Principal Investment Strategies",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2024-06-03",
+      "source_quote": "Since Inception (6/3/2024)",
+      "section": "Performance",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-06-26",
+      "source_quote": "June 26, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The 2x Ether ETF (the “Fund” or “ETHU”) seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of ether.",
+        "source_quote": "The 2x Ether ETF (the “Fund” or “ETHU”) seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of ether.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of ether",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "ether",
+        "source_quote": "two times (2x) the daily performance of ether",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "crypto",
+        "source_quote": "Ether is a digital asset that is created and transmitted through the operations of the peer-to-peer “Ethereum Network,”",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (2x) the daily performance of ether",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "correspond to two times (2x) the daily performance of ether",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "two times (2x) the return of the price of ether for a single day, not for any other period",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.85,
+        "source_quote": "Management Fees | 1.85%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 1.12,
+        "source_quote": "Other Expenses | 1.12%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.0,
+        "source_quote": "Acquired Fund Fees and Expenses | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 2.97,
+        "source_quote": "Total Annual Fund Operating Expenses | 2.97%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "instruments": {
+        "value": [
+          "futures",
+          "swaps",
+          "options",
+          "other_etfs",
+          "other"
+        ],
+        "source_quote": "“Ether-Linked Instruments” means: (i) Ether Futures Contracts; (ii) shares of other ether-linked exchange-traded products registered under the Securities Act of 1933",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}
