@@ -92,7 +92,7 @@ def build_tool() -> dict:
 # Extraction
 # ---------------------------------------------------------------------------
 
-def call_model(client, model: str, system: str, tool: dict, messages: list) -> tuple[dict, object]:
+def call_model(client, model: str, system: str, tool: dict, messages: list):
     """Let the model pick the tool (some models reject forced tool_choice).
     If it answers in text instead, nudge it once."""
     def create(msgs):
@@ -106,28 +106,53 @@ def call_model(client, model: str, system: str, tool: dict, messages: list) -> t
         )
 
     resp = create(messages)
+    responses, nudged = [resp], False
     block = next((b for b in resp.content if b.type == "tool_use"), None)
     if block is None:
+        nudged = True
         messages = messages + [
             {"role": "assistant", "content": resp.content},
             {"role": "user", "content": f"Call {TOOL_NAME} now with your extraction. No other text."},
         ]
         resp = create(messages)
+        responses.append(resp)
         block = next((b for b in resp.content if b.type == "tool_use"), None)
     if block is None:
-        raise RuntimeError("Model did not call the extraction tool.")
-    return block, resp
+        raise ExtractionFailed(["no_tool_call"], responses)
+    return block, responses, nudged
+
+
+class ExtractionFailed(Exception):
+    def __init__(self, reasons: list[str], responses: list):
+        super().__init__("; ".join(reasons))
+        self.reasons, self.responses = reasons, responses
+
+
+def summarize_validation_error(e: ValidationError) -> str:
+    """Compact, loggable list of the fields that failed, e.g.
+    'schema:costs.waiver_expiry_date.value(date_from_datetime_parsing)'."""
+    parts = []
+    for err in e.errors():
+        loc = ".".join(str(p) for p in err["loc"])
+        parts.append(f"{loc}({err['type']})")
+    unique = sorted(set(parts))
+    more = f"+{len(unique) - 4} more" if len(unique) > 4 else ""
+    return "schema:" + "|".join(unique[:4]) + more
 
 
 def extract_one(client, model: str, system: str, user_msg: str, tool: dict):
-    """Returns (FundExtraction, usage dicts, retried?). One retry on schema errors."""
+    """Returns (FundExtraction, responses, retry reasons). One retry on schema errors.
+    Reasons are logged so retry patterns can be diagnosed later."""
     messages = [{"role": "user", "content": user_msg}]
-    usages = []
-    block, resp = call_model(client, model, system, tool, messages)
-    usages.append(resp.usage)
+    reasons: list[str] = []
+    block, responses, nudged = call_model(client, model, system, tool, messages)
+    if nudged:
+        reasons.append("no_tool_call")
+    resp = responses[-1]
     try:
-        return FundExtraction.model_validate(block.input), usages, False
+        return FundExtraction.model_validate(block.input), responses, reasons
     except ValidationError as e:
+        reasons.append(summarize_validation_error(e))
         messages += [
             {"role": "assistant", "content": resp.content},
             {"role": "user", "content": [{
@@ -137,9 +162,15 @@ def extract_one(client, model: str, system: str, user_msg: str, tool: dict):
                 "content": f"Schema validation failed. Fix these and call the tool again:\n{e}",
             }]},
         ]
-        block, resp = call_model(client, model, system, tool, messages)
-        usages.append(resp.usage)
-        return FundExtraction.model_validate(block.input), usages, True
+        block, more, nudged = call_model(client, model, system, tool, messages)
+        responses += more
+        if nudged:
+            reasons.append("no_tool_call")
+        try:
+            return FundExtraction.model_validate(block.input), responses, reasons
+        except ValidationError as e2:
+            reasons.append("final_" + summarize_validation_error(e2))
+            raise ExtractionFailed(reasons, responses)
 
 
 GENERIC_NAME = re.compile(
@@ -283,18 +314,39 @@ def record_id(row: dict) -> str:
     return row.get("class_id") or row["series_id"]
 
 
-def log_run(row: dict, model: str, prompt_version: str, usages, status: str,
-            retried: bool, n_flags: int) -> None:
+RUN_LOG_HEADER = ["timestamp", "id", "ticker", "model", "prompt_version", "status",
+                  "retried", "input_tokens", "output_tokens", "n_flags", "retry_reason"]
+
+
+def _migrate_run_log() -> None:
+    """Older runs.csv files lack retry_reason; add the column without losing history."""
+    if not RUN_LOG.exists():
+        return
+    with open(RUN_LOG, newline="") as f:
+        rows = list(csv.reader(f))
+    if not rows or rows[0] == RUN_LOG_HEADER:
+        return
+    with open(RUN_LOG, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(RUN_LOG_HEADER)
+        for r in rows[1:]:
+            w.writerow(r + [""] * (len(RUN_LOG_HEADER) - len(r)))
+
+
+def log_run(row: dict, model: str, prompt_version: str, responses, status: str,
+            reasons: list[str], n_flags: int) -> None:
+    _migrate_run_log()
     new = not RUN_LOG.exists()
+    usages = [r.usage for r in responses]
     with open(RUN_LOG, "a", newline="") as f:
         w = csv.writer(f)
         if new:
-            w.writerow(["timestamp", "id", "ticker", "model", "prompt_version", "status",
-                        "retried", "input_tokens", "output_tokens", "n_flags"])
+            w.writerow(RUN_LOG_HEADER)
         w.writerow([
             datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            record_id(row), row.get("ticker"), model, prompt_version, status, retried,
+            record_id(row), row.get("ticker"), model, prompt_version, status, bool(reasons),
             sum(u.input_tokens for u in usages), sum(u.output_tokens for u in usages), n_flags,
+            " ; ".join(reasons),
         ])
 
 
@@ -335,7 +387,7 @@ def main() -> None:
         rows = rows[: args.limit]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    status_count, flag_count = Counter(), Counter()
+    status_count, flag_count, retry_count = Counter(), Counter(), Counter()
 
     for i, row in enumerate(rows, 1):
         rid = record_id(row)
@@ -366,11 +418,16 @@ def main() -> None:
         )
 
         try:
-            extraction, usages, retried = extract_one(client, args.model, system, user_msg, tool)
-        except (ValidationError, RuntimeError, anthropic.APIError) as e:
-            print(f"{label} ! failed: {str(e)[:200]}")
+            extraction, responses, reasons = extract_one(client, args.model, system, user_msg, tool)
+        except ExtractionFailed as e:
+            print(f"{label} ! failed: {'; '.join(e.reasons)[:200]}")
             status_count["failed"] += 1
-            log_run(row, args.model, prompt_version, [], "failed", False, 0)
+            log_run(row, args.model, prompt_version, e.responses, "failed", e.reasons, 0)
+            continue
+        except anthropic.APIError as e:
+            print(f"{label} ! API error: {str(e)[:200]}")
+            status_count["failed"] += 1
+            log_run(row, args.model, prompt_version, [], "failed", [f"api:{type(e).__name__}"], 0)
             continue
 
         flags = (run_checks(extraction) + header_checks(extraction, row)
@@ -384,16 +441,24 @@ def main() -> None:
             check_flags=flags,
         )
         out_path.write_text(record.model_dump_json(indent=2))
-        log_run(row, args.model, prompt_version, usages, "ok", retried, len(flags))
+        log_run(row, args.model, prompt_version, responses, "ok", reasons, len(flags))
+        for r in reasons:
+            kind, _, fields = r.partition(":")
+            for fld in (fields.split("|") if fields else [""]):
+                retry_count[f"{kind}:{fld.split('(')[0]}" if fld else kind] += 1
 
         status_count["ok"] += 1
         for f in flags:
             flag_count[":".join(f.split(":")[:2])] += 1
         n_review = sum(f.startswith("review:") for f in flags)
-        print(f"{label} ok{' (retried)' if retried else ''}, {n_review} to review, "
-              f"{len(flags) - n_review} info")
+        retry_note = f" (retried: {'; '.join(reasons)[:120]})" if reasons else ""
+        print(f"{label} ok{retry_note}, {n_review} to review, {len(flags) - n_review} info")
 
     print("\nSummary:", dict(status_count))
+    if retry_count:
+        print("Retry reasons:")
+        for name, n in retry_count.most_common():
+            print(f"  {name}: {n}")
     if flag_count:
         print("Flags:")
         for name, n in flag_count.most_common():
