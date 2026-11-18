@@ -1,4 +1,4 @@
-# Extraction Prompt — v0.5.0
+# Extraction Prompt — v0.6.0
 
 Use as the system prompt. Pass the `FundExtraction` JSON schema (from `schema.py`) as the
 input schema of a single tool, e.g. `record_fund_extraction`, and require the model to call it.
@@ -38,6 +38,9 @@ with a reason is always better than a guess.
 ### Field guidance
 
 **Identity**
+- `fund_name`: the fund's current name. If the text gives a former name ("Direxion Daily
+  Real Estate Bull 3X ETF (formerly the Direxion Daily Real Estate Bull 3X Shares)"),
+  use the name outside the "formerly" parenthetical. Never return a former name.
 - `inception_date`: the fund's own start date, e.g. "commenced operations on" or a
   performance table's "Since Inception (MM/DD/YYYY)". A portfolio manager's tenure
   ("has managed the Fund since inception in July 2009") is acceptable evidence of the
@@ -102,7 +105,19 @@ with a reason is always better than a guess.
   - Ongoing with no end ("until terminated") and no period: null, `not_disclosed`.
 
 **Implementation** (from "Principal Investment Strategies")
-- `instruments`: every instrument type the fund says it principally uses.
+- `primary_instruments`: how the fund obtains its leveraged or inverse exposure. Use this
+  order of precedence and stop at the first that applies:
+  1. An explicit statement such as "The financial instruments in which the Fund most
+     commonly invests are swap agreements and futures" → exactly those.
+  2. Otherwise, how Principal Investment Strategies says the fund gets its exposure
+     ("the Fund will enter into swap agreements on TSLA" → `swaps`).
+  3. Only if nothing else exists, the 80% policy sentence ("invests at least 80% of its
+     net assets in ... financial instruments, such as swap agreements and options").
+     It is compliance language, so use confidence `medium`.
+  Never include anything introduced by "may" or "may also", and never include cash
+  management (money market funds, T-bills, or ETFs held as collateral or cash).
+- `permitted_instruments`: instruments the fund says it "may" or "may also" use,
+  excluding cash management. None → null, `not_applicable`.
 - `swap_counterparties`: only institutions named in the text. Summary prospectuses
   usually don't name them, so expect `not_disclosed` most of the time. Never fill this
   from general knowledge.
@@ -135,6 +150,10 @@ Extract the fields for this fund and call record_fund_extraction.
 
 ## Changelog
 
+- **0.6.0**: split `instruments` into `primary_instruments` (with a precedence rule) and
+  `permitted_instruments`; fund name must be the current name, never a "formerly" name.
+  Driven by eval labeling: the model listed every permitted instrument, and DRN returned
+  its former name at high confidence.
 - **0.5.0**: inception date rules (manager tenure gives month only; never add a day the
   text lacks) and a general "never add precision" rule. Driven by DRN, where the model
   supplied a day not present in the filing. Also: quotes must be one contiguous passage,

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:44:05+00:00",
+  "extracted_at": "2026-11-18T16:01:13+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000027486",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "Direxion Daily Healthcare Bull 3X ETF",
-      "source_quote": "Direxion Daily Healthcare Bull 3X ETF",
-      "section": "Cover",
+      "source_quote": "The Direxion Daily Healthcare Bull 3X ETF (formerly the Direxion Daily Healthcare Bull 3X Shares) (the “Fund”)",
+      "section": "Important Information Regarding the Fund",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -30,7 +30,7 @@
     },
     "adviser": {
       "value": "Rafferty Asset Management, LLC",
-      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
@@ -51,7 +51,7 @@
     },
     "exposure": {
       "objective_statement": {
-        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
@@ -66,7 +66,7 @@
       },
       "underlying_reference": {
         "value": "Health Care Select Sector Index",
-        "source_quote": "magnify the daily performance of the Health Care Select Sector Index (the \"Index\")",
+        "source_quote": "the Fund’s objective is to magnify the daily performance of the Health Care Select Sector Index (the \"Index\")",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
@@ -80,14 +80,14 @@
       },
       "leverage_multiple": {
         "value": 3.0,
-        "source_quote": "of 300% of the daily\nperformance of the Index",
+        "source_quote": "of 300% of the daily\nperformance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "of 300% of the daily\nperformance of the Index",
+        "source_quote": "of 300% of the daily\nperformance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -208,14 +208,22 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
-          "futures",
-          "other_etfs",
-          "direct_holdings"
+          "futures"
         ],
-        "source_quote": "invests at least 80% of its net assets (plus\nborrowing for investment purposes) in financial instruments, securities of the Index, and exchange-traded funds (\"ETFs\") that track the Index",
+        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and\nfutures agreements which are intended to produce economically leveraged investment\nresults.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "direct_holdings",
+          "other_etfs"
+        ],
+        "source_quote": "The Fund may invest in the securities of the Index, a representative sample of the securities in the Index that has aggregate characteristics\nsimilar to those of the Index, an ETF that tracks the Index",
         "section": "Principal Investment Strategy",
         "confidence": "medium",
         "not_found_reason": null

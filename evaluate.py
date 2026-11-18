@@ -36,7 +36,7 @@ HISTORY = EVAL_DIR / "history.csv"
 NUMERIC_TOLERANCE = 0.005
 NUMERIC_FIELDS = {"exposure.leverage_multiple"}  # plus every costs.*_pct
 TEXT_FIELDS = {"fund_name", "exposure.underlying_reference"}  # compared loosely
-LIST_FIELDS = {"implementation.instruments"}
+LIST_FIELDS = {"implementation.instruments", "implementation.primary_instruments"}
 
 
 def _squash(s: str) -> str:

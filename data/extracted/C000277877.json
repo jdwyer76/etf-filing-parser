@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:44:28+00:00",
+  "extracted_at": "2026-11-18T16:01:34+00:00",
   "metadata": {
     "cik": "0001587982",
     "series_id": "S000106991",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "Tradr 2X Long MRAM Daily ETF",
-      "source_quote": "Tradr 2X Long MRAM Daily ETF Ticker: MRAX",
-      "section": "Cover",
+      "source_quote": "The Tradr 2X Long MRAM Daily ETF seeks daily investment results, before fees and expenses, that correspond to two times (200%) the daily performance of the common shares of MRAM.",
+      "section": "Investment Objective",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -66,28 +66,28 @@
       },
       "underlying_reference": {
         "value": "Common shares of Everspin Technologies, Inc. (MRAM)",
-        "source_quote": "the common shares of Everspin Technologies, Inc. (The Nasdaq Stock Market LLC (“Nasdaq”): MRAM) (“MRAM”)",
-        "section": "Important Information",
+        "source_quote": "the daily performance of the common shares of Everspin Technologies, Inc. (The Nasdaq Stock Market LLC (“Nasdaq”): MRAM) (“MRAM”)",
+        "section": "Important Information About the Tradr 2X Long MRAM Daily ETF",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the common shares of Everspin Technologies, Inc. (The Nasdaq Stock Market LLC (“Nasdaq”): MRAM) (“MRAM”)",
-        "section": "Important Information",
+        "source_quote": "the daily performance of the common shares of Everspin Technologies, Inc. (The Nasdaq Stock Market LLC (“Nasdaq”): MRAM) (“MRAM”)",
+        "section": "Important Information About the Tradr 2X Long MRAM Daily ETF",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "correspond to two times (200%) the daily performance of the common shares of MRAM",
+        "source_quote": "two times (200%) the daily performance of the common shares of MRAM",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "The Tradr 2X Long MRAM Daily ETF seeks daily investment results",
+        "source_quote": "two times (200%) the daily performance of the common shares of MRAM",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -208,7 +208,7 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
           "options",
@@ -218,6 +218,13 @@
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "swap_counterparties": {
         "value": null,

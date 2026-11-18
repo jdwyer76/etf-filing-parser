@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:52:45+00:00",
+  "extracted_at": "2026-11-18T16:05:35+00:00",
   "metadata": {
     "cik": "0001174610",
     "series_id": "S000018723",
@@ -32,7 +32,7 @@
       "value": "ProShare Advisors LLC",
       "source_quote": "The Fund is advised by ProShare Advisors.",
       "section": "Management",
-      "confidence": "medium",
+      "confidence": "high",
       "not_found_reason": null
     },
     "inception_date": {
@@ -94,7 +94,7 @@
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "seeks daily investment results, before fees and expenses",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to the inverse (-1x) of the daily performance",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -145,7 +145,7 @@
       },
       "expense_cap_pct": {
         "value": 0.95,
-        "source_quote": "to the extent Total Annual Fund Operating Expenses Before Fee Waivers and Expense Reimbursements, as a percentage of average daily net assets, exceed 0.95% through September 30, 2027.",
+        "source_quote": "exceed 0.95% through September 30, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -201,14 +201,14 @@
       },
       "waiver_expiry_date": {
         "value": "2027-09-30",
-        "source_quote": "exceed 0.95% through September 30, 2027.",
+        "source_quote": "exceed 0.95% through September 30, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps"
         ],
@@ -216,6 +216,13 @@
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "swap_counterparties": {
         "value": null,

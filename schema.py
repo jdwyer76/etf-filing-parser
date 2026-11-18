@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 T = TypeVar("T")
 
-SCHEMA_VERSION = "0.4.0"
+SCHEMA_VERSION = "0.5.0"
 
 
 # ---------------------------------------------------------------------------
@@ -187,7 +187,13 @@ class Costs(BaseModel):
 
 
 class Implementation(BaseModel):
-    instruments: Extracted[list[Instrument]]
+    primary_instruments: Extracted[list[Instrument]] = Field(
+        description="How the fund obtains its leveraged/inverse exposure, per the principal "
+                    "strategy. Excludes 'may' alternatives and cash management."
+    )
+    permitted_instruments: Extracted[list[Instrument]] = Field(
+        description="Instruments the fund says it 'may' also use. Informational only."
+    )
     swap_counterparties: Extracted[list[str]] = Field(
         description="Only counterparties named in the text. Do not infer."
     )
@@ -324,7 +330,7 @@ def run_checks(x: FundExtraction) -> list[str]:
         flags.append(f"review:nonstandard_leverage:{lev}")
 
     # Swaps used but no counterparties named (expected in 497Ks; N-PORT fills this later)
-    instruments = x.implementation.instruments.value or []
+    instruments = x.implementation.primary_instruments.value or []
     if Instrument.swaps in instruments and not x.implementation.swap_counterparties.value:
         flags.append("info:swaps_without_named_counterparties")
 

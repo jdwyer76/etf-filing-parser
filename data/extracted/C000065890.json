@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:45:47+00:00",
+  "extracted_at": "2026-11-18T16:02:53+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000022762",
@@ -15,9 +15,9 @@
   },
   "extraction": {
     "fund_name": {
-      "value": "Direxion Daily Real Estate Bull 3X Shares",
-      "source_quote": "Direxion Daily Real Estate Bull 3X ETF (formerly the Direxion Daily Real Estate Bull 3X Shares)",
-      "section": "Cover",
+      "value": "Direxion Daily Real Estate Bull 3X ETF",
+      "source_quote": "The Direxion Daily Real Estate Bull 3X ETF (formerly the Direxion Daily Real Estate Bull 3X Shares) (the “Fund”)",
+      "section": "Important Information Regarding the Fund",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -37,7 +37,7 @@
     },
     "inception_date": {
       "value": "2009-07-01",
-      "source_quote": "Paul Brigandi | Since Inception in July\n2009 | Portfolio Manager",
+      "source_quote": "Paul Brigandi | Since Inception in July 2009 | Portfolio Manager",
       "section": "Management",
       "confidence": "medium",
       "not_found_reason": null
@@ -51,15 +51,15 @@
     },
     "exposure": {
       "objective_statement": {
-        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "objective_type": {
         "value": "daily_return_multiple",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -73,28 +73,28 @@
       },
       "underlying_type": {
         "value": "equity_index",
-        "source_quote": "each of the component securities in the Index is a constituent of the\nS&P 500® Index",
+        "source_quote": "The Index is one of eleven Select Sector Indexes developed and maintained in accordance with the following criteria: (1) each of the component securities in the Index is a constituent of the S&P 500® Index",
         "section": "Principal Investment Strategy",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 3.0,
-        "source_quote": "of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -176,7 +176,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "fee_waiver_pct": {
         "value": null,
@@ -208,14 +208,24 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
-          "futures",
-          "other_etfs",
-          "direct_holdings"
+          "futures"
         ],
-        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and futures agreements which are intended to produce\neconomically leveraged investment results.",
+        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and futures agreements which are intended to produce economically leveraged investment results.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "direct_holdings",
+          "other_etfs",
+          "swaps",
+          "futures"
+        ],
+        "source_quote": "The Fund may invest in the securities of the Index, a representative sample of the securities in the Index that has aggregate characteristics similar to those of the Index, an ETF that tracks the Index or a substantially similar index, and derivatives, such as swaps or futures",
         "section": "Principal Investment Strategy",
         "confidence": "medium",
         "not_found_reason": null

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:45:25+00:00",
+  "extracted_at": "2026-11-18T16:02:31+00:00",
   "metadata": {
     "cik": "0001976322",
     "series_id": "S000105570",
@@ -65,7 +65,7 @@
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "GlobalFoundries, Inc. (GFS) common stock",
+        "value": "GlobalFoundries, Inc. (Nasdaq: GFS) common stock",
         "source_quote": "the publicly traded common stock of GlobalFoundries, Inc. (Nasdaq: GFS) (“GFS” or “Underlying Security”)",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
@@ -80,14 +80,14 @@
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "seeks daily leveraged investment results, before fees and expenses, of two times (200%) of the daily percentage change",
+        "source_quote": "of two times (200%) of the daily percentage change in the price of the common stock of GFS",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "obtain long exposure to the Underlying Security equal to 200% of the Fund’s net assets",
+        "source_quote": "to obtain long exposure to the Underlying Security equal to 200% of the Fund’s net assets",
         "section": "Principal Investment Strategies of the Fund",
         "confidence": "high",
         "not_found_reason": null
@@ -208,15 +208,23 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
+          "swaps"
+        ],
+        "source_quote": "The Fund will enter into one or more swap agreements with major financial institutions pursuant to which the Fund and the counterparty will agree to exchange the return",
+        "section": "Principal Investment Strategies of the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
           "options",
           "direct_holdings"
         ],
-        "source_quote": "The Fund seeks to achieve its investment objective through the use of derivative instruments, including swap agreements and options contracts, as well as, to a lesser extent, direct investments in the Underlying Security.",
+        "source_quote": "the Fund may obtain leveraged long exposure to the Underlying Security by purchasing deep in-the-money call option contracts or by entering into option combinations designed to replicate long exposure",
         "section": "Principal Investment Strategies of the Fund",
-        "confidence": "high",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "swap_counterparties": {

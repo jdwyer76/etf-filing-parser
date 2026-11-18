@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:46:29+00:00",
+  "extracted_at": "2026-11-18T16:03:36+00:00",
   "metadata": {
     "cik": "0001884021",
     "series_id": "S000082325",
@@ -23,7 +23,7 @@
     },
     "ticker": {
       "value": "ETHU",
-      "source_quote": "2x Ether ETF Trading Symbol: ETHU",
+      "source_quote": "Trading Symbol: ETHU",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -44,7 +44,7 @@
     },
     "prospectus_date": {
       "value": "2026-06-26",
-      "source_quote": "June 26, 2026",
+      "source_quote": "CBOE BZX Exchange, Inc. June 26, 2026",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -87,14 +87,14 @@
       },
       "direction": {
         "value": "long",
-        "source_quote": "correspond to two times (2x) the daily performance of ether",
+        "source_quote": "two times (2x) the daily performance of ether",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "two times (2x) the return of the price of ether for a single day, not for any other period",
+        "source_quote": "correspond to two times (2x) the return of the price of ether for a single day, not for any other period",
         "section": "Important Information About the Fund",
         "confidence": "high",
         "not_found_reason": null
@@ -176,7 +176,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_disclosed"
+        "not_found_reason": "not_applicable"
       },
       "fee_waiver_pct": {
         "value": null,
@@ -208,15 +208,23 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "futures",
-          "swaps",
-          "options",
+          "futures"
+        ],
+        "source_quote": "seeks to achieve its investment objective primarily through managed exposure to ether futures contracts that trade only on an exchange registered with the CFTC",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
           "other_etfs",
+          "options",
+          "swaps",
           "other"
         ],
-        "source_quote": "“Ether-Linked Instruments” means: (i) Ether Futures Contracts; (ii) shares of other ether-linked exchange-traded products registered under the Securities Act of 1933",
+        "source_quote": "the Fund may invest in the following: Reverse Repurchase Agreements",
         "section": "Principal Investment Strategies",
         "confidence": "medium",
         "not_found_reason": null
@@ -230,7 +238,5 @@
       }
     }
   },
-  "check_flags": [
-    "info:swaps_without_named_counterparties"
-  ]
+  "check_flags": []
 }

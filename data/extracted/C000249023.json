@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:51:41+00:00",
+  "extracted_at": "2026-11-18T16:04:18+00:00",
   "metadata": {
     "cik": "0001976322",
     "series_id": "S000084597",
@@ -16,7 +16,7 @@
   "extraction": {
     "fund_name": {
       "value": "Leverage Shares 2X Long FIG Daily ETF",
-      "source_quote": "Leverage Shares 2X Long FIG Daily ETF",
+      "source_quote": "Leverage Shares 2X Long FIG Daily ETF\nTicker Symbol: FIGG",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -65,15 +65,15 @@
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "Figma, Inc. common stock (NYSE: FIG)",
-        "source_quote": "the publicly-traded common stock of Figma, Inc. (NYSE: FIG) (“FIG” or “Underlying Security”)",
+        "value": "Common stock of Figma, Inc. (NYSE: FIG)",
+        "source_quote": "the daily performance of the publicly-traded common stock of Figma, Inc. (NYSE: FIG) (“FIG” or “Underlying Security”)",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the publicly-traded common stock of Figma, Inc. (NYSE: FIG) (“FIG” or “Underlying Security”)",
+        "source_quote": "the publicly-traded common stock of Figma, Inc. (NYSE: FIG)",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
@@ -169,14 +169,14 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "indirect_cost_period_end": {
         "value": null,
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "fee_waiver_pct": {
         "value": null,
@@ -208,14 +208,22 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options"
+          "swaps"
         ],
         "source_quote": "The Fund will enter into one or more swap agreements with major financial institutions for a specified period ranging from a day to more than one year",
         "section": "Principal Investment Strategies of the Fund",
         "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options"
+        ],
+        "source_quote": "the Fund may either buy deep in-the-money call option contracts, or simultaneously buy an at-the-money call option contract and sell an at-the-money put option contract",
+        "section": "Principal Investment Strategies of the Fund",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "swap_counterparties": {

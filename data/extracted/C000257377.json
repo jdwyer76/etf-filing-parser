@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:45:15+00:00",
+  "extracted_at": "2026-11-18T16:02:18+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000090369",
@@ -30,14 +30,14 @@
     },
     "adviser": {
       "value": "Rafferty Asset Management, LLC",
-      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
     },
     "inception_date": {
       "value": "2025-06-25",
-      "source_quote": "for the fiscal period from the Fund’s inception on June 25, 2025 through October 31, 2025",
+      "source_quote": "the fiscal period from the Fund’s inception on June 25, 2025 through October 31, 2025",
       "section": "Portfolio Turnover",
       "confidence": "high",
       "not_found_reason": null
@@ -65,7 +65,7 @@
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "QUALCOMM Incorporated (QCOM) common shares",
+        "value": "QCOM (common shares of QUALCOMM Incorporated)",
         "source_quote": "the common shares of QUALCOMM Incorporated (NASDAQ: QCOM) (\"QCOM\")",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
@@ -80,7 +80,7 @@
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "of 200% of the daily\nperformance of QCOM",
+        "source_quote": "of 200% of the daily\nperformance of QCOM.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -217,15 +217,21 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options"
+          "swaps"
         ],
-        "source_quote": "financial instruments, such as swap agreements and options, that, in combination, provide 2X daily leveraged\nexposure to QCOM",
+        "source_quote": "The financial instrument in which the Fund most commonly invests is swap agreements, which are intended to\nproduce economically leveraged investment results.",
         "section": "Principal Investment Strategy",
         "confidence": "high",
         "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "swap_counterparties": {
         "value": null,

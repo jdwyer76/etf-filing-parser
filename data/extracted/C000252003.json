@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:46:10+00:00",
+  "extracted_at": "2026-11-18T16:03:17+00:00",
   "metadata": {
     "cik": "0001689873",
     "series_id": "S000086444",
@@ -59,22 +59,22 @@
       },
       "objective_type": {
         "value": "income_strategy",
-        "source_quote": "to achieve 3 times (300%) the income generated from selling options on the S&P 500®\nIndex",
+        "source_quote": "achieve 3 times (300%) the income generated from selling options on the S&P 500®\nIndex",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "Direxion Daily S&P500 Bull 3X Shares (options on this leveraged ETF; tracks S&P 500 Index)",
+        "value": "Direxion Daily S&P500® Bull 3X Shares (Underlying Leveraged ETF)",
         "source_quote": "The\nUnderlying Leveraged ETF, Direxion Daily S&P500® Bull 3X Shares, is a passively managed fund",
-        "section": "Underlying Leveraged ETF",
-        "confidence": "medium",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "etf",
         "source_quote": "The\nUnderlying Leveraged ETF, Direxion Daily S&P500® Bull 3X Shares, is a passively managed fund",
-        "section": "Underlying Leveraged ETF",
+        "section": "Principal Investment Strategies",
         "confidence": "medium",
         "not_found_reason": null
       },
@@ -124,7 +124,7 @@
       },
       "acquired_fund_fees_pct": {
         "value": 0.03,
-        "source_quote": "Acquired\n Fund Fees and Expenses (2) | 0.03 | %",
+        "source_quote": "Fund Fees and Expenses (2) | 0.03 | %",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -150,7 +150,7 @@
       },
       "expense_cap_pct": {
         "value": 1.15,
-        "source_quote": "will not exceed 1.15%. This agreement is effective until December 31, 2027",
+        "source_quote": "Fund’s business, and amounts, if any, payable pursuant to a plan adopted in accordance with Rule 12b-1\n under the Investment Company Act of 1940, as amended) will not exceed 1.15%.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -165,7 +165,7 @@
           "extraordinary",
           "distribution_12b1"
         ],
-        "source_quote": "(excluding interest, taxes, brokerage commissions, expenses related to short sales, other expenditures which are capitalized in accordance with generally accepted accounting principles, other extraordinary expenses not incurred in the ordinary course of a Fund’s business, and amounts, if any, payable pursuant to a plan adopted in accordance with Rule 12b-1",
+        "source_quote": "excluding interest, taxes, brokerage commissions, expenses related to short sales, other expenditures\n which are capitalized in accordance with generally accepted accounting principles, other extraordinary expenses",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -200,7 +200,7 @@
       },
       "net_expense_pct": {
         "value": 1.18,
-        "source_quote": "Fund Operating Expenses After Fee Waiver/Reimbursements/Fees Paid Indirectly (1),\n (2), (3), (4) | 1.18 | %",
+        "source_quote": "(1),\n (2), (3), (4) | 1.18 | %",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -214,20 +214,27 @@
       },
       "waiver_expiry_date": {
         "value": "2027-12-31",
-        "source_quote": "This agreement is effective until December 31, 2027",
+        "source_quote": "This agreement is effective until December 31, 2027,",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "options",
-          "swaps",
-          "other_etfs"
+          "options"
         ],
-        "source_quote": "The\nFund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in derivatives contracts that utilize the\nUnderlying Leveraged ETF as their reference asset.",
+        "source_quote": "seeks to pay weekly distributions by selling put options on\nthe Underlying Leveraged ETF",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "the Fund\nmay enter into swap agreements with major financial institutions that provide the same exposure\nas to selling put options contracts on the Underlying Leveraged ETF",
         "section": "Principal Investment Strategies",
         "confidence": "medium",
         "not_found_reason": null
@@ -242,7 +249,6 @@
     }
   },
   "check_flags": [
-    "info:out_of_universe:income_strategy",
-    "info:swaps_without_named_counterparties"
+    "info:out_of_universe:income_strategy"
   ]
 }

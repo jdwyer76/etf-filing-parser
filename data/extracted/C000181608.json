@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:45:37+00:00",
+  "extracted_at": "2026-11-18T16:02:42+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000057187",
@@ -15,10 +15,10 @@
   },
   "extraction": {
     "fund_name": {
-      "value": "Direxion Daily Industrials Bull 3X Shares",
-      "source_quote": "The Direxion Daily Industrials Bull 3X ETF\n(formerly the Direxion Daily Industrials Bull 3X Shares) (the “Fund”)",
-      "section": "Important Information Regarding the Fund",
-      "confidence": "medium",
+      "value": "Direxion Daily Industrials Bull 3X ETF",
+      "source_quote": "The Direxion Daily Industrials Bull 3X ETF (formerly the Direxion Daily Industrials Bull 3X Shares) (the “Fund”)",
+      "section": "Cover",
+      "confidence": "high",
       "not_found_reason": null
     },
     "ticker": {
@@ -30,14 +30,14 @@
     },
     "adviser": {
       "value": "Rafferty Asset Management, LLC",
-      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
     },
     "inception_date": {
       "value": "2017-05-03",
-      "source_quote": "Since Inception\n5/3/2017",
+      "source_quote": "Since Inception 5/3/2017",
       "section": "Fund Performance",
       "confidence": "high",
       "not_found_reason": null
@@ -51,15 +51,15 @@
     },
     "exposure": {
       "objective_statement": {
-        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "objective_type": {
         "value": "daily_return_multiple",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -73,28 +73,28 @@
       },
       "underlying_type": {
         "value": "equity_index",
-        "source_quote": "The Index is one of eleven Select Sector Indexes developed and maintained in accordance\nwith the following criteria: (1) each of the component securities in the Index is a constituent of the S&P 500® Index",
+        "source_quote": "The Index is one of eleven Select Sector Indexes developed and maintained in accordance with the following criteria: (1) each of the component securities in the Index is a constituent of the S&P 500® Index",
         "section": "Principal Investment Strategy",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 3.0,
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -145,7 +145,7 @@
       },
       "expense_cap_pct": {
         "value": 0.95,
-        "source_quote": "to the extent that the\nFund’s Total Annual Fund Operating Expenses exceed 0.95% of the Fund’s average daily net assets",
+        "source_quote": "to the extent that the Fund’s Total Annual Fund Operating Expenses exceed 0.95% of the Fund’s average daily net assets",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -160,9 +160,9 @@
           "brokerage",
           "extraordinary"
         ],
-        "source_quote": "(excluding, as applicable, among other expenses, taxes, swap financing and related costs, acquired fund\nfees and expenses, dividends or interest on short positions, other interest expenses, brokerage commissions\nand extraordinary expenses)",
+        "source_quote": "(excluding, as applicable, among other expenses, taxes, swap financing and related costs, acquired fund fees and expenses, dividends or interest on short positions, other interest expenses, brokerage commissions and extraordinary expenses)",
         "section": "Fees and Expenses",
-        "confidence": "high",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "indirect_swap_cost_pct": {
@@ -202,7 +202,7 @@
       },
       "waiver_type": {
         "value": "contractual",
-        "source_quote": "Rafferty has\ncontractually agreed to waive all or a portion of its management fee and/or reimburse the Fund for Other Expenses through September 1, 2027",
+        "source_quote": "Rafferty has contractually agreed to waive all or a portion of its management fee and/or reimburse the Fund for Other Expenses through September 1, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -216,14 +216,24 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
-          "futures",
-          "other_etfs",
-          "direct_holdings"
+          "futures"
         ],
-        "source_quote": "The financial instruments in which the Fund most commonly \n\n invests are swap agreements\nand futures agreements which are intended to produce economically leveraged investment\nresults.",
+        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and futures agreements which are intended to produce economically leveraged investment results.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "direct_holdings",
+          "other_etfs",
+          "swaps",
+          "futures"
+        ],
+        "source_quote": "The Fund may invest in the securities of the Index, a representative sample of the securities in the Index that has aggregate characteristics similar to those of the Index, an ETF that tracks the Index",
         "section": "Principal Investment Strategy",
         "confidence": "medium",
         "not_found_reason": null

@@ -1,0 +1,241 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T16:11:01+00:00",
+  "metadata": {
+    "cik": "0001976517",
+    "series_id": "S000084165",
+    "class_id": "C000248438",
+    "trust_name": "Roundhill ETF Trust",
+    "accession_number": "0001398344-26-007968",
+    "form_type": "497K",
+    "filing_date": "2026-05-01",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426007968/fp0098595-4_497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Roundhill Daily 2X Long Magnificent Seven ETF",
+      "source_quote": "Roundhill Daily 2X Long Magnificent Seven ETF",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "MAGX",
+      "source_quote": "(Cboe BZX – MAGX)",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Roundhill Financial Inc.",
+      "source_quote": "Investment Adviser: Roundhill Financial Inc.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2024-02-28",
+      "source_quote": "Since Inception (02/28/2024)",
+      "section": "Performance",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-05-01",
+      "source_quote": "SUMMARY PROSPECTUS Roundhill Daily 2X Long Magnificent Seven ETF (Cboe BZX – MAGX) May 1, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of two times (2X) the daily performance of the Magnificent Seven ETF.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (2X) the daily performance of the Magnificent Seven ETF.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (2X) the daily performance of the Magnificent Seven ETF.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Roundhill Magnificent Seven ETF",
+        "source_quote": "two times (2X) the performance of the Roundhill Magnificent Seven ETF (the “Magnificent Seven ETF”)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "etf",
+        "source_quote": "The Magnificent Seven ETF is an actively managed ETF that seeks, as its investment objective, the growth of capital.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "of two times (2X) the daily performance of the Magnificent Seven ETF",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "of two times (2X) the daily performance of the Magnificent Seven ETF",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (2X) the daily performance of the Magnificent Seven ETF.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.95,
+        "source_quote": "Management Fees (1) | 0.95%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.03,
+        "source_quote": "Acquired Fund Fees and Expenses | 0.03%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 0.98,
+        "source_quote": "Total Annual Fund Operating Expenses | 0.98%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": 0.95,
+        "source_quote": "to prevent the sum of the Fund’s management fee and acquired fund fees and expenses from exceeding 0.95% until May 1, 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "fee_waiver_pct": {
+        "value": 0.03,
+        "source_quote": "Fee Waiver and Expense Reimbursement Agreement (2) | (0.03)%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "net_expense_pct": {
+        "value": 0.95,
+        "source_quote": "Net Annual Fund Operating Expenses | 0.95%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_type": {
+        "value": "contractual",
+        "source_quote": "Pursuant to a contractual agreement, the Fund’s investment adviser has agreed to waive its management fee",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_expiry_date": {
+        "value": "2027-05-01",
+        "source_quote": "from exceeding 0.95% until May 1, 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "direct_holdings",
+          "swaps",
+          "futures"
+        ],
+        "source_quote": "the Fund will invest directly in shares of the Magnificent Seven ETF and in derivatives instruments, such as swap agreements and futures contracts, that provide exposure to the returns of the Magnificent Seven ETF.",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

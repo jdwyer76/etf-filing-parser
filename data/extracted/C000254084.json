@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:43:56+00:00",
+  "extracted_at": "2026-11-18T16:01:03+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000088056",
@@ -15,10 +15,10 @@
   },
   "extraction": {
     "fund_name": {
-      "value": "Direxion Daily TSM Bull 2X Shares",
+      "value": "Direxion Daily TSM Bull 2X ETF",
       "source_quote": "The Direxion Daily TSM Bull 2X ETF (formerly the Direxion Daily TSM Bull 2X Shares) (the “Fund”)",
       "section": "Important Information Regarding the Fund",
-      "confidence": "medium",
+      "confidence": "high",
       "not_found_reason": null
     },
     "ticker": {
@@ -30,7 +30,7 @@
     },
     "adviser": {
       "value": "Rafferty Asset Management, LLC",
-      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund’s investment adviser.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
@@ -65,22 +65,22 @@
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM) common shares",
-        "source_quote": "magnify the daily performance of the common shares of Taiwan\nSemiconductor Manufacturing Company Limited (NYSE: TSM) (\"TSM\")",
+        "value": "Common shares of Taiwan Semiconductor Manufacturing Company Limited (TSM)",
+        "source_quote": "the common shares of Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM) (\"TSM\")",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "magnify the daily performance of the common shares of Taiwan\nSemiconductor Manufacturing Company Limited (NYSE: TSM) (\"TSM\")",
+        "source_quote": "the common shares of Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM) (\"TSM\")",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily\nperformance of TSM.",
+        "source_quote": "of 200% of the daily\nperformance of TSM.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -176,7 +176,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "fee_waiver_pct": {
         "value": null,
@@ -208,16 +208,21 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options",
-          "direct_holdings"
+          "swaps"
         ],
-        "source_quote": "in the securities of TSM\nand financial instruments, such as swap agreements and options, that, in combination, provide 2X daily leveraged exposure to TSM",
+        "source_quote": "The financial instrument in which the Fund most commonly invests is swap agreements, which are intended to produce economically leveraged investment results.",
         "section": "Principal Investment Strategy",
-        "confidence": "medium",
+        "confidence": "high",
         "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "swap_counterparties": {
         "value": null,

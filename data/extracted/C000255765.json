@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:52:11+00:00",
+  "extracted_at": "2026-11-18T16:05:00+00:00",
   "metadata": {
     "cik": "0001683471",
     "series_id": "S000089250",
@@ -37,7 +37,7 @@
     },
     "inception_date": {
       "value": "2024-12-12",
-      "source_quote": "Since Inception (12/12/24)",
+      "source_quote": "1-Year | Since Inception (12/12/24)",
       "section": "Performance",
       "confidence": "high",
       "not_found_reason": null
@@ -59,22 +59,22 @@
       },
       "objective_type": {
         "value": "daily_return_multiple",
-        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of corn",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of corn.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "corn (price of corn futures contracts)",
-        "source_quote": "correspond to two times (2x) the daily price performance of corn",
+        "value": "price of corn (corn futures)",
+        "source_quote": "two times (2x) the daily price performance of corn",
         "section": "Investment Objective",
-        "confidence": "medium",
+        "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "commodity",
-        "source_quote": "primarily through managed exposure to corn futures contracts (“Corn Futures Contracts”)",
-        "section": "Principal Investment Strategies",
+        "source_quote": "two times (2x) the daily price performance of corn",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -87,8 +87,8 @@
       },
       "direction": {
         "value": "long",
-        "source_quote": "the Fund intends to typically enter into Corn Futures Contracts as the “buyer.”",
-        "section": "Principal Investment Strategies",
+        "source_quote": "two times (2x) the daily price performance of corn",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -194,28 +194,36 @@
       },
       "waiver_type": {
         "value": "contractual",
-        "source_quote": "has contractually agreed to reduce the Fund’s management fee from 1.49% to 0.95% of the Fund’s average daily net assets until at least April 30, 2027",
+        "source_quote": "has contractually agreed to reduce the Fund’s management fee from 1.49% to 0.95% of the Fund’s average daily net assets until at least April 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_expiry_date": {
         "value": "2027-04-30",
-        "source_quote": "until at least April 30, 2027",
+        "source_quote": "to 0.95% of the Fund’s average daily net assets until at least April 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "futures",
+          "futures"
+        ],
+        "source_quote": "seeks to achieve its investment objective primarily through managed exposure to corn futures contracts (“Corn Futures Contracts”)",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
           "swaps",
           "other_etfs",
           "other"
         ],
-        "source_quote": "The Fund also may invest in “Other Investments,” which may include: (i) reverse repurchase agreement transactions; (ii) shares of other Corn-linked exchange traded investment products (“Corn-Linked ETPs”) ... and (iii) swap agreement transactions that reference corn",
+        "source_quote": "The Fund also may invest in “Other Investments,” which may include: (i) reverse repurchase agreement transactions; (ii) shares of other Corn-linked exchange traded investment products",
         "section": "Principal Investment Strategies",
         "confidence": "medium",
         "not_found_reason": null
@@ -229,7 +237,5 @@
       }
     }
   },
-  "check_flags": [
-    "info:swaps_without_named_counterparties"
-  ]
+  "check_flags": []
 }

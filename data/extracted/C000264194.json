@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:44:48+00:00",
+  "extracted_at": "2026-11-18T16:01:55+00:00",
   "metadata": {
     "cik": "0001771146",
     "series_id": "S000095471",
@@ -44,7 +44,7 @@
     },
     "prospectus_date": {
       "value": "2026-08-05",
-      "source_quote": "SUMMARY PROSPECTUS August 5, 2026",
+      "source_quote": "SUMMARY\nPROSPECTUS\nAugust 5, 2026",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -80,14 +80,14 @@
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the inverse (or opposite) of the daily performance of CRWV.",
+        "source_quote": "of 200% of the inverse (or opposite) of the daily performance of CRWV",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "inverse",
-        "source_quote": "200% of the inverse (or opposite) of the daily performance of CRWV",
+        "source_quote": "of 200% of the inverse (or opposite) of the daily performance of CRWV",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -127,7 +127,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "total_gross_expense_pct": {
         "value": 1.5,
@@ -159,7 +159,7 @@
       },
       "indirect_swap_cost_pct": {
         "value": 0.189,
-        "source_quote": "is estimated to be 0.189% for the fiscal period ending December 31, 2026.",
+        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 0.189% for the fiscal period ending December 31, 2026.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -208,14 +208,21 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options",
-          "direct_holdings",
-          "other_etfs"
+          "swaps"
         ],
-        "source_quote": "The Adviser will determine the allocation of the Fund’s investments in swap agreements, put options and short sales of CRWV common stock",
+        "source_quote": "The Fund will enter into one or more swap agreements with financial institutions whereby the Fund and the financial institution will agree to exchange the return earned on an investment by the Fund in CRWV",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "The Fund may also seek to achieve its investment objective by purchasing put options on CRWV or by engaging in short sales of the common stock of CRWV.",
         "section": "Principal Investment Strategies",
         "confidence": "medium",
         "not_found_reason": null

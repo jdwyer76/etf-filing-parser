@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:52:23+00:00",
+  "extracted_at": "2026-11-18T16:05:12+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000083879",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "Direxion Daily AI and Big Data Bull 2X ETF",
-      "source_quote": "Direxion Daily AI and Big Data Bull 2X ETF  (formerly the Direxion Daily AI and Big Data Bull 2X Shares)",
-      "section": "Cover",
+      "source_quote": "The Direxion Daily AI and Big Data Bull 2X ETF (formerly the Direxion Daily AI and Big Data Bull 2X Shares) (the “Fund”)",
+      "section": "Important Information Regarding the Fund",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -30,7 +30,7 @@
     },
     "adviser": {
       "value": "Rafferty Asset Management, LLC",
-      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund’s investment adviser.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
@@ -66,28 +66,28 @@
       },
       "underlying_reference": {
         "value": "Solactive US AI & Big Data Index",
-        "source_quote": "magnify the daily performance of the Solactive US AI & Big Data Index (the \"Index\")",
+        "source_quote": "the Fund’s objective is to magnify the daily performance of the Solactive US AI & Big Data Index (the \"Index\")",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "equity_index",
-        "source_quote": "The Index is designed by Solactive AG (the “Index\nProvider”) to represent the securities of companies from the United\nStates that have business operations in the field of artificial intelligence",
+        "source_quote": "The Index includes U.S. listed securities with certain minimum capitalization and liquidity requirements",
         "section": "Principal Investment Strategy",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "of 200% of the daily\nperformance of the Index",
+        "source_quote": "of 200% of the daily\nperformance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "of 200% of the daily\nperformance of the Index",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily\nperformance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -209,21 +209,29 @@
       },
       "waiver_expiry_date": {
         "value": "2027-09-01",
-        "source_quote": "through September 1, 2027",
+        "source_quote": "reimburse the Fund for Other Expenses through September 1, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
-          "futures",
-          "other_etfs",
-          "direct_holdings"
+          "futures"
         ],
         "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and\nfutures agreements which are intended to produce economically leveraged investment\nresults.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "direct_holdings",
+          "other_etfs"
+        ],
+        "source_quote": "The Fund may invest in the securities of the Index, a representative sample of the securities in the Index that has aggregate characteristics\nsimilar to those of the Index, an ETF that tracks the Index",
         "section": "Principal Investment Strategy",
         "confidence": "medium",
         "not_found_reason": null

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:46:39+00:00",
+  "extracted_at": "2026-11-18T16:03:47+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000057185",
@@ -15,10 +15,10 @@
   },
   "extraction": {
     "fund_name": {
-      "value": "Direxion Daily Aerospace & Defense Bull 3X Shares",
-      "source_quote": "The Direxion Daily Aerospace & Defense Bull 3X\nETF (formerly the Direxion Daily Aerospace & Defense Bull 3X Shares) (the\n“Fund”)",
+      "value": "Direxion Daily Aerospace & Defense Bull 3X ETF",
+      "source_quote": "The Direxion Daily Aerospace & Defense Bull 3X ETF (formerly the Direxion Daily Aerospace & Defense Bull 3X Shares) (the “Fund”)",
       "section": "Important Information Regarding the Fund",
-      "confidence": "medium",
+      "confidence": "high",
       "not_found_reason": null
     },
     "ticker": {
@@ -30,7 +30,7 @@
     },
     "adviser": {
       "value": "Rafferty Asset Management, LLC",
-      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
@@ -51,50 +51,50 @@
     },
     "exposure": {
       "objective_statement": {
-        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "objective_type": {
         "value": "daily_return_multiple",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_reference": {
         "value": "Dow Jones U.S. Select Aerospace & Defense Index",
-        "source_quote": "the Fund’s objective is to magnify the daily performance of the Dow Jones U.S. Select Aerospace & Defense Index (the \"Index\")",
+        "source_quote": "magnify the daily performance of the Dow Jones U.S. Select Aerospace & Defense Index (the \"Index\")",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "equity_index",
-        "source_quote": "The Index attempts to measure the performance of the\naerospace and defense industry of the U.S. equity market.",
+        "source_quote": "The Index attempts to measure the performance of the aerospace and defense industry of the U.S. equity market.",
         "section": "Principal Investment Strategy",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 3.0,
-        "source_quote": "of 300% of the daily\nperformance of the Index.",
+        "source_quote": "of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 300% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -104,35 +104,35 @@
       "management_fee_pct": {
         "value": 0.75,
         "source_quote": "Management Fees | 0.75%",
-        "section": "Fees and Expenses",
+        "section": "Fees and Expenses of the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "distribution_12b1_pct": {
         "value": 0.0,
         "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
-        "section": "Fees and Expenses",
+        "section": "Fees and Expenses of the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "other_expenses_pct": {
         "value": 0.17,
         "source_quote": "Other Expenses of the Fund (1) | 0.17%",
-        "section": "Fees and Expenses",
+        "section": "Fees and Expenses of the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "acquired_fund_fees_pct": {
         "value": 0.04,
         "source_quote": "Acquired Fund Fees and Expenses (2) | 0.04%",
-        "section": "Fees and Expenses",
+        "section": "Fees and Expenses of the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "total_gross_expense_pct": {
         "value": 0.96,
         "source_quote": "Total Annual Fund Operating Expenses | 0.96%",
-        "section": "Fees and Expenses",
+        "section": "Fees and Expenses of the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -208,14 +208,22 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
-          "futures",
-          "other_etfs",
-          "direct_holdings"
+          "futures"
         ],
-        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and futures agreements which are intended to produce\neconomically leveraged investment results.",
+        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and futures agreements which are intended to produce economically leveraged investment results.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "direct_holdings",
+          "other_etfs"
+        ],
+        "source_quote": "The Fund may invest in the securities of the Index, a representative sample of the securities in the Index that has aggregate characteristics similar to those of the Index, an ETF that tracks the Index",
         "section": "Principal Investment Strategy",
         "confidence": "medium",
         "not_found_reason": null

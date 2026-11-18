@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:52:00+00:00",
+  "extracted_at": "2026-11-18T16:04:39+00:00",
   "metadata": {
     "cik": "0001924868",
     "series_id": "S000096890",
@@ -66,14 +66,14 @@
       },
       "underlying_reference": {
         "value": "AST SpaceMobile, Inc. (Nasdaq: ASTS) common stock",
-        "source_quote": "the common\nstock of AST SpaceMobile, Inc. (Nasdaq: ASTS) (the “Underlying Security” or “ASTS”)",
+        "source_quote": "the daily percentage change of the common\nstock of AST SpaceMobile, Inc. (Nasdaq: ASTS) (the “Underlying Security” or “ASTS”)",
         "section": "Important Information About the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the common\nstock of AST SpaceMobile, Inc. (Nasdaq: ASTS) (the “Underlying Security” or “ASTS”)",
+        "source_quote": "the daily percentage change of the common\nstock of AST SpaceMobile, Inc. (Nasdaq: ASTS)",
         "section": "Important Information About the Fund",
         "confidence": "high",
         "not_found_reason": null
@@ -169,7 +169,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_disclosed"
+        "not_found_reason": "not_applicable"
       },
       "indirect_cost_period_end": {
         "value": null,
@@ -208,7 +208,7 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
           "options"
@@ -217,6 +217,13 @@
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "swap_counterparties": {
         "value": null,

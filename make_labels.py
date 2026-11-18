@@ -59,14 +59,19 @@ EVAL_FIELDS = [
     "costs.waiver_expiry_date",
     "costs.indirect_swap_cost_pct",
     "costs.indirect_cost_basis",
-    "implementation.instruments",
+    "implementation.primary_instruments",
 ]
 
 LABEL_COLUMNS = ["id", "ticker", "trust", "filing_url", "field", "model_value",
                  "model_confidence", "model_quote", "verdict", "correct_value", "notes"]
 
 
+# Labels written before v0.6 used old field names; score them against the new field
+FIELD_RENAMES = {"implementation.instruments": "implementation.primary_instruments"}
+
+
 def get_field(extraction: dict, path: str) -> dict:
+    path = FIELD_RENAMES.get(path, path)
     node = extraction
     for k in path.split("."):
         node = node.get(k, {}) if isinstance(node, dict) else {}

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:45:04+00:00",
+  "extracted_at": "2026-11-18T16:02:07+00:00",
   "metadata": {
     "cik": "0001424958",
     "series_id": "S000092912",
@@ -80,7 +80,7 @@
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of the Index.",
+        "source_quote": "of 200% of the daily performance of the Index.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -162,7 +162,7 @@
         ],
         "source_quote": "(excluding, as applicable, among other expenses, taxes, swap financing and related costs, acquired fund fees and expenses, dividends or interest on short positions, other interest expenses, brokerage commissions and extraordinary expenses)",
         "section": "Fees and Expenses",
-        "confidence": "high",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "indirect_swap_cost_pct": {
@@ -184,7 +184,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "fee_waiver_pct": {
         "value": 5.29,
@@ -209,21 +209,31 @@
       },
       "waiver_expiry_date": {
         "value": "2027-09-01",
-        "source_quote": "reimburse the Fund for Other Expenses through September 1, 2027",
+        "source_quote": "through September 1, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
-          "futures",
-          "direct_holdings",
-          "other_etfs"
+          "futures"
         ],
-        "source_quote": "invests at least 80% of its net assets (plus borrowing for investment purposes) in financial instruments, securities of the Index, and exchange-traded funds (\"ETFs\") that track the Index",
+        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and futures agreements which are intended to produce economically leveraged investment results.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "direct_holdings",
+          "other_etfs",
+          "swaps",
+          "futures"
+        ],
+        "source_quote": "The Fund may invest in the securities of the Index, a representative sample of the securities in the Index that has aggregate characteristics similar to those of the Index, an ETF that tracks the Index",
         "section": "Principal Investment Strategy",
         "confidence": "medium",
         "not_found_reason": null

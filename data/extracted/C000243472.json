@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:52:55+00:00",
+  "extracted_at": "2026-11-18T16:05:46+00:00",
   "metadata": {
     "cik": "0001771146",
     "series_id": "S000080900",
@@ -66,21 +66,21 @@
       },
       "underlying_reference": {
         "value": "Tesla, Inc. common stock (TSLA)",
-        "source_quote": "the daily performance of the publicly-traded common stock of Tesla, Inc. (NASDAQ: TSLA) (“TSLA”)",
+        "source_quote": "the publicly-traded common stock of Tesla, Inc. (NASDAQ: TSLA) (“TSLA”)",
         "section": "Important Information About the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the daily performance of the publicly-traded common stock of Tesla, Inc. (NASDAQ: TSLA) (“TSLA”)",
+        "source_quote": "the publicly-traded common stock of Tesla, Inc. (NASDAQ: TSLA) (“TSLA”)",
         "section": "Important Information About the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "source_quote": "of 200% of the daily performance of TSLA",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -94,7 +94,7 @@
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of TSLA.",
+        "source_quote": "of 200% of the daily performance of TSLA",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -113,7 +113,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "other_expenses_pct": {
         "value": 0.0,
@@ -127,7 +127,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "total_gross_expense_pct": {
         "value": 1.05,
@@ -173,7 +173,7 @@
       },
       "indirect_cost_period_end": {
         "value": "2027-06-30",
-        "source_quote": "is estimated to be 6.64% for the fiscal period ending June 30, 2027.",
+        "source_quote": "estimated to be 6.64% for the fiscal period ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -190,7 +190,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "waiver_type": {
         "value": null,
@@ -208,13 +208,21 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
+          "swaps"
+        ],
+        "source_quote": "The Fund will enter into one or more swap agreements with financial institutions whereby the Fund and the financial institution will agree to exchange the return earned on an investment by the Fund in TSLA",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
           "options",
           "direct_holdings"
         ],
-        "source_quote": "The Adviser will determine the allocation of the Fund’s investments in swap agreements, call options and direct investments in TSLA common stock",
+        "source_quote": "The Fund may also seek to achieve its investment objective by purchasing call options on TSLA or by investing directly in the common stock of TSLA.",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null

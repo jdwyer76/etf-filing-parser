@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:44:18+00:00",
+  "extracted_at": "2026-11-18T16:01:24+00:00",
   "metadata": {
     "cik": "0001547576",
     "series_id": "S000089270",
@@ -59,7 +59,7 @@
       },
       "objective_type": {
         "value": "daily_return_multiple",
-        "source_quote": "seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change of the ADR of JD.com, Inc. (NASDAQ: JD)",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change of the ADR of JD.com, Inc. (NASDAQ: JD).",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -73,29 +73,29 @@
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the ADR of JD.com, Inc. (NASDAQ: JD) (the “Underlying Stock”)",
+        "source_quote": "the daily percentage change of the ADR of JD.com, Inc. (NASDAQ: JD) (the “Underlying Stock”)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "two times (200%) the daily percentage change of the ADR of JD.com, Inc.",
+        "source_quote": "of two times (200%) the daily percentage change of the ADR of JD.com, Inc. (NASDAQ: JD)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "The KraneShares 2x Long JD Daily ETF",
-        "section": "Summary Prospectus",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change of the ADR of JD.com, Inc. (NASDAQ: JD).",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund aims to generate two times the daily performance of the Underlying Stock for a single day.",
-        "section": "Principal Investment Strategies",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       }
@@ -127,7 +127,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "total_gross_expense_pct": {
         "value": 1.25,
@@ -208,16 +208,22 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options",
-          "direct_holdings"
+          "direct_holdings",
+          "swaps"
         ],
-        "source_quote": "the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in the Underlying Stock and financial instruments, such as swap agreements and options",
+        "source_quote": "Generally, the Fund will invest in the Underlying Stock and enter into swap agreements on the Underlying Stock as it attempts to replicate two times (200%) the daily percentage change of the Underlying Stock.",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "swap_counterparties": {
         "value": null,

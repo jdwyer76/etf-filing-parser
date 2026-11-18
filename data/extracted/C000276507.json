@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.4.0",
-  "prompt_version": "0.5.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-11T21:51:51+00:00",
+  "extracted_at": "2026-11-18T16:04:29+00:00",
   "metadata": {
     "cik": "0001587982",
     "series_id": "S000105722",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "Tradr 2X Short AAOI Daily ETF",
-      "source_quote": "Tradr 2X Short AAOI Daily ETF Ticker: AAOZ",
-      "section": "Cover",
+      "source_quote": "The Tradr 2X Short AAOI Daily ETF seeks daily investment results, before fees and expenses, that correspond to two times the inverse (-200%) daily performance of the common shares of AAOI.",
+      "section": "Investment Objective",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -169,7 +169,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_applicable"
+        "not_found_reason": "not_disclosed"
       },
       "indirect_cost_period_end": {
         "value": null,
@@ -208,15 +208,23 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
+          "swaps"
+        ],
+        "source_quote": "The Fund will enter into one or more swaps with major global financial institutions whereby the Fund and the global financial institution will agree to exchange the return",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
           "options",
           "direct_holdings"
         ],
         "source_quote": "by entering into one or more swaps and/or purchasing listed options on AAOI and/or investing directly in the common stock of AAOI",
         "section": "Principal Investment Strategies",
-        "confidence": "high",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "swap_counterparties": {
