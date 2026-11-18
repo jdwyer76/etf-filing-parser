@@ -16,7 +16,7 @@
   "extraction": {
     "fund_name": {
       "value": "ProShares Short Real Estate",
-      "source_quote": "ProShares Short Real Estate (the “Fund”) seeks daily investment results",
+      "source_quote": "ProShares Short Real Estate (the \u201cFund\u201d) seeks daily investment results",
       "section": "Investment Objective",
       "confidence": "high",
       "not_found_reason": null
@@ -51,8 +51,8 @@
     },
     "exposure": {
       "objective_statement": {
-        "value": "ProShares Short Real Estate (the “Fund”) seeks daily investment results, before fees and expenses, that correspond to the inverse (-1x) of the daily performance of the S&P Real Estate Select Sector Index (the “Index”).",
-        "source_quote": "ProShares Short Real Estate (the “Fund”) seeks daily investment results, before fees and expenses, that correspond to the inverse (-1x) of the daily performance of the S&P Real Estate Select Sector Index (the “Index”).",
+        "value": "ProShares Short Real Estate (the \u201cFund\u201d) seeks daily investment results, before fees and expenses, that correspond to the inverse (-1x) of the daily performance of the S&P Real Estate Select Sector Index (the \u201cIndex\u201d).",
+        "source_quote": "ProShares Short Real Estate (the \u201cFund\u201d) seeks daily investment results, before fees and expenses, that correspond to the inverse (-1x) of the daily performance of the S&P Real Estate Select Sector Index (the \u201cIndex\u201d).",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -66,7 +66,7 @@
       },
       "underlying_reference": {
         "value": "S&P Real Estate Select Sector Index",
-        "source_quote": "the daily performance of the S&P Real Estate Select Sector Index (the “Index”)",
+        "source_quote": "the daily performance of the S&P Real Estate Select Sector Index (the \u201cIndex\u201d)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -194,7 +194,7 @@
       },
       "waiver_type": {
         "value": "contractual",
-        "source_quote": "This agreement may not be terminated before that date without the approval of the Fund’s Board.",
+        "source_quote": "This agreement may not be terminated before that date without the approval of the Fund\u2019s Board.",
         "section": "Fees and Expenses",
         "confidence": "medium",
         "not_found_reason": null
@@ -234,7 +234,7 @@
     }
   },
   "check_flags": [
-    "review:low_confidence:inception_date",
+    "info:low_confidence:inception_date",
     "info:swaps_without_named_counterparties"
   ]
 }

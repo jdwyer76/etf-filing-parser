@@ -1,0 +1,240 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:43:30+00:00",
+  "metadata": {
+    "cik": "0001547576",
+    "series_id": "S000089269",
+    "class_id": "C000255784",
+    "trust_name": "Krane Shares Trust",
+    "accession_number": "0001829126-26-008223",
+    "form_type": "497K",
+    "filing_date": "2026-07-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1547576/000182912626008223/kraneshares-kbdu_497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "KraneShares 2x Long BIDU Daily ETF",
+      "source_quote": "The KraneShares 2x Long BIDU Daily ETF (the “Fund”) seeks daily investment results of two times (200%)",
+      "section": "Summary Prospectus",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "KBDU",
+      "source_quote": "Ticker Symbol: KBDU",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Krane Funds Advisors, LLC",
+      "source_quote": "Krane Funds Advisors, LLC (“Krane” or “Adviser”) serves as the investment adviser to the Fund.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-11-19",
+      "source_quote": "was 0.68% from Fund inception November 19, 2025, through the fiscal year ending March 31, 2026.",
+      "section": "Fees and Expenses",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-08-01",
+      "source_quote": "Ticker Symbol: KBDU August 1, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change of the ADR of Baidu Inc. (NASDAQ: BIDU).",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change of the ADR of Baidu Inc. (NASDAQ: BIDU).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "two times (200%) the daily percentage change of the ADR of Baidu Inc. (NASDAQ: BIDU)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "ADR of Baidu Inc. (NASDAQ: BIDU)",
+        "source_quote": "the daily percentage change of the ADR of Baidu Inc. (NASDAQ: BIDU)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the ADR of Baidu Inc. (NASDAQ: BIDU) (the “Underlying Stock”)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (200%) the daily percentage change of the ADR of Baidu Inc.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "two times (200%) the daily percentage change of the ADR of Baidu Inc. (NASDAQ: BIDU)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.25,
+        "source_quote": "Management Fees | 1.25%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees* | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses** | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.25,
+        "source_quote": "Total Annual Fund Operating Expenses*** | 1.25%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": 0.68,
+        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets was 0.68% from Fund inception November 19, 2025, through the fiscal year ending March 31, 2026.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_basis": {
+        "value": "actual",
+        "source_quote": "was 0.68% from Fund inception November 19, 2025, through the fiscal year ending March 31, 2026.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_period_end": {
+        "value": "2026-03-31",
+        "source_quote": "through the fiscal year ending March 31, 2026.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "direct_holdings",
+          "swaps"
+        ],
+        "source_quote": "Generally, the Fund will invest in the Underlying Stock and enter into swap agreements on the Underlying Stock as it attempts to replicate two times (200%) the daily percentage change of the Underlying Stock.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

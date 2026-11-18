@@ -1,0 +1,242 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:38:05+00:00",
+  "metadata": {
+    "cik": "0001587982",
+    "series_id": "S000106990",
+    "class_id": "C000277876",
+    "trust_name": "Investment Managers Series Trust II",
+    "accession_number": "0001213900-26-090867",
+    "form_type": "497K",
+    "filing_date": "2026-08-18",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1587982/000121390026090867/ea0299269-07_497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Tradr 2X Long LWLG Daily ETF",
+      "source_quote": "The Tradr 2X Long LWLG Daily ETF seeks daily investment results, before fees and expenses, that correspond to two times (200%) the daily performance of the common shares of LWLG.",
+      "section": "Investment Objective",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "LWLX",
+      "source_quote": "Tradr 2X Long LWLG Daily ETF Ticker: LWLX",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "AXS Investments LLC",
+      "source_quote": "AXS Investments LLC (“AXS” or the “Advisor”) is the Fund’s investment advisor.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": null,
+      "source_quote": null,
+      "section": null,
+      "confidence": null,
+      "not_found_reason": "not_disclosed"
+    },
+    "prospectus_date": {
+      "value": "2026-08-18",
+      "source_quote": "Summary Prospectus | August 18, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Tradr 2X Long LWLG Daily ETF seeks daily investment results, before fees and expenses, that correspond to two times (200%) the daily performance of the common shares of LWLG.",
+        "source_quote": "The Tradr 2X Long LWLG Daily ETF seeks daily investment results, before fees and expenses, that correspond to two times (200%) the daily performance of the common shares of LWLG.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (200%) the daily performance of the common shares of LWLG",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Common shares of Lightwave Logic, Inc. (LWLG)",
+        "source_quote": "the daily performance of the common shares of Lightwave Logic, Inc. (The Nasdaq Stock Market LLC (“Nasdaq”): LWLG) (“LWLG”)",
+        "section": "Important Information",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the daily performance of the common shares of Lightwave Logic, Inc. (The Nasdaq Stock Market LLC (“Nasdaq”): LWLG) (“LWLG”)",
+        "section": "Important Information",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (200%) the daily performance of the common shares of LWLG",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "two times (200%) the daily performance of the common shares of LWLG",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (200%) the daily performance",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.49,
+        "source_quote": "Management Fees | 1.49%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses (1) | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.49,
+        "source_quote": "Total Annual Fund Operating Expenses | 1.49%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The Fund will enter into one or more swaps with major global financial institutions whereby the Fund and the global financial institution will agree to exchange the return",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "by entering into one or more swaps and/or purchasing listed options on LWLG and/or investing directly in the common stock of LWLG",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

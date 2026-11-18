@@ -1,0 +1,240 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T18:19:11+00:00",
+  "metadata": {
+    "cik": "0001924868",
+    "series_id": "S000096882",
+    "class_id": "C000265874",
+    "trust_name": "Tidal Trust II",
+    "accession_number": "0001999371-26-012294",
+    "form_type": "497K",
+    "filing_date": "2026-06-08",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126012294/muz-497k_060826.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Defiance Daily Target 2X Short MU ETF",
+      "source_quote": "Defiance Daily Target 2X Short MU ETF Trading Symbol: MUZ Listed on NYSE Arca, Inc.",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "MUZ",
+      "source_quote": "Trading Symbol: MUZ",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tidal Investments LLC",
+      "source_quote": "Investment Adviser: Tidal Investments LLC, a Tidal Financial Group company, serves as investment adviser to the Fund.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-01-01",
+      "source_quote": "has been a portfolio manager of the Fund since its inception in 2025.",
+      "section": "Management",
+      "confidence": "medium",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-06-08",
+      "source_quote": "Summary Prospectus June 8, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily inverse investment results, before fees and expenses, of -2 times (-200%) the daily percentage change in the share price of Micron Technology, Inc. (Nasdaq: MU).",
+        "source_quote": "The Fund seeks daily inverse investment results, before fees and expenses, of -2 times (-200%) the daily percentage change in the share price of Micron Technology, Inc. (Nasdaq: MU).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily inverse investment results, before fees and expenses, of -2 times (-200%) the daily percentage change in the share price of Micron Technology, Inc.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Micron Technology, Inc. (MU) common stock",
+        "source_quote": "-2 times (-200%) the daily percentage change of the common stock of Micron Technology, Inc. (Nasdaq: MU)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "-2 times (-200%) the daily percentage change of the common stock of Micron Technology, Inc. (Nasdaq: MU)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "seeks daily inverse investment results, before fees and expenses, of -2 times (-200%)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "inverse",
+        "source_quote": "The Fund seeks daily inverse investment results, before fees and expenses, of -2 times (-200%)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund does not seek to achieve its stated investment objective for a period other than a single trading day.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.29,
+        "source_quote": "Management Fees | 1.29%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.02,
+        "source_quote": "Other Expenses (2) | 0.02%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.31,
+        "source_quote": "Total Annual Fund Operating Expenses (3) | 1.31%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps",
+          "options"
+        ],
+        "source_quote": "by employing derivatives, namely swap agreements and/or listed options contracts.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

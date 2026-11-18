@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T21:48:39+00:00",
+  "extracted_at": "2026-11-18T17:27:33+00:00",
   "metadata": {
     "cik": "0001689873",
     "series_id": "S000088289",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "GraniteShares 2x Long MU Daily ETF",
-      "source_quote": "GraniteShares 2x Long MU Daily ETF (the “Fund”)",
-      "section": "Summary",
+      "source_quote": "The GraniteShares 2x Long MU Daily ETF (the “Fund”) seeks daily investment results of 2 times (200%)",
+      "section": "Important Information Regarding the Fund",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -57,37 +57,44 @@
         "confidence": "high",
         "not_found_reason": null
       },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change of the common stock of Micron Technology Inc.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
       "underlying_reference": {
-        "value": "Micron Technology Inc. (NASDAQ: MU) common stock",
-        "source_quote": "the common stock of Micron Technology Inc. (NASDAQ: MU)",
+        "value": "Common stock of Micron Technology Inc. (NASDAQ: MU)",
+        "source_quote": "2 times (200%) the daily percentage change of the common stock of Micron Technology Inc. (NASDAQ: MU)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the common stock of Micron Technology Inc. (NASDAQ: MU)",
-        "section": "Investment Objective",
+        "source_quote": "the common stock of Micron Technology Inc. (NASDAQ: MU) (the “Underlying Stock”)",
+        "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "2 times (200%) the daily percentage change",
+        "source_quote": "seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change",
+        "source_quote": "seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change of the common stock of Micron Technology Inc.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "2 times (200%) the daily percentage change",
+        "source_quote": "seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -143,7 +150,7 @@
       },
       "expense_cap_pct": {
         "value": 1.5,
-        "source_quote": "total annual fund operating expenses (exclusive of any ... ) will not exceed 1.50%",
+        "source_quote": "will not exceed 1.50%. This agreement is effective until December 31, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -159,28 +166,28 @@
           "reorganization",
           "extraordinary"
         ],
-        "source_quote": "exclusive of any (i) interest, (ii) brokerage fees and commission, (iii) acquired fund fees and expenses, (iv) fees and expenses associated with instruments in other collective investment vehicles or derivative instruments",
+        "source_quote": "(exclusive of any (i) interest, (ii) brokerage fees and commission, (iii) acquired fund fees and expenses, (iv) fees and expenses associated with instruments in other collective investment vehicles or derivative instruments",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_swap_cost_pct": {
         "value": 1.45,
-        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 1.45%",
+        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_cost_basis": {
         "value": "estimated",
-        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027",
+        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_cost_period_end": {
         "value": "2027-06-30",
-        "source_quote": "for the fiscal year ending June 30, 2027",
+        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -194,7 +201,7 @@
       },
       "net_expense_pct": {
         "value": 1.68,
-        "source_quote": "Net Annual Fund Operating Expenses After Fee Waiver/Reimbursements (1), (2), (3), (4), (5) | 1.68 | %",
+        "source_quote": "After Fee Waiver/Reimbursements (1), (2), (3), (4), (5) | 1.68 | %",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -208,23 +215,30 @@
       },
       "waiver_expiry_date": {
         "value": "2027-12-31",
-        "source_quote": "This agreement is effective until December 31, 2027",
+        "source_quote": "This agreement is effective until December 31, 2027, and it may be terminated before that date only by the Trust’s Board of Trustees.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options",
-          "direct_holdings",
-          "other_etfs"
+          "swaps"
         ],
-        "source_quote": "by entering into financial instruments such as swaps and options on the Underlying Stock as well as directly purchasing the Underlying Stock",
+        "source_quote": "The Fund will aim to primarily obtain its notional exposure against the Underlying Stock through swap agreements.",
         "section": "Principal Investment Strategies",
-        "confidence": "medium",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "it may use option contracts on the Underlying Stock or buy the Underlying Stock directly.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
         "not_found_reason": null
       },
       "swap_counterparties": {

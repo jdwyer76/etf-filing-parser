@@ -15,8 +15,8 @@
   },
   "extraction": {
     "fund_name": {
-      "value": "Direxion Daily S&P 500® High Beta Bull 3X ETF",
-      "source_quote": "The Direxion Daily S&P 500® High Beta Bull 3X ETF (formerly the Direxion Daily S&P 500® High Beta Bull 3X Shares) (the “Fund”)",
+      "value": "Direxion Daily S&P 500\u00ae High Beta Bull 3X ETF",
+      "source_quote": "The Direxion Daily S&P 500\u00ae High Beta Bull 3X ETF (formerly the Direxion Daily S&P 500\u00ae High Beta Bull 3X Shares) (the \u201cFund\u201d)",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -30,7 +30,7 @@
     },
     "adviser": {
       "value": "Rafferty Asset Management, LLC",
-      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "source_quote": "Investment Adviser. Rafferty Asset Management, LLC is the Fund\u2019s investment adviser.",
       "section": "Management",
       "confidence": "high",
       "not_found_reason": null
@@ -65,15 +65,15 @@
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "S&P 500® High Beta Index",
-        "source_quote": "the Fund’s objective is to magnify the daily performance of the S&P 500® High Beta Index (the \"Index\")",
+        "value": "S&P 500\u00ae High Beta Index",
+        "source_quote": "the Fund\u2019s objective is to magnify the daily performance of the S&P 500\u00ae High Beta Index (the \"Index\")",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "equity_index",
-        "source_quote": "High Beta securities are defined by the Index Provider as the 100 securities from the S&P 500® Index that have exhibited the highest sensitivity to market movements",
+        "source_quote": "High Beta securities are defined by the Index Provider as the 100 securities from the S&P 500\u00ae Index that have exhibited the highest sensitivity to market movements",
         "section": "Principal Investment Strategy",
         "confidence": "high",
         "not_found_reason": null
@@ -145,7 +145,7 @@
       },
       "expense_cap_pct": {
         "value": 0.95,
-        "source_quote": "to the extent that the Fund’s Total Annual Fund Operating Expenses exceed 0.95% of the Fund’s average daily net assets",
+        "source_quote": "to the extent that the Fund\u2019s Total Annual Fund Operating Expenses exceed 0.95% of the Fund\u2019s average daily net assets",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -248,7 +248,6 @@
     }
   },
   "check_flags": [
-    "info:swaps_without_named_counterparties",
-    "review:fund_name_mismatch_vs_header"
+    "info:swaps_without_named_counterparties"
   ]
 }

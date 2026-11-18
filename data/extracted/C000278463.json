@@ -1,0 +1,239 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:44:01+00:00",
+  "metadata": {
+    "cik": "0001683471",
+    "series_id": "S000107545",
+    "class_id": "C000278463",
+    "trust_name": "Listed Funds Trust",
+    "accession_number": "0000894189-26-022225",
+    "form_type": "497K",
+    "filing_date": "2026-08-13",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418926022225/ksmxsummary.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "xETFs 2x Long Daily Korea AI Semiconductor ETF",
+      "source_quote": "xETFs 2x Long Daily Korea AI Semiconductor ETF (KSMX)",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "KSMX",
+      "source_quote": "xETFs 2x Long Daily Korea AI Semiconductor ETF (KSMX)",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Teucrium Investment Advisors, LLC",
+      "source_quote": "Investment Adviser: | Teucrium Investment Advisors, LLC",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2026-08-01",
+      "source_quote": "Each Portfolio Manager has served as a Portfolio Manager of the Fund since its inception in August 2026.",
+      "section": "Management",
+      "confidence": "medium",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-08-11",
+      "source_quote": "Summary Prospectus August 11, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of the Underlying Basket.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of the Underlying Basket.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of the Underlying Basket.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Underlying Basket (portfolio holdings of the xETFs Korea AI Semiconductor ETF (KSMH ETF))",
+        "source_quote": "the daily performance of the portfolio holdings (“Underlying Basket”) of the xETFs Korea AI Semiconductor ETF (the “KSMH ETF”)",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "etf",
+        "source_quote": "the daily performance of the portfolio holdings (“Underlying Basket”) of the xETFs Korea AI Semiconductor ETF (the “KSMH ETF”)",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (2x) the daily price performance of the Underlying Basket",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "two times (2x) the daily price performance of the Underlying Basket",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund’s investment objective is daily, meaning that the Fund seeks to achieve its stated multiple for a single day, not for any other period.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.5,
+        "source_quote": "Management Fee | 1.50%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses 1 | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.0,
+        "source_quote": "Acquired Fund Fees and Expenses | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 1.5,
+        "source_quote": "Total Annual Fund Operating Expenses | 1.50%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements which are intended to produce economically leveraged investment results.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

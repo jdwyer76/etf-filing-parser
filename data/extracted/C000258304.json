@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T22:22:12+00:00",
+  "extracted_at": "2026-11-18T17:29:14+00:00",
   "metadata": {
     "cik": "0001689873",
     "series_id": "S000090915",
@@ -16,7 +16,7 @@
   "extraction": {
     "fund_name": {
       "value": "GraniteShares 2x Long PDD Daily ETF",
-      "source_quote": "GraniteShares 2x Long PDD Daily ETF – Summary",
+      "source_quote": "GraniteShares 2x Long PDD Daily ETF (the “Fund”)",
       "section": "Summary",
       "confidence": "high",
       "not_found_reason": null
@@ -31,7 +31,7 @@
     "adviser": {
       "value": "GraniteShares Advisors LLC",
       "source_quote": "Investment Adviser: GraniteShares Advisors LLC",
-      "section": "Investment Adviser",
+      "section": "Fund Summary",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -57,23 +57,30 @@
         "confidence": "high",
         "not_found_reason": null
       },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change of the common stock of PDD Holdings Inc. (NASDAQ: PDD).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
       "underlying_reference": {
-        "value": "PDD Holdings Inc. (NASDAQ: PDD) common stock (ADR)",
-        "source_quote": "2 times (200%) the daily percentage change of the common stock of PDD Holdings Inc. (NASDAQ: PDD)",
+        "value": "PDD Holdings Inc. (NASDAQ: PDD) common stock",
+        "source_quote": "the common stock of PDD Holdings Inc. (NASDAQ: PDD)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the daily percentage change of the common stock of PDD Holdings Inc. (NASDAQ: PDD)",
+        "source_quote": "the common stock of PDD Holdings Inc. (NASDAQ: PDD)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "2 times (200%) the daily percentage change",
+        "source_quote": "2 times (200%) the daily percentage change of the common stock of PDD Holdings Inc.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -87,7 +94,7 @@
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 2 times (200%)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -97,35 +104,35 @@
       "management_fee_pct": {
         "value": 1.3,
         "source_quote": "Management Fee | 1.30 | %",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "distribution_12b1_pct": {
         "value": 0.0,
         "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00 | %",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "other_expenses_pct": {
         "value": 0.78,
         "source_quote": "Other Expenses (1) | 0.78 | %",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "acquired_fund_fees_pct": {
         "value": 0.03,
         "source_quote": "Acquired Fund Fees and Expenses (2) | 0.03 | %",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "total_gross_expense_pct": {
         "value": 2.11,
         "source_quote": "Total Annual Fund Operating Expenses (3) | 2.11 | %",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -138,8 +145,8 @@
       },
       "expense_cap_pct": {
         "value": 1.5,
-        "source_quote": "total annual fund operating expenses (exclusive of any (i) interest, ... ) will not exceed 1.50%.",
-        "section": "Fees and Expenses",
+        "source_quote": "will not exceed 1.50%. This agreement is effective until December 31, 2027",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -152,75 +159,81 @@
           "short_sale_expenses",
           "taxes",
           "reorganization",
-          "extraordinary",
-          "other"
+          "extraordinary"
         ],
         "source_quote": "exclusive of any (i) interest, (ii) brokerage fees and commission, (iii) acquired fund fees and expenses, (iv) fees and expenses associated with instruments in other collective investment vehicles or derivative instruments",
-        "section": "Fees and Expenses",
-        "confidence": "medium",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
         "not_found_reason": null
       },
       "indirect_swap_cost_pct": {
         "value": 1.45,
-        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
-        "section": "Fees and Expenses",
+        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_cost_basis": {
         "value": "estimated",
         "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_cost_period_end": {
         "value": "2027-06-30",
-        "source_quote": "for the fiscal year ending June 30, 2027",
-        "section": "Fees and Expenses",
+        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "fee_waiver_pct": {
         "value": 0.58,
         "source_quote": "Fee Waiver/Reimbursements/Fees Paid Indirectly (4), (5) | -0.58 | %",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "net_expense_pct": {
         "value": 1.53,
         "source_quote": "Net Annual Fund Operating Expenses After Fee Waiver/Reimbursements (1), (2), (3), (4), (5) | 1.53 | %",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_type": {
         "value": "contractual",
         "source_quote": "GraniteShares Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_expiry_date": {
         "value": "2027-12-31",
         "source_quote": "This agreement is effective until December 31, 2027",
-        "section": "Fees and Expenses",
+        "section": "Fund Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options",
-          "direct_holdings",
-          "other_etfs"
+          "swaps"
         ],
-        "source_quote": "by entering into financial instruments such as swaps and options on the Underlying Stock as well as directly purchasing the Underlying Stock.",
+        "source_quote": "The Fund will aim to primarily obtain its notional exposure against the Underlying Stock through swap agreements.",
         "section": "Principal Investment Strategies",
-        "confidence": "medium",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "it may use option contracts on the Underlying Stock or buy the Underlying Stock directly.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
         "not_found_reason": null
       },
       "swap_counterparties": {

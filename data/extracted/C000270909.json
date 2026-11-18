@@ -1,0 +1,241 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T18:16:40+00:00",
+  "metadata": {
+    "cik": "0001924868",
+    "series_id": "S000100983",
+    "class_id": "C000270909",
+    "trust_name": "Tidal Trust II",
+    "accession_number": "0001999371-26-004506",
+    "form_type": "497K",
+    "filing_date": "2026-02-27",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126004506/drnl_497k-022726.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Defiance 2X Daily Long Pure Drone and Aerial Automation ETF",
+      "source_quote": "Defiance 2X Daily\nLong Pure Drone and Aerial Automation ETF Trading Symbol: DRNL",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "DRNL",
+      "source_quote": "Trading Symbol: DRNL",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tidal Investments LLC",
+      "source_quote": "Investment Adviser: Tidal Investments\nLLC\nserves as investment adviser to the Fund.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": null,
+      "source_quote": null,
+      "section": null,
+      "confidence": null,
+      "not_found_reason": "not_disclosed"
+    },
+    "prospectus_date": {
+      "value": "2026-02-27",
+      "source_quote": "Summary Prospectus February 27, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2X) the daily performance of the BITA Pure Drone and Aerial Automation Index (the “Index”).",
+        "source_quote": "The Fund seeks daily investment results, before\nfees and expenses, that correspond to two times (2X) the daily performance of the BITA Pure Drone and Aerial Automation Index (the “Index”).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "that correspond to two times (2X) the daily performance of the BITA Pure Drone and Aerial Automation Index",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "BITA Pure Drone and Aerial Automation Index",
+        "source_quote": "two times (2X) the daily performance of the BITA Pure Drone and Aerial Automation Index (the “Index”)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "equity_index",
+        "source_quote": "The Index is constructed using a rules-based methodology that identifies\ncompanies that meet the eligibility criteria described above.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (2X) the daily performance of the BITA Pure Drone and Aerial Automation Index",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "correspond to two times (2X) the daily performance of the BITA Pure Drone and Aerial Automation Index",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before\nfees and expenses, that correspond to two times (2X) the daily performance",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.29,
+        "source_quote": "Management Fee | 1.29 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | None",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.02,
+        "source_quote": "Other Expenses (2) | 0.02 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.31,
+        "source_quote": "Total Annual Fund Operating Expenses (3) | 1.31 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The Fund seeks to gain leveraged 2X exposure to\nthe constituent securities in the Index primarily through swap agreements or listed options strategies (described below).",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options"
+        ],
+        "source_quote": "To a lesser extent, the Fund may, from time\nto time, also utilize listed options to seek to achieve leveraged 2X exposure to some or all of the Index’s constituent securities",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

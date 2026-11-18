@@ -1,0 +1,241 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T18:16:54+00:00",
+  "metadata": {
+    "cik": "0001924868",
+    "series_id": "S000096408",
+    "class_id": "C000265243",
+    "trust_name": "Tidal Trust II",
+    "accession_number": "0001999371-25-018298",
+    "form_type": "497K",
+    "filing_date": "2025-11-21",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937125018298/eosu-497k_112125.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Defiance Leveraged Long EOSE ETF",
+      "source_quote": "The Defiance Leveraged Long EOSE ETF (the “Fund”) seeks long-term capital appreciation.",
+      "section": "Investment Objective",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "EOSX",
+      "source_quote": "ETF Trading Symbol: EOSX",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tidal Investments LLC",
+      "source_quote": "Tidal Investments LLC (the “Adviser”) serves as investment adviser to the Fund.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": null,
+      "source_quote": null,
+      "section": null,
+      "confidence": null,
+      "not_found_reason": "not_disclosed"
+    },
+    "prospectus_date": {
+      "value": "2025-11-21",
+      "source_quote": "Summary Prospectus November 21, 2025",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Defiance Leveraged Long EOSE ETF (the “Fund”) seeks long-term capital appreciation.",
+        "source_quote": "The Defiance Leveraged Long EOSE ETF (the\n“Fund”) seeks long-term capital appreciation.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "other",
+        "source_quote": "seeks long-term capital appreciation.",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Eos Energy Enterprises, Inc. (EOSE)",
+        "source_quote": "to gain long exposure to Eos Energy Enterprises, Inc. (“EOSE,” or the “Underlying Security”)",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "EOSE designs, develops, manufactures,\nand markets energy storage solutions for utility-scale, microgrid, and commercial and industrial applications. EOSE is listed on\nThe Nasdaq Stock Market LLC.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "direction": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "reset_frequency": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.49,
+        "source_quote": "Management Fees (1) | 1.49%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.02,
+        "source_quote": "Other Expenses (2) | 0.02%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.51,
+        "source_quote": "Total Annual Fund Operating Expenses | 1.51%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps",
+          "options"
+        ],
+        "source_quote": "entering into derivatives transactions (i.e., swap agreements\nand options contracts) to gain long exposure to Eos Energy Enterprises, Inc.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:out_of_universe:other",
+    "info:swaps_without_named_counterparties"
+  ]
+}

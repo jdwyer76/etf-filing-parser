@@ -1,0 +1,1062 @@
+{
+  "prompt_version": "0.6.0",
+  "funds": 518,
+  "review": {
+    "funds": 12,
+    "by_flag": {
+      "review:value_not_in_quote": 10,
+      "review:low_confidence": 2,
+      "review:net_above_cap": 1,
+      "review:quote_not_in_filing": 1
+    }
+  },
+  "objective_types": {
+    "daily_return_multiple": 475,
+    "income_strategy": 36,
+    "none": 1,
+    "other": 6
+  },
+  "leverage": {
+    "2x": 310,
+    "-2x": 66,
+    "-3x": 19,
+    "-1x": 45,
+    "3x": 32,
+    "1.25x": 1,
+    "-1.5x": 1
+  },
+  "underlying_types": {
+    "single_stock": 283,
+    "equity_index": 143,
+    "crypto": 16,
+    "etf": 14,
+    "commodity": 4,
+    "fixed_income": 13,
+    "volatility": 1,
+    "other": 1
+  },
+  "costs": {
+    "median_headline_expense_pct": 1.01,
+    "funds_without_net_line": 254,
+    "funds_without_any_expense": 0,
+    "funds_disclosing_indirect_cost": 66,
+    "indirect_cost_basis": {
+      "estimated": 60,
+      "actual": 6
+    },
+    "median_indirect_cost_pct": 1.45,
+    "top_indirect": [
+      {
+        "ticker": "NVDX",
+        "indirect_pct": 7.47,
+        "net_expense_pct": 1.05,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "MSOX",
+        "indirect_pct": 6.96,
+        "net_expense_pct": 0.97,
+        "basis": "actual"
+      },
+      {
+        "ticker": "TSLT",
+        "indirect_pct": 6.64,
+        "net_expense_pct": 1.05,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "PSD",
+        "indirect_pct": 5.0,
+        "net_expense_pct": 2.2,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "PUL",
+        "indirect_pct": 4.0,
+        "net_expense_pct": 1.5,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "VRTL",
+        "indirect_pct": 1.45,
+        "net_expense_pct": 2.28,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "MVLL",
+        "indirect_pct": 1.45,
+        "net_expense_pct": 1.97,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "RDTL",
+        "indirect_pct": 1.45,
+        "net_expense_pct": 1.95,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "IONL",
+        "indirect_pct": 1.45,
+        "net_expense_pct": 1.91,
+        "basis": "estimated"
+      },
+      {
+        "ticker": "AMDL",
+        "indirect_pct": 1.45,
+        "net_expense_pct": 1.87,
+        "basis": "estimated"
+      }
+    ]
+  },
+  "waivers_expiring_12m": [
+    {
+      "ticker": "CXRN",
+      "expiry": "2027-04-30",
+      "waiver_pct": 0.54
+    },
+    {
+      "ticker": "MAGX",
+      "expiry": "2027-05-01",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "NVDS",
+      "expiry": "2027-07-31",
+      "waiver_pct": 0.41
+    },
+    {
+      "ticker": "TARK",
+      "expiry": "2027-07-31",
+      "waiver_pct": 0.3
+    },
+    {
+      "ticker": "TSLQ",
+      "expiry": "2027-07-31",
+      "waiver_pct": 0.06
+    },
+    {
+      "ticker": "ADBU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "AIBD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.59
+    },
+    {
+      "ticker": "AIBU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.09
+    },
+    {
+      "ticker": "AMDD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.42
+    },
+    {
+      "ticker": "AMUU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.1
+    },
+    {
+      "ticker": "AMZD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.24
+    },
+    {
+      "ticker": "ASMU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "AVL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "AVS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.18
+    },
+    {
+      "ticker": "BABU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "BOED",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.81
+    },
+    {
+      "ticker": "BOEU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.24
+    },
+    {
+      "ticker": "BRKD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.11
+    },
+    {
+      "ticker": "BRKU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "BTCU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "CONX",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "CSCL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.18
+    },
+    {
+      "ticker": "CSCS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.99
+    },
+    {
+      "ticker": "DRIP",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "DRV",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "DUSL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "EDC",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "EDZ",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.42
+    },
+    {
+      "ticker": "ELIL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.24
+    },
+    {
+      "ticker": "ELIS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.98
+    },
+    {
+      "ticker": "ERY",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.05
+    },
+    {
+      "ticker": "EURL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "EVMU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "FAS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.04
+    },
+    {
+      "ticker": "FRDD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 2.47
+    },
+    {
+      "ticker": "FRDU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 2.02
+    },
+    {
+      "ticker": "GGLS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.18
+    },
+    {
+      "ticker": "HIBL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "HIBS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.05
+    },
+    {
+      "ticker": "HODU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "LABD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "LINT",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "LMBO",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.55
+    },
+    {
+      "ticker": "LMTL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.4
+    },
+    {
+      "ticker": "LMTS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 2.83
+    },
+    {
+      "ticker": "LOFD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "LOFF",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "METD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.17
+    },
+    {
+      "ticker": "MEXX",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "MIDU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "MRVU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "MSFD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.14
+    },
+    {
+      "ticker": "MUD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.4
+    },
+    {
+      "ticker": "NFXL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "NFXS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.1
+    },
+    {
+      "ticker": "ORCS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "ORCU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "PALD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.31
+    },
+    {
+      "ticker": "PALU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.4
+    },
+    {
+      "ticker": "PILL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.24
+    },
+    {
+      "ticker": "PLTD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "PYPU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "QCMD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.76
+    },
+    {
+      "ticker": "QCMU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.37
+    },
+    {
+      "ticker": "QQQD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.58
+    },
+    {
+      "ticker": "QQQU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "REKT",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.32
+    },
+    {
+      "ticker": "SHPD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 2.29
+    },
+    {
+      "ticker": "SHPU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.98
+    },
+    {
+      "ticker": "SKHL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "SOFA",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "SOXL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.16
+    },
+    {
+      "ticker": "SPDN",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.06
+    },
+    {
+      "ticker": "SPUU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.06
+    },
+    {
+      "ticker": "SPXL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.11
+    },
+    {
+      "ticker": "TBXU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 5.29
+    },
+    {
+      "ticker": "TECL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.07
+    },
+    {
+      "ticker": "TEXU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 7.27
+    },
+    {
+      "ticker": "TMF",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.11
+    },
+    {
+      "ticker": "TNA",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "TPOR",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.13
+    },
+    {
+      "ticker": "TSLL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.12
+    },
+    {
+      "ticker": "TSMZ",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.46
+    },
+    {
+      "ticker": "TSXU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 4.14
+    },
+    {
+      "ticker": "TTXD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 7.34
+    },
+    {
+      "ticker": "TTXU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 5.61
+    },
+    {
+      "ticker": "TXNU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "TYD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "TYO",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.15
+    },
+    {
+      "ticker": "UBOT",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "UGLD",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "UNHU",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "URAA",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.16
+    },
+    {
+      "ticker": "USLV",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.02
+    },
+    {
+      "ticker": "UTSL",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "WANT",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "WEBS",
+      "expiry": "2027-09-01",
+      "waiver_pct": 0.16
+    },
+    {
+      "ticker": "XOMX",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.29
+    },
+    {
+      "ticker": "XOMZ",
+      "expiry": "2027-09-01",
+      "waiver_pct": 1.65
+    },
+    {
+      "ticker": "BIB",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.22
+    },
+    {
+      "ticker": "BIS",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.96
+    },
+    {
+      "ticker": "BZQ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.76
+    },
+    {
+      "ticker": "COIA",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.59
+    },
+    {
+      "ticker": "CRCA",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.06
+    },
+    {
+      "ticker": "DIG",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.11
+    },
+    {
+      "ticker": "DOG",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.05
+    },
+    {
+      "ticker": "DUG",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.48
+    },
+    {
+      "ticker": "DXD",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.14
+    },
+    {
+      "ticker": "EET",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.23
+    },
+    {
+      "ticker": "EEV",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.8
+    },
+    {
+      "ticker": "EFO",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.33
+    },
+    {
+      "ticker": "EFU",
+      "expiry": "2027-09-30",
+      "waiver_pct": 7.39
+    },
+    {
+      "ticker": "EFZ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.75
+    },
+    {
+      "ticker": "EPV",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.52
+    },
+    {
+      "ticker": "EQQQ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.17
+    },
+    {
+      "ticker": "EUM",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.8
+    },
+    {
+      "ticker": "EWV",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.33
+    },
+    {
+      "ticker": "EZJ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.28
+    },
+    {
+      "ticker": "FXP",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.41
+    },
+    {
+      "ticker": "LTL",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.88
+    },
+    {
+      "ticker": "MVV",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.06
+    },
+    {
+      "ticker": "MYY",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.0
+    },
+    {
+      "ticker": "MZZ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 8.08
+    },
+    {
+      "ticker": "NVDB",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.69
+    },
+    {
+      "ticker": "PLTA",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.93
+    },
+    {
+      "ticker": "PSQ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.01
+    },
+    {
+      "ticker": "PST",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.58
+    },
+    {
+      "ticker": "QID",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.04
+    },
+    {
+      "ticker": "QLD",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.07
+    },
+    {
+      "ticker": "QQDN",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.11
+    },
+    {
+      "ticker": "QQUP",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.27
+    },
+    {
+      "ticker": "QQXL",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.88
+    },
+    {
+      "ticker": "REK",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.62
+    },
+    {
+      "ticker": "REW",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.89
+    },
+    {
+      "ticker": "RWM",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.1
+    },
+    {
+      "ticker": "RXD",
+      "expiry": "2027-09-30",
+      "waiver_pct": 3.58
+    },
+    {
+      "ticker": "RXL",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.13
+    },
+    {
+      "ticker": "SAA",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.53
+    },
+    {
+      "ticker": "SBB",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.57
+    },
+    {
+      "ticker": "SCC",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.03
+    },
+    {
+      "ticker": "SDOW",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "SDP",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.07
+    },
+    {
+      "ticker": "SEF",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.63
+    },
+    {
+      "ticker": "SETH",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.08
+    },
+    {
+      "ticker": "SIJ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.87
+    },
+    {
+      "ticker": "SJB",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.1
+    },
+    {
+      "ticker": "SKF",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.59
+    },
+    {
+      "ticker": "SKHU",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.09
+    },
+    {
+      "ticker": "SKYU",
+      "expiry": "2027-09-30",
+      "waiver_pct": 4.91
+    },
+    {
+      "ticker": "SMDD",
+      "expiry": "2027-09-30",
+      "waiver_pct": 3.32
+    },
+    {
+      "ticker": "SMN",
+      "expiry": "2027-09-30",
+      "waiver_pct": 5.61
+    },
+    {
+      "ticker": "SPCF",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.09
+    },
+    {
+      "ticker": "SRS",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.34
+    },
+    {
+      "ticker": "SRTY",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.15
+    },
+    {
+      "ticker": "SSG",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.38
+    },
+    {
+      "ticker": "SSO",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.04
+    },
+    {
+      "ticker": "SZK",
+      "expiry": "2027-09-30",
+      "waiver_pct": 4.2
+    },
+    {
+      "ticker": "TBF",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.05
+    },
+    {
+      "ticker": "TBX",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.49
+    },
+    {
+      "ticker": "TQQQ",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.16
+    },
+    {
+      "ticker": "TSLI",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.0
+    },
+    {
+      "ticker": "TTT",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.3
+    },
+    {
+      "ticker": "TWM",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.22
+    },
+    {
+      "ticker": "UBR",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.31
+    },
+    {
+      "ticker": "UBT",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.03
+    },
+    {
+      "ticker": "UCC",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.72
+    },
+    {
+      "ticker": "UCOP",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.49
+    },
+    {
+      "ticker": "UCYB",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.81
+    },
+    {
+      "ticker": "UGE",
+      "expiry": "2027-09-30",
+      "waiver_pct": 1.07
+    },
+    {
+      "ticker": "UJB",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.68
+    },
+    {
+      "ticker": "UMDD",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.44
+    },
+    {
+      "ticker": "UPAL",
+      "expiry": "2027-09-30",
+      "waiver_pct": 4.62
+    },
+    {
+      "ticker": "UPLT",
+      "expiry": "2027-09-30",
+      "waiver_pct": 4.35
+    },
+    {
+      "ticker": "UPV",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.73
+    },
+    {
+      "ticker": "UPW",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.6
+    },
+    {
+      "ticker": "URE",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.17
+    },
+    {
+      "ticker": "URSP",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.39
+    },
+    {
+      "ticker": "URTY",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.18
+    },
+    {
+      "ticker": "UST",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.29
+    },
+    {
+      "ticker": "UWM",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.13
+    },
+    {
+      "ticker": "UXI",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.37
+    },
+    {
+      "ticker": "UYM",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.23
+    },
+    {
+      "ticker": "XPP",
+      "expiry": "2027-09-30",
+      "waiver_pct": 0.54
+    },
+    {
+      "ticker": "YXI",
+      "expiry": "2027-09-30",
+      "waiver_pct": 2.51
+    },
+    {
+      "ticker": "MSOX",
+      "expiry": "2027-11-01",
+      "waiver_pct": 0.23
+    }
+  ],
+  "primary_instruments": {
+    "swaps": 467,
+    "options": 72,
+    "futures": 116,
+    "direct_holdings": 17
+  },
+  "issuers": {
+    "Direxion Shares ETF Trust": 135,
+    "PROSHARES TRUST": 104,
+    "GraniteShares ETF Trust": 62,
+    "Tidal Trust II": 57,
+    "Investment Managers Series Trust II": 55,
+    "Themes ETF Trust": 49,
+    "ETF Opportunities Trust": 25,
+    "REX ETF Trust": 10,
+    "Listed Funds Trust": 8,
+    "Krane Shares Trust": 5,
+    "Tidal Trust III": 2,
+    "Volatility Shares Trust": 2,
+    "Simplify Exchange Traded Funds": 1,
+    "Advisor Managed Portfolios": 1,
+    "Roundhill ETF Trust": 1,
+    "AdvisorShares Trust": 1
+  }
+}

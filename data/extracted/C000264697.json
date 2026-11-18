@@ -1,0 +1,240 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T18:18:32+00:00",
+  "metadata": {
+    "cik": "0001924868",
+    "series_id": "S000095915",
+    "class_id": "C000264697",
+    "trust_name": "Tidal Trust II",
+    "accession_number": "0001999371-26-019055",
+    "form_type": "497K",
+    "filing_date": "2026-08-28",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126019055/mpl-497k_082826.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Defiance Daily Target 2X Long MP ETF",
+      "source_quote": "Defiance Daily Target 2X Long MP ETF Trading Symbol: MPL",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "MPL",
+      "source_quote": "Trading Symbol: MPL",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tidal Investments LLC",
+      "source_quote": "Investment Adviser: Tidal Investments LLC serves as investment adviser to the Fund.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-10-20",
+      "source_quote": "For the fiscal period October 20, 2025 (commencement of operations) to April 30, 2026",
+      "section": "Portfolio Turnover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-08-28",
+      "source_quote": "Summary Prospectus August 28, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change in the share price of MP Materials Corp. (NYSE: MP).",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change in the share price of MP Materials Corp. (NYSE: MP).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "two times (200%) the daily percentage change in the share price of MP Materials Corp. (NYSE: MP)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "MP Materials Corp. (NYSE: MP)",
+        "source_quote": "the daily percentage change in the share price of MP Materials Corp. (NYSE: MP)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the daily percentage change in the share price of MP Materials Corp. (NYSE: MP) (the “Underlying Security” or “MP”)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (200%) the daily percentage change in the share price of MP Materials Corp.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "seeks daily leveraged investment results of two times (200%) the daily percentage change in the share price of MP Materials Corp.",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund aims to achieve this daily percentage change for a single day, and not for any other period.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.29,
+        "source_quote": "Management Fee | 1.29 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | None",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 1.39,
+        "source_quote": "Other Expenses | 1.39 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 2.68,
+        "source_quote": "Total Annual Fund Operating Expenses (2) | 2.68 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps",
+          "options"
+        ],
+        "source_quote": "by employing derivatives, namely swap agreements and/or listed options contracts.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

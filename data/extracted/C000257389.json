@@ -1,0 +1,247 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:03:37+00:00",
+  "metadata": {
+    "cik": "0001424958",
+    "series_id": "S000090381",
+    "class_id": "C000257389",
+    "trust_name": "Direxion Shares ETF Trust",
+    "accession_number": "0001193125-26-078572",
+    "form_type": "497K",
+    "filing_date": "2026-02-27",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1424958/000119312526078572/d86749d497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Direxion Daily LMT Bear 1X ETF",
+      "source_quote": "Direxion Daily LMT Bear 1X ETF",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "LMTS",
+      "source_quote": "Ticker: LMTS",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Rafferty Asset Management, LLC",
+      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-08-06",
+      "source_quote": "for the fiscal period from the Fund’s inception on August 6, 2025 through October 31, 2025",
+      "section": "Portfolio Turnover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-02-27",
+      "source_quote": "Summary Prospectus | February 27, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 100% of the inverse (or opposite) of the daily performance of LMT.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 100% of the\ninverse (or opposite) of the daily performance of LMT.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 100% of the\ninverse (or opposite) of the daily performance of LMT.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Lockheed Martin Corporation (LMT) common shares",
+        "source_quote": "the common shares of Lockheed Martin Corporation\n(NYSE: LMT) (\"LMT\")",
+        "section": "Important Information Regarding the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the common shares of Lockheed Martin Corporation\n(NYSE: LMT) (\"LMT\")",
+        "section": "Important Information Regarding the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 1.0,
+        "source_quote": "seeking daily inverse (-1X) investment results",
+        "section": "Important Information Regarding the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "inverse",
+        "source_quote": "100% of the\ninverse (or opposite) of the daily performance of LMT",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 100% of the\ninverse (or opposite) of the daily performance of LMT.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.75,
+        "source_quote": "Management Fees | 0.75%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 3.03,
+        "source_quote": "Other Expenses of the Fund | 3.03%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.06,
+        "source_quote": "Acquired Fund Fees and Expenses (1) | 0.06%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 3.84,
+        "source_quote": "Total Annual Fund Operating Expenses | 3.84%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": 0.95,
+        "source_quote": "to the extent that the\nFund’s Total Annual Fund Operating Expenses exceed 0.95% of the Fund’s average daily net assets",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "cap_exclusions": {
+        "value": [
+          "taxes",
+          "derivative_costs",
+          "acquired_fund_fees",
+          "short_sale_expenses",
+          "interest",
+          "brokerage",
+          "extraordinary"
+        ],
+        "source_quote": "(excluding, as applicable, among other expenses, taxes, swap financing and related costs, acquired fund\nfees and expenses, dividends or interest on short positions, other interest expenses, brokerage commissions\nand extraordinary expenses)",
+        "section": "Fees and Expenses",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": 2.83,
+        "source_quote": "Expense Cap/Reimbursement (2), (3) | -2.83%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "net_expense_pct": {
+        "value": 1.01,
+        "source_quote": "Total Annual Fund Operating Expenses After Expense Cap/Reimbursement | 1.01%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_type": {
+        "value": "contractual",
+        "source_quote": "Rafferty has\ncontractually agreed to waive all or a portion of its management fee and/or reimburse the Fund for Other Expenses through September 1, 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_expiry_date": {
+        "value": "2027-09-01",
+        "source_quote": "through September 1, 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The Fund will enter into one or more\nswap agreements with major global financial institutions whereby the Fund and\nthe global financial institution will agree to exchange the return earned\non an investment by the Fund in LMT",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

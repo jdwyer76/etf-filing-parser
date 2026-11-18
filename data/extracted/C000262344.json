@@ -1,0 +1,242 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:16:14+00:00",
+  "metadata": {
+    "cik": "0001771146",
+    "series_id": "S000093883",
+    "class_id": "C000262344",
+    "trust_name": "ETF Opportunities Trust",
+    "accession_number": "0001771146-26-001628",
+    "form_type": "497K",
+    "filing_date": "2026-08-07",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626001628/t-rex2xafrmetfsummaryprosp.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "T-REX 2X Long AFRM Daily Target ETF",
+      "source_quote": "This summary prospectus describes T-REX 2X Long AFRM Daily Target ETF.",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "AFRU",
+      "source_quote": "T-REX 2X Long AFRM Daily Target ETF | AFRU | Cboe BZX Exchange, Inc.",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tuttle Capital Management, LLC",
+      "source_quote": "Tuttle Capital Management, LLC (the “Adviser”) is the investment adviser to the Fund.",
+      "section": "Investment Adviser",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-09-16",
+      "source_quote": "From September 16, 2025, the date operations commenced, through December 31, 2025, the end of the Fund’s initial fiscal year",
+      "section": "Portfolio Turnover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-08-05",
+      "source_quote": "SUMMARY\nPROSPECTUS\nAugust 5, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of AFRM.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of AFRM.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of AFRM.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "AFRM (common stock of Affirm Holdings, Inc.)",
+        "source_quote": "the daily performance of the publicly-traded common stock of Affirm Holdings, Inc. (NASDAQ: AFRM) (“AFRM”)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the daily performance of the publicly-traded common stock of Affirm Holdings, Inc. (NASDAQ: AFRM) (“AFRM”)",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "of 200% of the daily performance of AFRM",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of AFRM.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily performance of AFRM.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.5,
+        "source_quote": "Management Fee (1) | 1.50%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution (12b-1) and Services Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.5,
+        "source_quote": "Total Annual Fund Operating Expenses (2) | 1.50%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": 0.189,
+        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 0.189% for the fiscal period ending December 31, 2026.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_basis": {
+        "value": "estimated",
+        "source_quote": "is estimated to be 0.189% for the fiscal period ending December 31, 2026.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_period_end": {
+        "value": "2026-12-31",
+        "source_quote": "is estimated to be 0.189% for the fiscal period ending December 31, 2026.",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The Fund will enter into one or more swap agreements with financial institutions whereby the Fund and the financial institution will agree to exchange the return earned on an investment by the Fund in AFRM",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "The Fund may also seek to achieve its investment objective by purchasing call options on AFRM or by investing directly in the common stock of AFRM.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

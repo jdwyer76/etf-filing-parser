@@ -1,0 +1,250 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:29:47+00:00",
+  "metadata": {
+    "cik": "0001689873",
+    "series_id": "S000105178",
+    "class_id": "C000275915",
+    "trust_name": "GraniteShares ETF Trust",
+    "accession_number": "0001493152-26-031831",
+    "form_type": "497K",
+    "filing_date": "2026-07-02",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1689873/000149315226031831/form497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "GraniteShares 2x Short P Daily ETF",
+      "source_quote": "GraniteShares 2x Short P Daily ETF (the “Fund”) seeks daily inverse investment results of -2 times (-200%)",
+      "section": "Summary",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "PSD",
+      "source_quote": "Trading Symbol: PSD",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "GraniteShares Advisors LLC",
+      "source_quote": "Investment Adviser: GraniteShares Advisors LLC",
+      "section": "Investment Adviser",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": null,
+      "source_quote": null,
+      "section": null,
+      "confidence": null,
+      "not_found_reason": "not_disclosed"
+    },
+    "prospectus_date": {
+      "value": "2026-05-26",
+      "source_quote": "Date: May 26, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of -2 times (-200%) the daily percentage change of the common stock of Everpure, Inc. (NYSE: P) (the “Underlying Stock”).",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of -2 times (-200%) the daily percentage change of the common stock of Everpure, Inc. (NYSE: P) (the “Underlying Stock”).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of -2 times (-200%) the daily percentage change of the common stock of Everpure, Inc.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Everpure, Inc. (NYSE: P) common stock",
+        "source_quote": "the daily percentage change of the common stock of Everpure, Inc. (NYSE: P) (the “Underlying Stock”)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the daily percentage change of the common stock of Everpure, Inc. (NYSE: P) (the “Underlying Stock”)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "of -2 times (-200%) the daily percentage change of the common stock of Everpure, Inc.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "inverse",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of -2 times (-200%) the daily percentage change",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of -2 times (-200%) the daily percentage change",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 2.0,
+        "source_quote": "Management Fee | 2.00 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | - | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.2,
+        "source_quote": "Other Expenses (1) | 0.20 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 2.2,
+        "source_quote": "Total Annual Fund Operating Expenses (2) | 2.20 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": 3.0,
+        "source_quote": "(extraordinary expenses such as litigation) will not exceed 3.00%.",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "cap_exclusions": {
+        "value": [
+          "interest",
+          "brokerage",
+          "acquired_fund_fees",
+          "derivative_costs",
+          "short_sale_expenses",
+          "taxes",
+          "reorganization",
+          "extraordinary"
+        ],
+        "source_quote": "exclusive of any (i) interest, (ii) brokerage fees and commission, (iii) acquired fund fees and expenses, (iv) fees and expenses associated with instruments in other collective investment vehicles or derivative instruments",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_swap_cost_pct": {
+        "value": 5.0,
+        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 5% for the fiscal year ending June 30, 2027.",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_basis": {
+        "value": "estimated",
+        "source_quote": "is estimated to be 5% for the fiscal year ending June 30, 2027.",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_cost_period_end": {
+        "value": "2027-06-30",
+        "source_quote": "is estimated to be 5% for the fiscal year ending June 30, 2027.",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": 2.2,
+        "source_quote": "Expenses After Fee Waiver/Reimbursements (1), (2), (3) | 2.20 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_type": {
+        "value": "contractual",
+        "source_quote": "GraniteShares Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_expiry_date": {
+        "value": "2027-12-31",
+        "source_quote": "This agreement is effective until December 31, 2027",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The Fund will aim to primarily obtain its notional exposure against the Underlying Stock through swap agreements.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options"
+        ],
+        "source_quote": "In case the Fund faces restriction in increasing its swap notional exposure, it may use option contracts on the Underlying Stock.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T21:48:50+00:00",
+  "extracted_at": "2026-11-18T17:28:11+00:00",
   "metadata": {
     "cik": "0001689873",
     "series_id": "S000090914",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "GraniteShares 2x Long NOW Daily ETF",
-      "source_quote": "GraniteShares 2x Long NOW Daily ETF – Summary",
-      "section": "Summary",
+      "source_quote": "GraniteShares\n2x Long NOW Daily ETF – Summary",
+      "section": "Fund Summary",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -30,7 +30,7 @@
     },
     "adviser": {
       "value": "GraniteShares Advisors LLC",
-      "source_quote": "Investment Adviser: GraniteShares Advisors LLC",
+      "source_quote": "Investment\nAdviser: GraniteShares Advisors LLC",
       "section": "Investment Adviser",
       "confidence": "high",
       "not_found_reason": null
@@ -52,42 +52,49 @@
     "exposure": {
       "objective_statement": {
         "value": "The Fund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change of the common stock of ServiceNow, Inc. (NYSE: NOW).",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change of the common stock of ServiceNow, Inc. (NYSE: NOW).",
+        "source_quote": "The\nFund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change of the common stock of ServiceNow,\nInc. (NYSE: NOW).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The\nFund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change of the common stock of ServiceNow,\nInc. (NYSE: NOW).",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "Common stock of ServiceNow, Inc. (NYSE: NOW)",
-        "source_quote": "the daily percentage change of the common stock of ServiceNow, Inc. (NYSE: NOW)",
+        "value": "ServiceNow, Inc. common stock (NYSE: NOW)",
+        "source_quote": "the daily percentage change of the common stock of ServiceNow,\nInc. (NYSE: NOW).",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the common stock of ServiceNow, Inc. (NYSE: NOW)",
+        "source_quote": "the daily percentage change of the common stock of ServiceNow,\nInc. (NYSE: NOW).",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "2 times (200%) the daily percentage change",
+        "source_quote": "2 times (200%) the daily percentage change of the common stock of ServiceNow",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change",
+        "source_quote": "2 times (200%) the daily percentage change of the common stock of ServiceNow",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change",
+        "source_quote": "The\nFund seeks daily investment results, before fees and expenses, of 2 times (200%) the daily percentage change",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
@@ -138,7 +145,7 @@
       },
       "expense_cap_pct": {
         "value": 1.5,
-        "source_quote": "will not exceed 1.50%. This agreement is effective until December 31, 2027",
+        "source_quote": "will not exceed 1.50%. This agreement is effective\n until December 31, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -155,35 +162,35 @@
           "extraordinary",
           "other"
         ],
-        "source_quote": "exclusive of any (i) interest, (ii) brokerage fees and commission, (iii) acquired fund fees and expenses, (iv) fees and expenses associated with instruments in other collective investment vehicles or derivative instruments",
+        "source_quote": "exclusive of any (i) interest, (ii) brokerage fees and commission, (iii) acquired fund fees and expenses,\n (iv) fees and expenses associated with instruments in other collective investment vehicles or derivative instruments",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_swap_cost_pct": {
         "value": 1.45,
-        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 1.45%",
+        "source_quote": "The total indirect cost of investing\n in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 1.45% for\n the fiscal year ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_cost_basis": {
         "value": "estimated",
-        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027",
+        "source_quote": "is estimated to be 1.45% for\n the fiscal year ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "indirect_cost_period_end": {
         "value": "2027-06-30",
-        "source_quote": "for the fiscal year ending June 30, 2027",
+        "source_quote": "is estimated to be 1.45% for\n the fiscal year ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "fee_waiver_pct": {
         "value": 0.03,
-        "source_quote": "Fee Waiver/Reimbursements/Fees Paid Indirectly (4), (5) | -0.03 | %",
+        "source_quote": "Fee Waiver/Reimbursements/Fees\n Paid Indirectly (4), (5) | -0.03 | %",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -197,28 +204,35 @@
       },
       "waiver_type": {
         "value": "contractual",
-        "source_quote": "GraniteShares Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
+        "source_quote": "GraniteShares\n Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_expiry_date": {
         "value": "2027-12-31",
-        "source_quote": "This agreement is effective until December 31, 2027",
+        "source_quote": "This agreement is effective\n until December 31, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options",
-          "direct_holdings",
-          "other_etfs"
+          "swaps"
         ],
-        "source_quote": "entering into financial instruments such as swaps and options on the Underlying Stock as well as directly purchasing the Underlying Stock.",
+        "source_quote": "The\nFund will aim to primarily obtain its notional exposure against the Underlying Stock through swap agreements.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "In case the Fund faces\nrestriction in increasing its swap notional exposure, it may use option contracts on the Underlying Stock or buy the Underlying Stock\ndirectly.",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null

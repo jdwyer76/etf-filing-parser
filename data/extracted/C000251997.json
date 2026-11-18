@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T22:22:00+00:00",
+  "extracted_at": "2026-11-18T17:28:37+00:00",
   "metadata": {
     "cik": "0001689873",
     "series_id": "S000086438",
@@ -16,14 +16,14 @@
   "extraction": {
     "fund_name": {
       "value": "GraniteShares YieldBOOST Gold Miners ETF",
-      "source_quote": "GraniteShares YIELDBOOST GOLD MINERS ETF – Summary",
-      "section": "Cover / Summary",
-      "confidence": "high",
+      "source_quote": "GraniteShares\nYIELDBOOST GOLD MINERS ETF – Summary",
+      "section": "Summary",
+      "confidence": "medium",
       "not_found_reason": null
     },
     "ticker": {
       "value": "NUGY",
-      "source_quote": "Trading Symbol: NUGY",
+      "source_quote": "Trading\nSymbol: NUGY",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -44,88 +44,95 @@
     },
     "prospectus_date": {
       "value": "2026-10-28",
-      "source_quote": "The Fund’s prospectus and statement of additional information, both dated October 28, 2026",
+      "source_quote": "Date:\nOctober 28, 2026",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
     },
     "exposure": {
       "objective_statement": {
-        "value": "The Fund’s primary investment objective is to achieve 2 times (200%) the income generated from selling options on the NYSE Arca Gold Miners Index (the “Underlying Index”) by selling options on leveraged exchange-traded funds designed to deliver 2 times (200%) the daily performance of the Underlying Index (the “Underlying Leveraged ETF”). The Fund’s secondary investment objective is to gain exposure to the performance of the Underlying Leveraged ETF, subject to a cap on potential investment gains. A downside protection may be implemented which could affect the net income level.",
+        "value": "The Fund’s primary investment objective is to achieve 2 times (200%) the income generated from selling options on the NYSE Arca Gold Miners Index (the “Underlying Index”) by selling options on leveraged exchange-traded funds designed to deliver 2 times (200%) the daily performance of the Underlying Index (the “Underlying Leveraged ETF”).",
         "source_quote": "The Fund’s primary investment objective is to achieve 2 times (200%) the income generated from selling options on the NYSE Arca Gold Miners Index",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
-      "underlying_reference": {
-        "value": "Direxion Daily Gold Miners Index Bull 2X Shares (Underlying Leveraged ETF), tracking the NYSE Arca Gold Miners Index",
-        "source_quote": "The Underlying Leveraged ETF, Direxion Daily Gold Miners Index Bull 2X Shares, is a passively managed fund that seeks daily investment results, before fees and expenses, of 200% of the performance of the NYSE Arca Gold Miners Index",
-        "section": "Underlying Leveraged ETF",
+      "objective_type": {
+        "value": "income_strategy",
+        "source_quote": "to achieve 2 times (200%) the income generated from selling options on the NYSE Arca Gold Miners Index",
+        "section": "Investment Objective",
         "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Direxion Daily Gold Miners Index Bull 2X Shares",
+        "source_quote": "The Underlying Leveraged ETF, Direxion Daily Gold Miners Index Bull 2X Shares, is a passively managed fund",
+        "section": "Underlying Leveraged ETF",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "etf",
-        "source_quote": "selling options on leveraged exchange-traded funds designed to deliver 2 times (200%) the daily performance of the Underlying Index",
-        "section": "Investment Objective",
+        "source_quote": "The Underlying Leveraged ETF, Direxion Daily Gold Miners Index Bull 2X Shares, is a passively managed fund",
+        "section": "Underlying Leveraged ETF",
         "confidence": "medium",
         "not_found_reason": null
       },
       "leverage_multiple": {
-        "value": 2.0,
-        "source_quote": "achieve 2 times (200%) the income generated from selling options on the NYSE Arca Gold Miners Index",
-        "section": "Investment Objective",
-        "confidence": "medium",
-        "not_found_reason": null
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "direction": {
-        "value": "long",
-        "source_quote": "secondary investment objective is to gain exposure to the performance of the Underlying Leveraged ETF",
-        "section": "Investment Objective",
-        "confidence": "medium",
-        "not_found_reason": null
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "reset_frequency": {
-        "value": "daily",
-        "source_quote": "designed to deliver 2 times (200%) the daily performance of the Underlying Index",
-        "section": "Investment Objective",
-        "confidence": "medium",
-        "not_found_reason": null
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       }
     },
     "costs": {
       "management_fee_pct": {
         "value": 0.99,
         "source_quote": "Management Fee | 0.99 | %",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "distribution_12b1_pct": {
         "value": 0.0,
         "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00 | %",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "other_expenses_pct": {
         "value": 0.46,
         "source_quote": "Other Expenses (1) | 0.46 | %",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "acquired_fund_fees_pct": {
         "value": 0.03,
-        "source_quote": "Acquired Fund Fees and Expenses (2) | 0.03 | %",
-        "section": "Fund Fees and Expenses",
+        "source_quote": "Fund Fees and Expenses (2) | 0.03 | %",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "total_gross_expense_pct": {
         "value": 1.48,
         "source_quote": "Total Annual Fund Operating Expenses | 1.48 | %",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -138,8 +145,8 @@
       },
       "expense_cap_pct": {
         "value": 1.15,
-        "source_quote": "total annual fund operating expenses (excluding interest, taxes, ...) will not exceed 1.15%.",
-        "section": "Fund Fees and Expenses",
+        "source_quote": "will not exceed 1.15%",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -153,8 +160,8 @@
           "extraordinary",
           "distribution_12b1"
         ],
-        "source_quote": "excluding interest, taxes, brokerage commissions, expenses related to short sales, other expenditures which are capitalized in accordance with generally accepted accounting principles, other extraordinary expenses not incurred in the ordinary course of a Fund’s business, and amounts, if any, payable pursuant to a plan adopted in accordance with Rule 12b-1",
-        "section": "Fund Fees and Expenses",
+        "source_quote": "excluding interest, taxes, brokerage commissions, expenses related to short sales, other expenditures which are capitalized in accordance with generally accepted accounting principles ... amounts, if any, payable pursuant to a plan adopted in accordance with Rule 12b-1",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -177,45 +184,53 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_disclosed"
+        "not_found_reason": "not_applicable"
       },
       "fee_waiver_pct": {
         "value": 0.3,
-        "source_quote": "Fee Waiver/Reimbursements/Fees Paid Indirectly (3), (4) | -0.30 | %",
-        "section": "Fund Fees and Expenses",
+        "source_quote": "Paid Indirectly (3), (4) | -0.30 | %",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "net_expense_pct": {
         "value": 1.18,
-        "source_quote": "Net Annual Fund Operating Expenses After Fee Waiver/Reimbursements/Fees Paid Indirectly (1), (2), (3), (4) | 1.18 | %",
-        "section": "Fund Fees and Expenses",
+        "source_quote": "(2), (3), (4) | 1.18 | %",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_type": {
         "value": "contractual",
-        "source_quote": "GraniteShares Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
-        "section": "Fund Fees and Expenses",
+        "source_quote": "GraniteShares\n Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       },
       "waiver_expiry_date": {
         "value": "2027-12-31",
         "source_quote": "This agreement is effective until December 31, 2027",
-        "section": "Fund Fees and Expenses",
+        "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "options",
+          "options"
+        ],
+        "source_quote": "seeks to pay weekly distributions by selling put options on\nthe Underlying Leveraged ETF",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
           "swaps"
         ],
-        "source_quote": "The Fund will enter in put spread options contracts, either directly or through swap contracts, on the Underlying Leveraged ETF",
-        "section": "The Fund’s Use of the Underlying Leveraged ETF Derivatives Contracts",
+        "source_quote": "the Fund\nmay enter into swap agreements with major financial institutions that provide the same exposure\nas to selling put options contracts on the Underlying Leveraged ETF",
+        "section": "Swap agreements Used by the Fund",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -229,6 +244,6 @@
     }
   },
   "check_flags": [
-    "info:swaps_without_named_counterparties"
+    "info:out_of_universe:income_strategy"
   ]
 }

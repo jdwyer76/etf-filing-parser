@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import html
 import json
 import random
 from datetime import date
@@ -186,8 +187,12 @@ def header_checks(x: FundExtraction, row: dict) -> list[str]:
         flags.append(f"review:ticker_mismatch:llm={t_llm},header={t_hdr}")
 
     def norm(s):
-        # Lowercase, drop punctuation, ignore trailing "Shares"/"ETF"/"Fund" suffixes
-        s = re.sub(r"[^a-z0-9 ]", "", (s or "").lower()).strip()
+        # Decode HTML entities (&amp; &nbsp;), drop trademark marks, lowercase, drop
+        # punctuation, and ignore trailing "Shares"/"ETF"/"Fund" suffixes
+        s = html.unescape(s or "").replace("\xa0", " ")
+        s = re.sub(r"\(\s*(?:r|tm)\s*\)|[®™]", "", s, flags=re.I)
+        s = re.sub(r"[^a-z0-9 ]", " ", s.lower())
+        s = re.sub(r"\s+", " ", s).strip()
         s = re.sub(r"(?:\s+(?:shares|etf|fund))+$", "", s)
         return s.replace(" ", "")
 

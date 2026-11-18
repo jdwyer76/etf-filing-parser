@@ -1,0 +1,245 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:45:03+00:00",
+  "metadata": {
+    "cik": "0001683471",
+    "series_id": "S000100341",
+    "class_id": "C000270162",
+    "trust_name": "Listed Funds Trust",
+    "accession_number": "0000894189-26-012236",
+    "form_type": "497K",
+    "filing_date": "2026-04-20",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418926012236/teucriumxetfsbnbsummarypro.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Teucrium xETFs 2x Long Daily BNB ETF",
+      "source_quote": "Teucrium xETFs 2x Long Daily BNB ETF (XBNB) Listed on NYSE Arca, Inc.",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "XBNB",
+      "source_quote": "Teucrium xETFs 2x Long Daily BNB ETF (XBNB) Listed on NYSE Arca, Inc.",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Teucrium Investment Advisors, LLC",
+      "source_quote": "Investment Adviser: | Teucrium Investment Advisors, LLC",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2026-04-01",
+      "source_quote": "Each Portfolio Manager has served as a Portfolio Manager of the Fund since its inception in April, 2026.",
+      "section": "Management",
+      "confidence": "medium",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-04-21",
+      "source_quote": "Summary Prospectus April 21, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of BNB.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of BNB.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of BNB.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "BNB",
+        "source_quote": "two times (2x) the daily price performance of BNB",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "crypto",
+        "source_quote": "two times (2x) the daily price performance of Binance Coin (“BNB”) for a single day",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (2x) the daily price performance of BNB",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "Teucrium xETFs 2x Long Daily BNB ETF (XBNB)",
+        "section": "Cover",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "two times (2x) the daily price performance of Binance Coin (“BNB”) for a single day, not for any other period",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.89,
+        "source_quote": "Management Fee | 1.89%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses 1,2 | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 1.89,
+        "source_quote": "Total Annual Fund Operating Expenses 3 | 1.89%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps",
+          "futures"
+        ],
+        "source_quote": "The Fund expects that BNB Swaps and BNB Futures will provide the most effective means to seek to achieve the Fund’s investment objective and therefore, expects to focus its investments on BNB Swaps and, when available, BNB Futures.",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "other_etfs",
+          "direct_holdings",
+          "other"
+        ],
+        "source_quote": "The Fund may invest in BNB ETPs, the shares of which may be listed on a U.S. or European exchange. ... The Fund may invest directly in BNB.",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

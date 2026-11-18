@@ -1,0 +1,242 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T16:57:22+00:00",
+  "metadata": {
+    "cik": "0001424958",
+    "series_id": "S000048742",
+    "class_id": "C000153531",
+    "trust_name": "Direxion Shares ETF Trust",
+    "accession_number": "0001193125-26-078550",
+    "form_type": "497K",
+    "filing_date": "2026-02-27",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1424958/000119312526078550/d63428d497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Direxion Daily CSI 300 China A Share Bull 2X ETF",
+      "source_quote": "The Direxion Daily CSI 300 China A Share Bull 2X ETF (formerly the Direxion Daily CSI 300 China A Share Bull 2X Shares) (the “Fund”)",
+      "section": "Important Information Regarding the Fund",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "CHAU",
+      "source_quote": "Ticker: CHAU",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Rafferty Asset Management, LLC",
+      "source_quote": "Rafferty Asset Management, LLC is the Fund’s investment adviser.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2015-04-01",
+      "source_quote": "Paul Brigandi | Since Inception in April\n2015 | Portfolio Manager",
+      "section": "Management",
+      "confidence": "medium",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-02-27",
+      "source_quote": "Summary Prospectus | February 27, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily\nperformance of the Index.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily\nperformance of the Index.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily\nperformance of the Index.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "CSI 300 Index",
+        "source_quote": "the Fund’s objective is to magnify the daily performance of the CSI 300 Index (the \"Index\")",
+        "section": "Important Information Regarding the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "equity_index",
+        "source_quote": "The Index is a modified free-float market capitalization weighted index comprised of the\nlargest and most liquid stocks in the Chinese A-share market.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "of 200% of the daily\nperformance of the Index.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily\nperformance of the Index.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of 200% of the daily\nperformance of the Index.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.75,
+        "source_quote": "Management Fees | 0.75%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.13,
+        "source_quote": "Other Expenses of the Fund (1) | 0.13%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.31,
+        "source_quote": "Acquired Fund Fees and Expenses (2) | 0.31%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 1.19,
+        "source_quote": "Total Annual Fund Operating Expenses | 1.19%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps",
+          "futures"
+        ],
+        "source_quote": "The financial instruments in which the Fund most commonly invests are swap agreements and futures agreements which are intended to produce\neconomically leveraged investment results.",
+        "section": "Principal Investment Strategy",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "other_etfs"
+        ],
+        "source_quote": "The Fund may invest in the securities of the Index, a representative sample of the\nsecurities in the Index that has aggregate characteristics similar to those of the Index, an ETF that tracks the Index",
+        "section": "Principal Investment Strategy",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

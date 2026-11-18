@@ -1,0 +1,250 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:24:09+00:00",
+  "metadata": {
+    "cik": "0001689873",
+    "series_id": "S000086439",
+    "class_id": "C000251998",
+    "trust_name": "GraniteShares ETF Trust",
+    "accession_number": "0001493152-26-048923",
+    "form_type": "497K",
+    "filing_date": "2026-10-28",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1689873/000149315226048923/form497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "GraniteShares YieldBOOST META ETF",
+      "source_quote": "GraniteShares\nYIELDBOOST META ETF \u2013 Summary",
+      "section": "Summary",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "FBYY",
+      "source_quote": "Trading\nSymbol: FBYY",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "GraniteShares Advisors LLC",
+      "source_quote": "which is advised by GraniteShares Advisors LLC, the Fund\u2019s investment adviser",
+      "section": "Principal Investment Strategies",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2026-09-01",
+      "source_quote": "Jeff Klearman and Ryan Dofflemeyer have been portfolio managers of the Fund since the Fund\u2019s inception. Jeroen Visser\nhas been portfolio manager of the Fund since September 2026.",
+      "section": "Portfolio Managers",
+      "confidence": "low",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-10-28",
+      "source_quote": "Date:\nOctober 28, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The\nFund\u2019s primary investment objective is to achieve 2 times (200%) the income generated from selling options on Meta Platforms, Inc.\u2019s\ncommon stock Class A (NASDAQ: META) (the \u201cUnderlying Stock\u201d) by selling options on leveraged exchange-traded funds designed\nto deliver 2 times (200%) the daily performance of the Underlying Stock (the \u201cUnderlying Leveraged ETF\u201d).",
+        "source_quote": "The\nFund\u2019s primary investment objective is to achieve 2 times (200%) the income generated from selling options on Meta Platforms, Inc.\u2019s\ncommon stock Class A (NASDAQ: META) (the \u201cUnderlying Stock\u201d)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "income_strategy",
+        "source_quote": "achieve 2 times (200%) the income generated from selling options on Meta Platforms, Inc.\u2019s\ncommon stock Class A",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Meta Platforms, Inc. common stock Class A (via options on 2x leveraged ETFs on META)",
+        "source_quote": "selling options on Meta Platforms, Inc.\u2019s\ncommon stock Class A (NASDAQ: META) (the \u201cUnderlying Stock\u201d)",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "selling options on Meta Platforms, Inc.\u2019s\ncommon stock Class A (NASDAQ: META) (the \u201cUnderlying Stock\u201d)",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "direction": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "reset_frequency": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.99,
+        "source_quote": "Management Fee | 0.99 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 9.38,
+        "source_quote": "Other Expenses (1) | 9.38 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.03,
+        "source_quote": "Acquired Fund Fees and Expenses (2) | 0.03 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 10.4,
+        "source_quote": "Total Annual Fund Operating Expenses | 10.40 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": 1.15,
+        "source_quote": "will not exceed 1.15%. This agreement is effective until December 31,\n 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "cap_exclusions": {
+        "value": [
+          "interest",
+          "taxes",
+          "brokerage",
+          "short_sale_expenses",
+          "capitalized_expenses",
+          "extraordinary",
+          "distribution_12b1"
+        ],
+        "source_quote": "(excluding interest, taxes, brokerage commissions, expenses related to short sales, other expenditures\n which are capitalized in accordance with generally accepted accounting principles, other extraordinary expenses not incurred in the\n ordinary course of a Fund\u2019s business, and amounts, if any, payable pursuant to a plan adopted in accordance with Rule 12b-1",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": 9.23,
+        "source_quote": "Fee Waiver/Reimbursements/Fees\n Paid Indirectly (3), (4) | -9.23 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "net_expense_pct": {
+        "value": 1.17,
+        "source_quote": "Fees Paid Indirectly (1), (2), (3), (4) | 1.17 | %",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_type": {
+        "value": "contractual",
+        "source_quote": "GraniteShares\n Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_expiry_date": {
+        "value": "2027-12-31",
+        "source_quote": "This agreement is effective until December 31,\n 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "options"
+        ],
+        "source_quote": "The\nFund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in derivatives contracts that utilize\nthe Underlying Leveraged ETF as their reference asset.",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "the Fund may enter into swap agreements with major financial institutions that provide the same exposure\nas to selling put options contracts on the Underlying Leveraged ETF.",
+        "section": "Swap agreements Used by the Fund",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:low_confidence:inception_date",
+    "info:out_of_universe:income_strategy"
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T22:22:51+00:00",
+  "extracted_at": "2026-11-18T18:06:26+00:00",
   "metadata": {
     "cik": "0001810747",
     "series_id": "S000071794",
@@ -23,8 +23,8 @@
     },
     "ticker": {
       "value": "SVOL",
-      "source_quote": "Simplify Volatility Premium ETF SVOL a series of Simplify Exchange Traded Funds",
-      "section": "Cover",
+      "source_quote": "The Simplify Volatility Premium ETF (the “Fund” or “SVOL”)",
+      "section": "Investment Objective",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -44,7 +44,7 @@
     },
     "prospectus_date": {
       "value": "2026-11-01",
-      "source_quote": "SUMMARY PROSPECTUS November 1, 2026",
+      "source_quote": "SUMMARY PROSPECTUS\n\nNovember 1, 2026",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -52,9 +52,16 @@
     "exposure": {
       "objective_statement": {
         "value": "The Simplify Volatility Premium ETF (the “Fund” or “SVOL”) seeks to provide investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index while also seeking to mitigate extreme volatility.",
-        "source_quote": "seeks to provide investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index",
+        "source_quote": "The Simplify Volatility Premium ETF (the “Fund” or “SVOL”) seeks to provide investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index while also seeking to mitigate extreme volatility.",
         "section": "Investment Objective",
         "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index (the “Index”) for a single day",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "underlying_reference": {
@@ -80,14 +87,14 @@
       },
       "direction": {
         "value": "inverse",
-        "source_quote": "approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x)",
+        "source_quote": "approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to approximately one-fifth to three-tenths the inverse (-0.2x to -0.3x) of the performance of a short-term volatility futures index (the “Index”) for a single day",
+        "source_quote": "for a single day, not for any other period",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
@@ -201,15 +208,23 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "futures",
-          "options",
-          "other_etfs"
+          "options"
         ],
-        "source_quote": "the Fund primarily purchases or sells futures contracts, call options, and put options on VIX futures. The Fund may also pursue its objective by investing in other ETFs, including affiliated ETFs.",
+        "source_quote": "the Fund primarily purchases or sells futures contracts, call options, and put options on VIX futures.",
         "section": "Principal Investment Strategies",
         "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "other_etfs"
+        ],
+        "source_quote": "The Fund may also pursue its objective by investing in other ETFs, including affiliated ETFs.",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "swap_counterparties": {

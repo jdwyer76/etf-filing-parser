@@ -1,0 +1,243 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T18:18:52+00:00",
+  "metadata": {
+    "cik": "0001924868",
+    "series_id": "S000090830",
+    "class_id": "C000258199",
+    "trust_name": "Tidal Trust II",
+    "accession_number": "0001999371-26-016408",
+    "form_type": "497K",
+    "filing_date": "2026-07-30",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126016408/mst-497k_073026.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Defiance Leveraged Long + Income MSTR ETF",
+      "source_quote": "Defiance Leveraged Long + Income MSTR ETF Trading\n Symbol: MST",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "MST",
+      "source_quote": "Trading\n Symbol: MST Listed on The Nasdaq Stock Market, LLC",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Tidal Investments LLC",
+      "source_quote": "Tidal Investments LLC serves as investment adviser to the Fund.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-05-01",
+      "source_quote": "During the most recent fiscal period May 1, 2025 (commencement of operations) through March 31, 2026",
+      "section": "Portfolio Turnover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-07-30",
+      "source_quote": "Summary Prospectus July 30,\n 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Defiance Leveraged Long + Income MSTR ETF\n(the “Fund”) seeks long-term capital appreciation, with a secondary objective to seek current income.",
+        "source_quote": "seeks long-term capital appreciation, with a secondary objective to seek current income.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "other",
+        "source_quote": "seeks long-term capital appreciation, with a secondary objective to seek current income.",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "MicroStrategy Incorporated (MSTR)",
+        "source_quote": "exposure to MicroStrategy Incorporated (“MSTR,”\nor the “Underlying Security”)",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "exposure to MicroStrategy Incorporated (“MSTR,”\nor the “Underlying Security”)",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "direction": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "reset_frequency": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.29,
+        "source_quote": "Management Fees | 1.29%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and Service (12b-1) Fees | None%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.72,
+        "source_quote": "Other Expenses | 0.72%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.01,
+        "source_quote": "Acquired Fund Fees and Expenses (2) | 0.01%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 2.02,
+        "source_quote": "Total Annual Fund Operating Expenses | 2.02%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": 0.11,
+        "source_quote": "Less: Fee Waiver | (0.11)%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "net_expense_pct": {
+        "value": 1.91,
+        "source_quote": "Total Annual Fund Operating Expenses After Fee Waiver (3) | 1.91%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_type": {
+        "value": "contractual",
+        "source_quote": "This agreement may be terminated only by, or with the consent of, the Board of Trustees of Tidal Trust II, on behalf of the Fund, upon sixty (60) days’ written notice to the Adviser.",
+        "section": "Fees and Expenses",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "waiver_expiry_date": {
+        "value": "2027-07-31",
+        "source_quote": "reduce its unitary management fee to 1.18% of the Fund’s average daily net assets through at least July 31, 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps",
+          "options"
+        ],
+        "source_quote": "The Fund seeks to achieve its investment\nobjective by entering into derivatives transactions (i.e., swap agreements and options contracts) to gain long exposure to MSTR.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "other_etfs"
+        ],
+        "source_quote": "The Fund\nmay also supplement its derivatives instruments by investing in Underlying ETFs.",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:out_of_universe:other",
+    "info:swaps_without_named_counterparties"
+  ]
+}

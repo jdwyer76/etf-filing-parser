@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T22:23:00+00:00",
+  "extracted_at": "2026-11-18T18:18:04+00:00",
   "metadata": {
     "cik": "0001924868",
     "series_id": "S000099441",
@@ -16,7 +16,7 @@
   "extraction": {
     "fund_name": {
       "value": "Defiance Daily Target 2X Long KEEL ETF",
-      "source_quote": "Defiance Daily Target 2X Long KEEL ETF Trading Symbol: KEEX",
+      "source_quote": "Defiance Daily Target 2X\n Long KEEL ETF Trading Symbol: KEEX",
       "section": "Cover",
       "confidence": "high",
       "not_found_reason": null
@@ -30,16 +30,16 @@
     },
     "adviser": {
       "value": "Tidal Investments LLC",
-      "source_quote": "The Fund’s investment adviser, Tidal Investments LLC (the “Adviser”), a Tidal Financial Group company",
-      "section": "Fees and Expenses",
+      "source_quote": "Investment Adviser: Tidal Investments LLC serves as investment adviser to the Fund.",
+      "section": "Management",
       "confidence": "high",
       "not_found_reason": null
     },
     "inception_date": {
       "value": "2025-12-29",
-      "source_quote": "For the period of December 29, 2025 (commencement of operations) to April 30, 2026",
+      "source_quote": "For the period of December 29, 2025 (commencement of operations)",
       "section": "Portfolio Turnover",
-      "confidence": "medium",
+      "confidence": "high",
       "not_found_reason": null
     },
     "prospectus_date": {
@@ -51,23 +51,30 @@
     },
     "exposure": {
       "objective_statement": {
-        "value": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.).",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.).",
+        "value": "The Fund seeks daily investment results, before\nfees and expenses, of two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a\nBitfarms Ltd.).",
+        "source_quote": "The Fund seeks daily investment results, before\nfees and expenses, of two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a\nBitfarms Ltd.).",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_reference": {
-        "value": "Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.)",
-        "source_quote": "two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.)",
+        "value": "Keel Infrastructure Corp. (Nasdaq: KEEL)",
+        "source_quote": "the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a\nBitfarms Ltd.)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the share price of Keel Infrastructure Corp. (Nasdaq: KEEL) (f/k/a Bitfarms Ltd.) (the “Underlying Security” or “KEEL”)",
-        "section": "Important Information About the Fund",
+        "source_quote": "the share price of Keel Infrastructure Corp. (Nasdaq: KEEL)",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
@@ -80,15 +87,15 @@
       },
       "direction": {
         "value": "long",
-        "source_quote": "The Fund seeks daily investment results, before fees and expenses, of two times (200%) the daily percentage change",
+        "source_quote": "two times (200%) the daily percentage change in the share price of Keel Infrastructure Corp.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "reset_frequency": {
         "value": "daily",
-        "source_quote": "The Fund aims to achieve this daily percentage change for a single day, and not for any other period.",
-        "section": "Principal Investment Strategies",
+        "source_quote": "The Fund does not seek to achieve its stated investment objective for a period other than a single trading day.",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       }
@@ -162,7 +169,7 @@
         "source_quote": null,
         "section": null,
         "confidence": null,
-        "not_found_reason": "not_disclosed"
+        "not_found_reason": "not_applicable"
       },
       "indirect_cost_period_end": {
         "value": null,
@@ -201,15 +208,22 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
           "swaps",
           "options"
         ],
-        "source_quote": "by employing derivatives, namely swap agreements and/or listed options contracts",
+        "source_quote": "by employing derivatives, namely swap agreements and/or listed options contracts.",
         "section": "Principal Investment Strategies",
         "confidence": "high",
         "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
       },
       "swap_counterparties": {
         "value": null,

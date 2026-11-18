@@ -1,0 +1,249 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:23:12+00:00",
+  "metadata": {
+    "cik": "0001689873",
+    "series_id": "S000086457",
+    "class_id": "C000252016",
+    "trust_name": "GraniteShares ETF Trust",
+    "accession_number": "0001493152-26-048897",
+    "form_type": "497K",
+    "filing_date": "2026-10-28",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1689873/000149315226048897/form497k.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "GraniteShares YieldBOOST COIN ETF",
+      "source_quote": "GraniteShares YIELDBOOST COIN ETF – Summary",
+      "section": "Summary Prospectus cover/heading",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "COYY",
+      "source_quote": "Trading Symbol: COYY",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "GraniteShares Advisors LLC",
+      "source_quote": "GraniteShares Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
+      "section": "Fund Fees and Expenses",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": null,
+      "source_quote": null,
+      "section": null,
+      "confidence": null,
+      "not_found_reason": "not_disclosed"
+    },
+    "prospectus_date": {
+      "value": "2026-10-28",
+      "source_quote": "Date: October 28, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund’s primary investment objective is to achieve 2 times (200%) the income generated from selling options on Coinbase Global, Inc.’s Class A common stock (NASDAQ: COIN) (the “Underlying Stock”) by selling options on leveraged exchange-traded funds designed to deliver 2 times (200%) the daily performance of the Underlying Stock (the “Underlying Leveraged ETF”).",
+        "source_quote": "The Fund’s primary investment objective is to achieve 2 times (200%) the income generated from selling options on Coinbase Global, Inc.’s Class A common stock (NASDAQ: COIN) (the “Underlying Stock”)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "income_strategy",
+        "source_quote": "achieve 2 times (200%) the income generated from selling options on Coinbase Global, Inc.’s Class A common stock",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Underlying Leveraged ETF: leveraged ETFs designed to deliver 2x the daily performance of Coinbase Global, Inc. Class A common stock (COIN)",
+        "source_quote": "by selling options on leveraged exchange-traded funds designed to deliver 2 times (200%) the daily performance of the Underlying Stock (the “Underlying Leveraged ETF”)",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "etf",
+        "source_quote": "by selling options on leveraged exchange-traded funds designed to deliver 2 times (200%) the daily performance of the Underlying Stock (the “Underlying Leveraged ETF”)",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "direction": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "reset_frequency": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.99,
+        "source_quote": "Management Fee | 0.99 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.15,
+        "source_quote": "Other Expenses (1) | 0.15 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.03,
+        "source_quote": "Fund Fees and Expenses (2) | 0.03 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 1.17,
+        "source_quote": "Total Annual Fund Operating Expenses | 1.17 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": 1.15,
+        "source_quote": "will not exceed 1.15%. This agreement is effective until December 31, 2027",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "cap_exclusions": {
+        "value": [
+          "interest",
+          "taxes",
+          "brokerage",
+          "short_sale_expenses",
+          "capitalized_expenses",
+          "extraordinary",
+          "distribution_12b1"
+        ],
+        "source_quote": "excluding interest, taxes, brokerage commissions, expenses related to short sales, other expenditures which are capitalized in accordance with generally accepted accounting principles, other extraordinary expenses not incurred in the ordinary course of a Fund’s business, and amounts, if any, payable pursuant to a plan adopted in accordance with Rule 12b-1",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "fee_waiver_pct": {
+        "value": 0.03,
+        "source_quote": "Fee Waiver/Reimbursements/Fees Paid Indirectly (3), (4) | -0.03 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "net_expense_pct": {
+        "value": 1.14,
+        "source_quote": "Fee Waiver/Reimbursements/Fees Paid Indirectly (1), (2), (3), (4) | 1.14 | %",
+        "section": "Fund Fees and Expenses",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "waiver_type": {
+        "value": "contractual",
+        "source_quote": "GraniteShares Advisors LLC has contractually agreed to waive its fees and/or pay for operating expenses of the Fund",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_expiry_date": {
+        "value": "2027-12-31",
+        "source_quote": "This agreement is effective until December 31, 2027",
+        "section": "Fund Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "options"
+        ],
+        "source_quote": "seeks to pay weekly distributions by selling put options on the Underlying Leveraged ETF",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "the Fund may enter into swap agreements with major financial institutions that provide the same exposure as to selling put options contracts on the Underlying Leveraged ETF",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:out_of_universe:income_strategy"
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T18:01:37+00:00",
+  "metadata": {
+    "cik": "0001174610",
+    "series_id": "S000102921",
+    "class_id": "C000273453",
+    "trust_name": "PROSHARES TRUST",
+    "accession_number": "0001174610-26-001029",
+    "form_type": "497K",
+    "filing_date": "2026-09-28",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026001029/f46157d1.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "ProShares Ultra Platinum K-1 Free ETF",
+      "source_quote": "ProShares Ultra Platinum K-1 Free ETF (the “Fund”) seeks daily investment results",
+      "section": "Investment Objective",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "UPLT",
+      "source_quote": "UPLT LISTED ON NYSE ARCA",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "ProShare Advisors LLC",
+      "source_quote": "The Fund is advised by ProShare Advisors.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": null,
+      "source_quote": null,
+      "section": null,
+      "confidence": null,
+      "not_found_reason": "not_disclosed"
+    },
+    "prospectus_date": {
+      "value": "2026-09-28",
+      "source_quote": "SUMMARY PROSPECTUS\n\nSeptember 28, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "ProShares Ultra Platinum K-1 Free ETF (the “Fund”) seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of the price of platinum.",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of the price of platinum.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance of the price of platinum.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "price of platinum (measured against abrdn Physical Platinum Shares ETF, PPLT)",
+        "source_quote": "two times (2x) the daily performance of the price of platinum. ... comparing its return on a given day with two times (2x) the daily performance of abrdn Physical Platinum Shares ETF (NYSE Arca: PPLT)",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "commodity",
+        "source_quote": "two times (2x) the daily performance of the price of platinum",
+        "section": "Investment Objective",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (2x) the daily performance of the price of platinum",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "it should gain approximately two times as much as PPLT when PPLT rises on a given day",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily performance",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.75,
+        "source_quote": "Management Fees | 0.75%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "other_expenses_pct": {
+        "value": 4.55,
+        "source_quote": "Other Expenses 1 | 4.55%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "total_gross_expense_pct": {
+        "value": 5.3,
+        "source_quote": "Total Annual Fund Operating Expenses Before Fee Waivers and Expense Reimbursements | 5.30%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": 0.95,
+        "source_quote": "exceed 0.95% through September 30, 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": 4.35,
+        "source_quote": "Fee Waiver/Reimbursement 2 | -4.35%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "net_expense_pct": {
+        "value": 0.95,
+        "source_quote": "Total Annual Fund Operating Expenses After Fee Waivers and Expense Reimbursements | 0.95%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "waiver_type": {
+        "value": "contractual",
+        "source_quote": "This agreement may not be terminated before that date without the approval of the Fund’s Board.",
+        "section": "Fees and Expenses",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "waiver_expiry_date": {
+        "value": "2027-09-30",
+        "source_quote": "exceed 0.95% through September 30, 2027",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The Fund invests in derivatives (e.g. swap agreements on PPLT) in order to gain leveraged exposure to PPLT.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

@@ -245,6 +245,15 @@ class FundRecord(BaseModel):
 # ---------------------------------------------------------------------------
 
 STANDARD_LEVERAGE = {1.0, 1.25, 1.5, 2.0, 3.0}
+
+# Reference fields that don't drive any finding. Low confidence here is info, not review.
+# Grounding failures (value not in quote, quote not in filing) stay review on every field.
+SECONDARY_FIELDS = {
+    "inception_date",
+    "adviser",
+    "exposure.objective_statement",
+    "implementation.permitted_instruments",
+}
 TOLERANCE = 0.011  # fee tables round to 2 decimals
 
 # Exclusions that can legitimately push net expenses above the cap
@@ -273,7 +282,8 @@ def run_checks(x: FundExtraction) -> list[str]:
                 if val.value is None and val.not_found_reason is None:
                     flags.append(f"review:missing_not_found_reason:{p}")
                 if val.confidence == Confidence.low:
-                    flags.append(f"review:low_confidence:{p}")
+                    level = "info" if p in SECONDARY_FIELDS else "review"
+                    flags.append(f"{level}:low_confidence:{p}")
             elif isinstance(val, BaseModel):
                 walk(val, p)
 

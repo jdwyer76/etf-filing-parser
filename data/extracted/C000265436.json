@@ -1,0 +1,243 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T17:44:53+00:00",
+  "metadata": {
+    "cik": "0001683471",
+    "series_id": "S000096556",
+    "class_id": "C000265436",
+    "trust_name": "Listed Funds Trust",
+    "accession_number": "0000894189-26-013818",
+    "form_type": "497K",
+    "filing_date": "2026-04-29",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418926013818/a21sharessummaryprospectus.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "21Shares 2x Long Sui ETF",
+      "source_quote": "21Shares 2x Long Sui ETF (TXXS)",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "TXXS",
+      "source_quote": "21Shares 2x Long Sui ETF (TXXS)",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Teucrium Investment Advisors, LLC",
+      "source_quote": "Investment Adviser: | Teucrium Investment Advisors, LLC",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-12-04",
+      "source_quote": "For the fiscal period December 4, 2025 (commencement of operations) through December 31, 2025",
+      "section": "Portfolio Turnover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-04-30",
+      "source_quote": "Summary Prospectus\nApril 30, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of SUI.",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of SUI.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "The Fund seeks daily investment results, before fees and expenses, that correspond to two times (2x) the daily price performance of SUI.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Sui (SUI)",
+        "source_quote": "two times (2x) the daily price performance of Sui (“SUI”) for a single day",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "crypto",
+        "source_quote": "SUI is the native, proof-of-stake cryptographic token of SUI Network",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "two times (2x) the daily price performance of SUI",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "21Shares 2x Long Sui ETF",
+        "section": "Cover",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "two times (2x) the daily price performance of Sui (“SUI”) for a single day, not for any other period",
+        "section": "Important Information About the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 1.89,
+        "source_quote": "Management Fee | 1.89%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 2.66,
+        "source_quote": "Other Expenses 1,2 | 2.66%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "total_gross_expense_pct": {
+        "value": 4.55,
+        "source_quote": "Total Annual Fund Operating Expenses | 4.55%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "waiver_expiry_date": {
+        "value": "2027-04-30",
+        "source_quote": "This waiver will continue in effect until at least April 30, 2027.",
+        "section": "Fees and Expenses",
+        "confidence": "medium",
+        "not_found_reason": null
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps",
+          "futures",
+          "options"
+        ],
+        "source_quote": "The Fund will invest principally in the financial instruments listed below:",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "other_etfs"
+        ],
+        "source_quote": "The Fund may also invest directly in shares of Spot SUI ETPs.",
+        "section": "Principal Investment Strategies",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}

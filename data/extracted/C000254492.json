@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.3.0",
-  "prompt_version": "0.3.0",
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
   "model": "claude-sonnet-5-5",
-  "extracted_at": "2026-11-10T22:22:35+00:00",
+  "extracted_at": "2026-11-18T17:31:57+00:00",
   "metadata": {
     "cik": "0001689873",
     "series_id": "S000088294",
@@ -16,8 +16,8 @@
   "extraction": {
     "fund_name": {
       "value": "GraniteShares 2x Long SMCI Daily ETF",
-      "source_quote": "GraniteShares 2x Long SMCI Daily ETF – Summary",
-      "section": "Summary",
+      "source_quote": "The GraniteShares 2x Long SMCI Daily ETF (the “Fund”) seeks daily leveraged investment results",
+      "section": "Important Information Regarding the Fund",
       "confidence": "high",
       "not_found_reason": null
     },
@@ -57,30 +57,37 @@
         "confidence": "high",
         "not_found_reason": null
       },
-      "underlying_reference": {
-        "value": "Common stock of Super Micro Computer Inc. (NASDAQ: SMCI)",
+      "objective_type": {
+        "value": "daily_return_multiple",
         "source_quote": "2 times (200%) the daily percentage change of the common stock of Super Micro Computer Inc. (NASDAQ: SMCI)",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "Common stock of Super Micro Computer Inc. (SMCI)",
+        "source_quote": "the common stock of Super Micro Computer Inc. (NASDAQ: SMCI)",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "underlying_type": {
         "value": "single_stock",
-        "source_quote": "the common stock of Super Micro Computer Inc. (NASDAQ: SMCI) (the “Underlying Stock”)",
-        "section": "Important Information Regarding the Fund",
+        "source_quote": "the common stock of Super Micro Computer Inc. (NASDAQ: SMCI)",
+        "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "leverage_multiple": {
         "value": 2.0,
-        "source_quote": "2 times (200%) the daily percentage change",
+        "source_quote": "2 times (200%) the daily percentage change of the common stock of Super Micro Computer Inc.",
         "section": "Investment Objective",
         "confidence": "high",
         "not_found_reason": null
       },
       "direction": {
         "value": "long",
-        "source_quote": "seeks daily leveraged investment results of 2 times (200%) the daily percentage change",
+        "source_quote": "GraniteShares 2x Long SMCI Daily ETF",
         "section": "Important Information Regarding the Fund",
         "confidence": "high",
         "not_found_reason": null
@@ -161,7 +168,7 @@
       },
       "indirect_swap_cost_pct": {
         "value": 1.45,
-        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 1.45%",
+        "source_quote": "The total indirect cost of investing in swaps, including the embedded cost of the swap and the operating expenses of the referenced assets, is estimated to be 1.45% for the fiscal year ending June 30, 2027.",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -175,7 +182,7 @@
       },
       "indirect_cost_period_end": {
         "value": "2027-06-30",
-        "source_quote": "for the fiscal year ending June 30, 2027",
+        "source_quote": "is estimated to be 1.45% for the fiscal year ending June 30, 2027",
         "section": "Fees and Expenses",
         "confidence": "high",
         "not_found_reason": null
@@ -189,9 +196,9 @@
       },
       "net_expense_pct": {
         "value": 1.4,
-        "source_quote": "Net Annual Fund Operating Expenses After Fee Waiver/Reimbursements (1), (2), (3), (4), (5) | 1.40 | %",
+        "source_quote": "Fee Waiver/Reimbursements /Fees Paid Indirectly (4), (5) | -0.18 | %\nNet Annual Fund Operating Expenses After Fee Waiver/Reimbursements (1), (2), (3), (4), (5) | 1.40 | %",
         "section": "Fees and Expenses",
-        "confidence": "high",
+        "confidence": "medium",
         "not_found_reason": null
       },
       "waiver_type": {
@@ -210,16 +217,23 @@
       }
     },
     "implementation": {
-      "instruments": {
+      "primary_instruments": {
         "value": [
-          "swaps",
-          "options",
-          "direct_holdings",
-          "other_etfs"
+          "swaps"
         ],
-        "source_quote": "entering into financial instruments such as swaps and options on the Underlying Stock as well as directly purchasing the Underlying Stock.",
+        "source_quote": "The Fund will aim to primarily obtain its notional exposure against the Underlying Stock through swap agreements.",
         "section": "Principal Investment Strategies",
-        "confidence": "medium",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options",
+          "direct_holdings"
+        ],
+        "source_quote": "In case the Fund faces restriction in increasing its swap notional exposure, it may use option contracts on the Underlying Stock or buy the Underlying Stock directly.",
+        "section": "Principal Investment Strategies",
+        "confidence": "high",
         "not_found_reason": null
       },
       "swap_counterparties": {

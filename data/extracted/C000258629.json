@@ -1,0 +1,241 @@
+{
+  "schema_version": "0.5.0",
+  "prompt_version": "0.6.0",
+  "model": "claude-sonnet-5-5",
+  "extracted_at": "2026-11-18T18:13:00+00:00",
+  "metadata": {
+    "cik": "0001976322",
+    "series_id": "S000091230",
+    "class_id": "C000258629",
+    "trust_name": "Themes ETF Trust",
+    "accession_number": "0000894189-26-007255",
+    "form_type": "497K",
+    "filing_date": "2026-03-02",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1976322/000089418926007255/leverageshares2xlongrtxdai.htm"
+  },
+  "extraction": {
+    "fund_name": {
+      "value": "Leverage Shares 2X Long RTX Daily ETF",
+      "source_quote": "Leverage Shares 2X Long RTX Daily ETF Ticker Symbol: RTXG",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "ticker": {
+      "value": "RTXG",
+      "source_quote": "Ticker Symbol: RTXG",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "adviser": {
+      "value": "Themes Management Company, LLC",
+      "source_quote": "Themes Management Company, LLC (the “Adviser”) serves as investment adviser to the Fund.",
+      "section": "Management",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "inception_date": {
+      "value": "2025-06-05",
+      "source_quote": "For the fiscal period June 5, 2025 (commencement of operations) through October 31, 2025",
+      "section": "Portfolio Turnover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "prospectus_date": {
+      "value": "2026-02-27",
+      "source_quote": "SUMMARY PROSPECTUS\nFebruary 27, 2026",
+      "section": "Cover",
+      "confidence": "high",
+      "not_found_reason": null
+    },
+    "exposure": {
+      "objective_statement": {
+        "value": "The Fund is an exchange traded fund (“ETF”) that seeks daily levered investment results, before fees and expenses, of two times (200%) of the daily percentage change in the price of the common stock of RTX.",
+        "source_quote": "The Fund is an exchange traded fund (“ETF”) that seeks daily levered investment results, before fees and expenses, of two times (200%) of the daily percentage change in the price of the common stock of RTX.",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "objective_type": {
+        "value": "daily_return_multiple",
+        "source_quote": "seeks daily levered investment results, before fees and expenses, of two times (200%) of the daily percentage change in the price of the common stock of RTX",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_reference": {
+        "value": "RTX Corporation common stock",
+        "source_quote": "the publicly-traded common stock of RTX Corporation (NYSE: RTX) (“RTX” or “Underlying Security”)",
+        "section": "Important Information Regarding the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "underlying_type": {
+        "value": "single_stock",
+        "source_quote": "the publicly-traded common stock of RTX Corporation (NYSE: RTX) (“RTX” or “Underlying Security”)",
+        "section": "Important Information Regarding the Fund",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "leverage_multiple": {
+        "value": 2.0,
+        "source_quote": "of two times (200%) of the daily percentage change in the price of the common stock of RTX",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "direction": {
+        "value": "long",
+        "source_quote": "seeks daily levered investment results, before fees and expenses, of two times (200%) of the daily percentage change",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "reset_frequency": {
+        "value": "daily",
+        "source_quote": "seeks daily levered investment results, before fees and expenses, of two times (200%) of the daily percentage change",
+        "section": "Investment Objective",
+        "confidence": "high",
+        "not_found_reason": null
+      }
+    },
+    "costs": {
+      "management_fee_pct": {
+        "value": 0.75,
+        "source_quote": "Management Fees 1 | 0.75%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "distribution_12b1_pct": {
+        "value": 0.0,
+        "source_quote": "Distribution and/or Service (12b-1) Fees | None",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_expenses_pct": {
+        "value": 0.0,
+        "source_quote": "Other Expenses | 0.00%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "acquired_fund_fees_pct": {
+        "value": 0.02,
+        "source_quote": "Acquired Fund Fees and Expenses 2 | 0.02%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "total_gross_expense_pct": {
+        "value": 0.77,
+        "source_quote": "Total Annual Fund Operating Expenses 3 | 0.77%",
+        "section": "Fees and Expenses",
+        "confidence": "high",
+        "not_found_reason": null
+      },
+      "other_fee_lines": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "expense_cap_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "cap_exclusions": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "indirect_swap_cost_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_basis": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "indirect_cost_period_end": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      },
+      "fee_waiver_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "net_expense_pct": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_type": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      },
+      "waiver_expiry_date": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_applicable"
+      }
+    },
+    "implementation": {
+      "primary_instruments": {
+        "value": [
+          "swaps"
+        ],
+        "source_quote": "The Fund will enter into one or more swap agreements with major financial institutions for a specified period ranging from a day to more than one year",
+        "section": "Principal Investment Strategies of the Fund",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "permitted_instruments": {
+        "value": [
+          "options"
+        ],
+        "source_quote": "the Fund may either buy deep in-the-money call option contracts, or simultaneously buy an at-the-money call option contract and sell an at-the-money put option contract",
+        "section": "Principal Investment Strategies of the Fund",
+        "confidence": "medium",
+        "not_found_reason": null
+      },
+      "swap_counterparties": {
+        "value": null,
+        "source_quote": null,
+        "section": null,
+        "confidence": null,
+        "not_found_reason": "not_disclosed"
+      }
+    }
+  },
+  "check_flags": [
+    "info:swaps_without_named_counterparties"
+  ]
+}
