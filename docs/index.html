@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leveraged ETF Filings</title>
+<meta name="description" content="Every US leveraged and inverse ETF, read from its SEC prospectus, with the source sentence behind every number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EEF2EF;
+  --sheet: #F8FAF8;
+  --ink: #16211D;
+  --muted: #5A6862;
+  --rule: #C7D1CB;
+  --mark: #F3DC4A;
+  --mark-soft: #F8EDA6;
+  --red: #B3302A;
+  --red-soft: #F4DCD9;
+  --focus: #2D5BD6;
+  --sans: "Archivo", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121815;
+    --sheet: #19211D;
+    --ink: #E3EAE6;
+    --muted: #93A29B;
+    --rule: #2F3B35;
+    --mark: #D9C036;
+    --mark-soft: #4A4423;
+    --red: #EE7C72;
+    --red-soft: #3C2321;
+    --focus: #8AA8FF;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; gap: 16px; }
+.brand { font-weight: 700; font-stretch: 85%; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+.top nav { display: flex; gap: 20px; font-size: 15px; color: var(--muted); }
+.top nav a { text-decoration: none; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Hero */
+.hero { padding: 48px 0 56px; border-bottom: 1px solid var(--rule); }
+.hero h1 {
+  font-stretch: 68%; font-weight: 750; font-size: clamp(44px, 7.4vw, 92px);
+  line-height: 0.96; letter-spacing: -0.02em; margin: 0 0 40px; max-width: 18ch;
+}
+.hero h1 .say { display: block; }
+.hero h1 .say + .say { color: var(--red); }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+@media (max-width: 820px) { .compare { grid-template-columns: 1fr; gap: 32px; } }
+.bars { display: grid; gap: 18px; }
+.bar-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 12px; align-items: center; }
+.bar-row .lbl { font-size: 14px; color: var(--muted); line-height: 1.3; }
+.bar-track { position: relative; height: 34px; }
+.bar { position: relative; height: 100%; background: var(--ink); transform-origin: left; display: flex; align-items: center; }
+.bar.hidden { background: var(--red); }
+.bar span { font-weight: 700; font-size: 15px; padding-left: 10px; white-space: nowrap; color: var(--sheet); }
+.bar.small span { position: absolute; left: calc(100% + 10px); color: var(--ink); padding: 0; }
+.hero .fund-line { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+.hero .fund-line a { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: grow 900ms cubic-bezier(.2,.7,.2,1) both; }
+  .bar.hidden { animation-delay: 350ms; animation-duration: 1300ms; }
+  @keyframes grow { from { transform: scaleX(0); } }
+}
+
+blockquote.filing {
+  margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.6;
+  padding: 20px 22px; background: var(--sheet); border-left: 3px solid var(--rule);
+}
+blockquote.filing mark { background: var(--mark-soft); color: inherit; padding: 0 2px; box-shadow: inset 0 -0.45em 0 var(--mark); }
+blockquote.filing footer { font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* Prose summary */
+.summary { padding: 48px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; border-bottom: 1px solid var(--rule); }
+@media (max-width: 820px) { .summary { grid-template-columns: 1fr; gap: 24px; } }
+.summary p { margin: 0; font-size: 20px; line-height: 1.45; max-width: 34ch; }
+.summary p strong { font-weight: 700; }
+.summary .how { font-size: 16px; color: var(--muted); max-width: 52ch; line-height: 1.55; }
+
+/* Findings */
+section h2 { font-stretch: 75%; font-weight: 720; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 6px; line-height: 1.1; }
+section .sub { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+.findings { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+.fgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+@media (max-width: 900px) { .fgrid { grid-template-columns: 1fr; gap: 36px; } }
+.fgrid h3 { font-size: 16px; font-weight: 650; margin: 0 0 4px; }
+.fgrid .note { font-size: 14px; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hbars li { display: grid; grid-template-columns: 7.5rem 1fr 2.6rem; gap: 10px; align-items: center; font-size: 14px; }
+.hbars .k { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbars .t { height: 12px; background: var(--rule); position: relative; }
+.hbars .f { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.hbars .f.red { background: var(--red); }
+.hbars .n { text-align: right; color: var(--muted); }
+
+/* Screener */
+.screener { padding: 56px 0 72px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 16px; }
+.controls input[type=search], .controls select {
+  font: inherit; font-size: 15px; color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 8px 10px; min-height: 40px;
+}
+.controls input[type=search] { flex: 1 1 260px; min-width: 0; }
+.controls select { flex: 0 1 auto; max-width: 100%; }
+.toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; cursor: pointer; padding: 6px 2px; }
+.toggle input { accent-color: var(--ink); width: 16px; height: 16px; }
+.count { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.table-scroll { overflow-x: auto; border-top: 2px solid var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 760px; }
+th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+th button[aria-sort]:not([aria-sort=none]) { color: var(--ink); }
+th button .dir { display: inline-block; width: 1em; }
+td.num, th.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--sheet); }
+td .tk { font-weight: 700; text-decoration: none; }
+td .nm { display: block; color: var(--muted); font-size: 13px; max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+td .hid { color: var(--red); font-weight: 650; }
+td .est { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-left: 6px; vertical-align: middle; }
+.empty { padding: 32px 10px; color: var(--muted); }
+.more { margin-top: 16px; }
+button.plain {
+  font: inherit; font-size: 15px; background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 8px 14px; cursor: pointer; min-height: 40px;
+}
+button.plain:hover { border-color: var(--ink); }
+
+/* Fund page */
+.fund { padding: 32px 0 80px; }
+.back { font-size: 15px; color: var(--muted); }
+.fund header { padding: 20px 0 28px; border-bottom: 2px solid var(--ink); }
+.fund .tkr { font-stretch: 68%; font-weight: 780; font-size: clamp(56px, 10vw, 104px); line-height: 0.9; letter-spacing: -0.02em; margin: 0; }
+.fund .fname { font-size: 20px; margin: 10px 0 2px; }
+.fund .trust { color: var(--muted); margin: 0; }
+.keys { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 28px; }
+.keys div { min-width: 0; }
+.keys dt { font-size: 14px; color: var(--muted); }
+.keys dd { margin: 0; font-size: 30px; font-weight: 700; font-stretch: 80%; }
+.keys dd.red { color: var(--red); }
+.keys dd small { font-size: 14px; font-weight: 400; color: var(--muted); font-stretch: 100%; margin-left: 6px; }
+.howto { color: var(--muted); font-size: 15px; margin: 24px 0 0; max-width: 62ch; }
+.fsec { margin-top: 40px; }
+.fsec h2 { font-size: 22px; }
+.fields { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.fields li { border-bottom: 1px solid var(--rule); }
+.fields button.row { all: unset; cursor: pointer; }
+.fields button.row, .fields div.row {
+  box-sizing: border-box; width: 100%; display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) auto; gap: 16px; padding: 12px 4px; align-items: baseline;
+}
+.fields button.row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.fields button.row:hover { background: var(--sheet); }
+.fields .fl { color: var(--muted); font-size: 15px; }
+.fields .fv { font-size: 16px; overflow-wrap: anywhere; }
+.fields .fv.none { color: var(--muted); font-style: italic; }
+.fields .ft { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.fields .ft .rv { color: var(--red); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .fields button.row, .fields div.row { grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .fields .fl { grid-column: 1 / -1; font-size: 13px; }
+}
+.receipt { padding: 4px 4px 18px; }
+.receipt blockquote.filing { font-size: 17px; }
+.receipt .unverified { background: var(--red-soft); color: var(--ink); padding: 10px 14px; margin: 0 0 10px; font-size: 14px; border-left: 3px solid var(--red); }
+@media (prefers-reduced-motion: no-preference) {
+  .receipt { animation: open 220ms ease-out; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+}
+.prov { margin-top: 48px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 4px; }
+
+.site-foot { border-top: 1px solid var(--rule); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+.site-foot p { margin: 0 0 6px; max-width: 70ch; }
+.loading, .error { padding: 80px 0; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="#/">Leveraged ETF Filings</a>
+    <nav>
+      <a href="#screener">Screener</a>
+      <a href="https://github.com/" id="repo-link">Code</a>
+    </nav>
+  </div>
+  <main id="app"><p class="loading">Loading the filings…</p></main>
+  <footer class="site-foot">
+    <p id="foot-meta"></p>
+    <p>Extracted by an LLM from SEC Form 497K summary prospectuses. Every value links to the sentence it came from. Values marked unverified failed an automated check and await review. Not investment advice.</p>
+  </footer>
+</div>
+
+<script>
+// Set this to your GitHub repo once it's public
+const REPO_URL = "https://github.com/";
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = v => v == null ? "—" : `${(+v).toFixed(2)}%`;
+const levLabel = v => v == null ? "—" : `${v < 0 ? "−" : ""}${Math.abs(v)}x`;
+const nice = s => String(s ?? "").replace(/_/g, " ").replace(/^\w/, c => c.toUpperCase());
+
+const UT_LABELS = {
+  single_stock: "Single stock", equity_index: "Equity index", etf: "Single ETF",
+  crypto: "Crypto", fixed_income: "Bonds", commodity: "Commodity",
+  currency: "Currency", volatility: "Volatility", other: "Other",
+};
+const REVIEW_TEXT = {
+  value_not_in_quote: "Unverified: this value doesn't appear in its quoted sentence.",
+  quote_not_in_filing: "Unverified: this quote couldn't be matched to the filing text.",
+  low_confidence: "Unverified: the model marked this value low confidence.",
+  fund_name_mismatch_vs_header: "Unverified: this name doesn't match the SEC's records for the fund.",
+  net_above_cap: "Unverified: net expenses exceed the cap by more than its exclusions explain.",
+  net_expense_mismatch: "Unverified: gross minus waiver doesn't equal net.",
+  fee_components_mismatch: "Unverified: fee lines don't add up to the total.",
+};
+const MISSING_TEXT = {
+  not_disclosed: "Not disclosed in the filing",
+  not_applicable: "Doesn't apply to this fund",
+  referenced_elsewhere: "Filing points to another document",
+};
+
+let DATA = null, FINDINGS = null;
+const state = { q: "", dir: "all", ut: "all", issuer: "all", hidden: false, showAll: false, sort: "t", asc: true, limit: 60 };
+
+async function load() {
+  const [idx, fnd] = await Promise.all([
+    fetch("data/index.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("data/findings.json").then(r => r.ok ? r.json() : null).catch(() => null),
+  ]);
+  DATA = idx; FINDINGS = fnd;
+  $("#repo-link").href = REPO_URL;
+  $("#foot-meta").textContent = `${idx.meta.funds} funds. Prompt v${idx.meta.prompt_version}. Built ${idx.meta.built}.`;
+  route();
+}
+
+window.addEventListener("hashchange", route);
+function route() {
+  if (!DATA) return;
+  const m = location.hash.match(/^#\/fund\/([A-Z0-9]+)/i);
+  if (m) return renderFund(m[1].toUpperCase());
+  renderHome();
+  if (location.hash === "#screener") $("#screener")?.scrollIntoView();
+}
+
+/* ---------- Home ---------- */
+function heroFund() {
+  const inUni = DATA.funds.filter(f => f.ic != null && f.er != null);
+  const actual = inUni.filter(f => f.icb === "actual").sort((a, b) => b.ic - a.ic)[0];
+  return actual || inUni.sort((a, b) => b.ic - a.ic)[0];
+}
+
+function renderHome() {
+  const f = heroFund();
+  const funds = DATA.funds;
+  const inUni = funds.filter(x => x.obj === "daily_return_multiple");
+  const withIc = inUni.filter(x => x.ic != null);
+  const single = inUni.filter(x => x.ut === "single_stock").length;
+
+  let hero = "";
+  if (f) {
+    const max = Math.max(f.ic, f.er);
+    const w1 = (f.er / max) * 100, w2 = (f.ic / max) * 100;
+    const basis = f.icb === "estimated" ? "estimated indirect cost" : "indirect cost, last fiscal year";
+    hero = `
+    <section class="hero">
+      <h1><span class="say">The fee table says ${pct(f.er)}.</span><span class="say">The footnote says ${pct(f.ic)}.</span></h1>
+      <div class="compare">
+        <div>
+          <div class="bars" role="img" aria-label="${f.t}: expense ratio ${pct(f.er)}, ${basis} ${pct(f.ic)}">
+            <div class="bar-row"><div class="lbl">Expense ratio in the fee table</div>
+              <div class="bar-track"><div class="bar small" style="width:${w1}%"><span>${pct(f.er)}</span></div></div></div>
+            <div class="bar-row"><div class="lbl">Cost of its swaps, in a footnote</div>
+              <div class="bar-track"><div class="bar hidden" style="width:${w2}%"><span>${pct(f.ic)}</span></div></div></div>
+          </div>
+          <p class="fund-line"><a href="#/fund/${f.t}">${esc(f.t)}</a>, ${esc(f.n)}</p>
+        </div>
+        <div id="hero-quote"></div>
+      </div>
+    </section>`;
+  }
+
+  const est = withIc.filter(x => x.icb === "estimated").length;
+  $("#app").innerHTML = `
+    ${hero}
+    <section class="summary">
+      <p>We read <strong>${funds.length}</strong> ETF prospectuses that use leveraged-fund language. <strong>${inUni.length}</strong> really are leveraged or inverse. <strong>${withIc.length}</strong> of those disclose a swap cost the fee table leaves out, and <strong>${est}</strong> are only estimates.</p>
+      <p class="how">An LLM pulled each fund's exposure, fees and footnotes into a fixed schema. Every value carries the exact sentence it came from, and code checks that the sentence exists in the filing, that the fees add up, and that the fund matches SEC records. Click any fund, then any number, to see its source.</p>
+    </section>
+    ${renderFindings(inUni, withIc, single)}
+    <section class="screener" id="screener">
+      <h2>Every fund</h2>
+      <p class="sub">Search by ticker, name, issuer or what it tracks. Funds with a red dot have a value awaiting review.</p>
+      <div class="controls">
+        <label class="sr" for="q">Search funds</label>
+        <input type="search" id="q" placeholder="Search TSLA, Nasdaq, Direxion…" value="${esc(state.q)}">
+        <label class="sr" for="dir">Direction</label>
+        <select id="dir">
+          <option value="all">Long and inverse</option><option value="long">Long only</option><option value="inverse">Inverse only</option>
+        </select>
+        <label class="sr" for="ut">Underlying</label>
+        <select id="ut"><option value="all">Any underlying</option>${
+          Object.entries(UT_LABELS).filter(([k]) => funds.some(x => x.ut === k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+        <label class="sr" for="issuer">Issuer</label>
+        <select id="issuer"><option value="all">Any issuer</option>${
+          [...new Set(funds.map(x => x.i))].sort().map(i => `<option>${esc(i)}</option>`).join("")}</select>
+        <label class="toggle"><input type="checkbox" id="hidden" ${state.hidden ? "checked" : ""}> Discloses a swap cost</label>
+        <label class="toggle"><input type="checkbox" id="showall" ${state.showAll ? "checked" : ""}> Include non-leveraged</label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="table-scroll"><table>
+        <thead><tr>
+          ${th("t", "Fund")}${th("lev", "Leverage", true)}${th("u", "Tracks")}${th("er", "Expense ratio", true)}${th("ic", "Swap cost", true)}${th("i", "Issuer")}
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="more" id="more"></div>
+    </section>`;
+
+  if (f) loadHeroQuote(f.t);
+  $("#dir").value = state.dir; $("#ut").value = state.ut; $("#issuer").value = state.issuer;
+  $("#q").addEventListener("input", e => { state.q = e.target.value; state.limit = 60; drawRows(); });
+  for (const id of ["dir", "ut", "issuer"]) $("#" + id).addEventListener("change", e => { state[id] = e.target.value; state.limit = 60; drawRows(); });
+  $("#hidden").addEventListener("change", e => { state.hidden = e.target.checked; drawRows(); });
+  $("#showall").addEventListener("change", e => { state.showAll = e.target.checked; drawRows(); });
+  document.querySelectorAll("th button").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.k;
+    state.asc = state.sort === k ? !state.asc : !["er", "ic", "lev"].includes(k);
+    state.sort = k; drawRows();
+  }));
+  $("#rows").addEventListener("click", e => {
+    const tr = e.target.closest("tr[data-t]");
+    if (tr && !e.target.closest("a")) location.hash = `#/fund/${tr.dataset.t}`;
+  });
+  drawRows();
+}
+
+async function loadHeroQuote(t) {
+  try {
+    const d = await fetch(`data/funds/${t}.json`).then(r => r.json());
+    const fld = d.sections.flatMap(s => s.fields).find(x => x.label === "Indirect swap cost");
+    if (!fld?.quote) return;
+    const q = markQuote(fld.quote, fld.value);
+    $("#hero-quote").innerHTML = `<blockquote class="filing">“${q}”<footer>${esc(d.ticker)} summary prospectus, ${esc(fld.section || "fees and expenses")}. <a href="${esc(d.filing.url)}" rel="noopener">Read the filing</a></footer></blockquote>`;
+  } catch (_) {}
+}
+
+function renderFindings(inUni, withIc, single) {
+  if (!inUni.length) return "";
+  const count = (arr, key) => {
+    const m = new Map();
+    arr.forEach(x => { const k = key(x); if (k != null) m.set(k, (m.get(k) || 0) + 1); });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  };
+  const bars = (entries, label = k => k, redKey = null) => {
+    const max = Math.max(...entries.map(e => e[1]));
+    return `<ul class="hbars">${entries.map(([k, n]) => `
+      <li><span class="k">${esc(label(k))}</span><span class="t"><span class="f ${k === redKey ? "red" : ""}" style="width:${(n / max) * 100}%"></span></span><span class="n">${n}</span></li>`).join("")}</ul>`;
+  };
+  const lev = count(inUni, x => x.lev == null ? null : levLabel(x.lev)).slice(0, 7);
+  const ut = count(inUni, x => x.ut).slice(0, 6);
+  const disc = [
+    ["None disclosed", inUni.length - withIc.length],
+    ["Estimated", withIc.filter(x => x.icb === "estimated").length],
+    ["Actual", withIc.filter(x => x.icb === "actual").length],
+  ].filter(e => e[1] > 0);
+  return `
+    <section class="findings">
+      <h2>What the filings say</h2>
+      <p class="sub">Across ${inUni.length} funds that promise a multiple of a daily return.</p>
+      <div class="fgrid">
+        <div><h3>Mostly 2x long</h3><p class="note">Leverage and direction, as stated in each objective.</p>${bars(lev)}</div>
+        <div><h3>${Math.round(single / inUni.length * 100)}% track one stock</h3><p class="note">What the fund multiplies.</p>${bars(ut, k => UT_LABELS[k] || nice(k), "single_stock")}</div>
+        <div><h3>Hidden costs, rarely measured</h3><p class="note">Swap costs disclosed outside the fee table.</p>${bars(disc, k => k, "Actual")}</div>
+      </div>
+    </section>`;
+}
+
+function th(k, label, num = false) {
+  const on = state.sort === k;
+  const sort = on ? (state.asc ? "ascending" : "descending") : "none";
+  return `<th class="${num ? "num" : ""}"><button data-k="${k}" aria-sort="${sort}">${label}<span class="dir" aria-hidden="true">${on ? (state.asc ? "↑" : "↓") : ""}</span></button></th>`;
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  let rows = DATA.funds.filter(f =>
+    (state.showAll || f.obj === "daily_return_multiple") &&
+    (state.dir === "all" || (state.dir === "long" ? f.lev > 0 : f.lev < 0)) &&
+    (state.ut === "all" || f.ut === state.ut) &&
+    (state.issuer === "all" || f.i === state.issuer) &&
+    (!state.hidden || f.ic != null) &&
+    (!q || [f.t, f.n, f.i, f.u].some(s => String(s ?? "").toLowerCase().includes(q))));
+  const k = state.sort, dir = state.asc ? 1 : -1;
+  rows.sort((a, b) => {
+    const x = a[k], y = b[k];
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * dir;
+  });
+  return rows;
+}
+
+function drawRows() {
+  const rows = filtered();
+  document.querySelectorAll("th button").forEach(b => {
+    const on = b.dataset.k === state.sort;
+    b.setAttribute("aria-sort", on ? (state.asc ? "ascending" : "descending") : "none");
+    b.querySelector(".dir").textContent = on ? (state.asc ? "↑" : "↓") : "";
+  });
+  $("#count").textContent = `${rows.length} ${rows.length === 1 ? "fund" : "funds"}`;
+  const shown = rows.slice(0, state.limit);
+  $("#rows").innerHTML = shown.length ? shown.map(f => `
+    <tr data-t="${esc(f.t)}">
+      <td><a class="tk" href="#/fund/${esc(f.t)}">${esc(f.t)}</a>${f.rv ? '<span class="dot" title="Has a value awaiting review"></span>' : ""}<span class="nm">${esc(f.n)}</span></td>
+      <td class="num">${levLabel(f.lev)}</td>
+      <td>${esc(trimRef(f.u))}</td>
+      <td class="num">${pct(f.er)}</td>
+      <td class="num">${f.ic == null ? '<span class="nm">—</span>' : `<span class="hid">${pct(f.ic)}</span>${f.icb === "estimated" ? '<span class="est">est.</span>' : ""}`}</td>
+      <td>${esc(shortIssuer(f.i))}</td>
+    </tr>`).join("") : `<tr><td colspan="6" class="empty">No funds match. Clear the search or loosen a filter.</td></tr>`;
+  $("#more").innerHTML = rows.length > state.limit ? `<button class="plain" id="more-btn">Show ${Math.min(60, rows.length - state.limit)} more of ${rows.length - state.limit}</button>` : "";
+  $("#more-btn")?.addEventListener("click", () => { state.limit += 60; drawRows(); });
+}
+
+const trimRef = s => String(s ?? "—").replace(/^(the )?(publicly[- ]traded )?common stock of /i, "").replace(/\s*\((NASDAQ|NYSE)[^)]*\)/i, "");
+const shortIssuer = s => String(s ?? "").replace(/\s+(ETF\s+)?(Trust|Series Trust)(\s+[IVX]+)?$/i, "").replace(/^PROSHARES$/i, "ProShares");
+
+/* ---------- Fund page ---------- */
+async function renderFund(t) {
+  $("#app").innerHTML = `<p class="loading">Loading ${esc(t)}…</p>`;
+  let d;
+  try { d = await fetch(`data/funds/${t}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+  catch (_) { $("#app").innerHTML = `<p class="error">No fund with ticker ${esc(t)} in this dataset. <a href="#/">Back to all funds</a></p>`; return; }
+
+  const get = label => d.sections.flatMap(s => s.fields).find(x => x.label === label) || {};
+  const lev = get("Leverage").value, dir = get("Direction").value, ic = get("Indirect swap cost");
+  const reviews = d.sections.flatMap(s => s.fields).filter(x => x.review).length;
+
+  $("#app").innerHTML = `
+    <article class="fund">
+      <a class="back" href="#screener">All funds</a>
+      <header>
+        <h1 class="tkr">${esc(d.ticker)}</h1>
+        <p class="fname">${esc(d.name)}</p>
+        <p class="trust">${esc(d.trust)}</p>
+        <dl class="keys">
+          <div><dt>Leverage</dt><dd>${lev == null ? "—" : `${dir === "inverse" ? "−" : ""}${lev}x`}<small>${esc(nice(get("Resets").value || ""))}</small></dd></div>
+          <div><dt>Expense ratio</dt><dd>${pct(d.headline_er)}<small>${d.er_is_gross ? "gross, no waiver" : "after waiver"}</small></dd></div>
+          <div><dt>Swap cost outside the fee table</dt><dd class="${ic.value != null ? "red" : ""}">${ic.value == null ? "None disclosed" : pct(ic.value)}${ic.value != null ? `<small>${esc(get("Indirect cost basis").value || "")}</small>` : ""}</dd></div>
+        </dl>
+        <p class="howto">Select any value to see the sentence it came from in the ${esc(d.filing.form)} filed ${esc(d.filing.filed)}.${reviews ? ` ${reviews} ${reviews === 1 ? "value is" : "values are"} unverified.` : ""}</p>
+      </header>
+      ${d.sections.map((s, si) => `
+        <section class="fsec">
+          <h2>${esc(s.title)}</h2>
+          <ul class="fields">${s.fields.map((x, fi) => fieldRow(x, `${si}-${fi}`)).join("")}</ul>
+        </section>`).join("")}
+      <div class="prov">
+        <span><a href="${esc(d.filing.url)}" rel="noopener">Read the full filing on SEC.gov</a>, accession ${esc(d.filing.accession)}</span>
+        <span>Extracted ${esc((d.extracted.at || "").slice(0, 10))} by ${esc(d.extracted.model)}, prompt v${esc(d.extracted.prompt)}, schema v${esc(d.extracted.schema)}</span>
+      </div>
+    </article>`;
+  window.scrollTo(0, 0);
+
+  document.querySelectorAll(".fields button.row").forEach(b => b.addEventListener("click", () => {
+    const li = b.closest("li"), open = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", String(!open));
+    li.querySelector(".receipt").hidden = open;
+  }));
+}
+
+function fmtValue(x) {
+  const v = x.value;
+  if (v == null) return null;
+  if (Array.isArray(v)) return v.map(i => typeof i === "object" ? `${i.label} ${pct(i.pct)}` : nice(i)).join(", ");
+  if (typeof v === "number") return /fee|expense|cost|cap|waiver/i.test(x.label) && !/leverage/i.test(x.label) ? pct(v) : `${v}x`;
+  if (/^[a-z_]+$/.test(v)) return nice(v);
+  return String(v);
+}
+
+function fieldRow(x, id) {
+  const shown = fmtValue(x);
+  const hasReceipt = x.quote || x.review;
+  const tag = x.review ? '<span class="rv">Unverified</span>' : (x.confidence && x.confidence !== "high" && shown ? `${nice(x.confidence)} confidence` : "");
+  const value = shown == null ? `<span class="fv none">${esc(MISSING_TEXT[x.missing] || "Not found")}</span>` : `<span class="fv">${esc(shown)}</span>`;
+  if (!hasReceipt) {
+    return `<li><div class="row"><span class="fl">${esc(x.label)}</span>${value}<span class="ft">${tag}</span></div></li>`;
+  }
+  return `<li>
+    <button class="row" aria-expanded="false" aria-controls="r-${id}"><span class="fl">${esc(x.label)}</span>${value}<span class="ft">${tag}</span></button>
+    <div class="receipt" id="r-${id}" hidden>
+      ${x.review ? `<p class="unverified">${esc(REVIEW_TEXT[x.review] || "Unverified: this value failed an automated check.")}</p>` : ""}
+      ${x.quote ? `<blockquote class="filing">“${markQuote(x.quote, x.value)}”<footer>${esc(x.section || "Filing")}${x.confidence ? `, ${esc(x.confidence)} confidence` : ""}</footer></blockquote>` : ""}
+    </div>
+  </li>`;
+}
+
+function markQuote(quote, value) {
+  let q = esc(quote);
+  if (typeof value === "number") {
+    const forms = [value.toFixed(2), String(value)];
+    for (const f of forms) {
+      const re = new RegExp(`(?<![\\d.])${f.replace(".", "\\.")}(?![\\d])%?`);
+      if (re.test(q)) return q.replace(re, m => `<mark>${m}</mark>`);
+    }
+  }
+  return q;
+}
+
+load().catch(() => {
+  $("#app").innerHTML = `<p class="error">Couldn't load the data. If you opened this file directly, serve the folder instead: python -m http.server -d docs 8000</p>`;
+});
+</script>
+</body>
+</html>
