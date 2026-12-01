@@ -1,5 +1,5 @@
 # ETF Filing Parser
-
+**[Live site →](https://jdwyer76.github.io/etf-filing-parser/)**
 **Every leveraged and inverse ETF in the US, read from its SEC prospectus by an LLM, with a receipt for every number.**
 
 Fee tables tell you what a leveraged ETF charges. The footnotes sometimes tell you what it actually costs. This project reads both, for all 518 trading leveraged and inverse ETFs, and turns them into a dataset you can audit field by field.
@@ -153,4 +153,4 @@ data/
 
 ---
 
-Built by Jeremy Dwyer. Companion to the [leveraged ETF simulator](#) <!-- TODO: link -->, which models what these costs do to returns over time.
+Built by Jeremy Dwyer. Companion to the leveraged ETF simulator https://jdwyer76.github.io/leveraged-etf-simulator/, which models what these costs do to returns over time.
